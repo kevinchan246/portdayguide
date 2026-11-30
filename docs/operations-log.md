@@ -2,6 +2,13 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-11-30 — Approved six-Pin batch, Yokohama terminal RSS release
+
+- Reviewed main `1686808365c6509824e53c41675fe5bbad62cb45`, the two runbooks, approved copy and manifest, release ledger, branches, recent PRs and the live feed. The ten-item feed did not contain the Yokohama terminal ID and no competing release was open.
+- The owner’s November 25 screenshot shows the matching Cozumel beach-pass image and title prefix. The November 6 feed deployment time comes from [PR #46 production verification](https://github.com/kevinchan246/portdayguide/pull/46#issuecomment-6689600610).
+- Add only `yokohama-name-your-terminal-v1` using the approved image, caption, attribution and tracked URL to `#confirm-yokohama-terminal`. The feed preparation timestamp is `2026-11-30T15:40:03Z`. Keep the ten earlier entries intact and the final three items staged. Later items require evidence of the preceding Pinterest import. The final Tokyo–Yokohama variant falls outside this batch’s end boundary under the 14-day rule.
+- Keep publication time and independently verified Pinterest permalink pending. CI, preview, production deployment and GET results are recorded in the release PR. The existing guide URL requires no indexing handoff.
+
 ## 2026-11-10 - Tokyo transfer honest booking fallback
 
 - Refreshed current main `4b1ef3c2f5b9d97b43d8c5a4babe78126071726d`, both runbooks, this log, recent commits/PRs and the current Netlify production deploy. No competing content PR is open. The Alaska navigation pilot has only 14 complete Chicago days through November 9; its 28-day review remains November 24 and is not evaluated early.
