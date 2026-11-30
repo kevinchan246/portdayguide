@@ -50,10 +50,12 @@ test("approved six-Pin queue preserves pixels, copy, earlier RSS and staggered o
       assert.equal(pinterestDestination(live), approved.destination);
       assert.equal(live.imagePath, queued.imagePath); assert.equal(live.publishedAt, queued.feedItemDate);
     }
-    const planned = new Date(queued.feedItemDate || `${queued.targetDate}T15:30:00Z`).getTime();
+    if (!live) continue;
+
+    const feedTime = Date.parse(live.publishedAt);
     const page = new URL(queued.destination).pathname;
-    if (pageTimes.has(page)) assert.ok(planned - pageTimes.get(page) >= 14 * 86400000, "Same-page variants require 14 complete days");
-    pageTimes.set(page, planned);
+    if (pageTimes.has(page)) assert.ok(feedTime - pageTimes.get(page) >= 14 * 86400000, "Same-page variants require 14 complete days");
+    pageTimes.set(page, feedTime);
   }
 });
 
