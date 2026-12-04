@@ -2,6 +2,13 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-04 — Approved Costa Maya return-budget RSS item
+
+- Reviewed main `2d490c82021fc48b140374243a7c0d6e311386c1`, the batch ledger, approved copy and image manifest, public RSS and open PRs. PR #49 is a separate draft for the Cozumel terminal guide.
+- The December 3 owner screenshot confirms the approved Yokohama skyline card appeared on Pinterest. [Production verification from PR #48](https://github.com/kevinchan246/portdayguide/pull/48#issuecomment-7283495875) supplies its November 30 RSS deployment time. The screenshot leaves individual Pin URL, publication time, board and outbound URL unverified.
+- Add `costa-maya-return-budget-v1` with the approved photo, title, caption and destination. The original Mahahual variant entered production November 4, more than 14 days earlier. The December 4 preparation time is `2026-12-04T15:48:21Z`. The changed feed preserves all eleven prior entries. The next Cozumel item requires evidence of this Costa Maya Pin’s appearance.
+- Local tests, CI, deploy preview and post-merge GET results are recorded with the release PR. The new item points to the existing Costa Maya guide and its quick-answer anchor.
+
 ## 2026-11-30 — Approved six-Pin batch, Yokohama terminal RSS release
 
 - Reviewed main `1686808365c6509824e53c41675fe5bbad62cb45`, the two runbooks, approved copy and manifest, release ledger, branches, recent PRs and the live feed. The ten-item feed did not contain the Yokohama terminal ID and no competing release was open.
