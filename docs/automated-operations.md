@@ -24,6 +24,8 @@ Across all three tasks, each rolling seven days reserves up to two new-article p
 
 On the December 3 article run, review comparable article-age cohorts (normally 28/56 days), indexing, relevant search traffic, affiliate-link clicks and maintenance. Leave immature/unavailable evidence explicit. Do not automatically raise the cadence. Unless the owner gives a new direction, December 3 onward uses one article package plus one independent existing-page/feed improvement per rolling seven days; matching article Pins remain part of their package. Existing October 14, November 13 and December 13 reviews remain.
 
+The eight-week trial ended December 2. The default shared allowance now permits one new-article package and one independent existing-page/feed improvement per rolling seven days. SEO remains paused. Any December 3 review must use actual available evidence and completed runs.
+
 This section supersedes the older one-article/two-total quota wording below. All photography, product-fit, independently designed article structure, indexing-reminder and CI/preview/production rules still apply.
 
 ## Canonical project and first experiment

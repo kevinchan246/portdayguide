@@ -2,6 +2,14 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-04 — Cozumel official terminal-schedule candidate
+
+- Reviewed main `2d490c82021fc48b140374243a7c0d6e311386c1`, current operating instructions, acquisition records and recent/open PRs. The latest production deploy is ready and the GET-only health check passes 8/8. Only unrelated PR #4 is open. This is one ordinary existing-page improvement within the post-trial shared allowance.
+- The [APIQROO arrival calendar](https://servicios.apiqroo.com.mx/programacion/), read December 4, lists ship names, dates and TERMINAL SSA MEXICO, TERMINAL PUNTA LANGOSTA and TERMINAL PUERTA MAYA. The [official SSA terminal page](https://www.apiqroo.com.mx/cozumel/terminal-de-cruceros-de-cozumel-ssa-mexico/) identifies the terminal and its passenger services. Add one paragraph beside the existing quick answer linking to the calendar, explaining the SSA name and asking readers to reconfirm their pier and all-aboard time with their cruise line.
+- The existing terminal-intent product API returned HTTP 200 with campaign `pdg-cozumel-which-terminal` and four products. Re-read public `22191P1`, a five-hour private sightseeing option with pier pickup/drop-off, operator-supplied meeting instructions, ship/reboarding details required and a 24-hour cancellation condition. The source describes a separate tour choice. The new calendar link resolves pier identification. The second reviewed public listing, `270003P13`, could not be freshly retrieved in the research surface. Selected-date sales status remains a booking-time check.
+- The paragraph uses existing quick-answer styling and links only to the official schedule. The substantive modification date becomes December 4. The existing independent cover, credit, recommendations and campaign continue to use the guide's established records.
+- Local lint/build/rendered checks, required CI and the deploy preview belong in the PR evidence. Desktop/mobile visual inspection and production verification remain release gates. The existing browser-control restriction is retained. This preparation entry records a candidate pending those checks.
+
 ## 2026-11-30 — Approved six-Pin batch, Yokohama terminal RSS release
 
 - Reviewed main `1686808365c6509824e53c41675fe5bbad62cb45`, the two runbooks, approved copy and manifest, release ledger, branches, recent PRs and the live feed. The ten-item feed did not contain the Yokohama terminal ID and no competing release was open.

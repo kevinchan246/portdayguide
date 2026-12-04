@@ -16,6 +16,8 @@ The existing acquisition task owns this queue. Other tasks must not independentl
 
 The owner approved the eight-week two-article trial described in [operating instructions](automated-operations.md#current-cadence-and-audit-authorization-october-7-2026). A suitable new article receives one matching real-scenery 2:3 Pin and an owned RSS entry as part of its article package; acquisition may finish that package asynchronously. Reserve the independent existing-page/feed allowance separately. The trial permits at most two new-article Pins plus at most one distinct existing-resource Pin per rolling seven days. Do not duplicate a delayed Pin, reset GUID/date, fill a calendar, or claim actual import without evidence. At trial end, new-article production returns to one weekly unless the owner changes direction; that article's Pin remains in its package. These rules supersede historical quota references; keep other verification, source and account boundaries.
 
+The eight-week trial ended December 2. The default shared allowance now permits one new-article package and one independent existing-page/feed improvement per rolling seven days. SEO remains paused. Any December 3 review must use actual available evidence and completed runs.
+
 Owner request, September 22, 2026: automate the work that improves revenue efficiency, including acquisition. The owner will export Viator reports manually when asked. Keep acquisition truthful, useful, bounded and compatible with the project's existing maintenance budget.
 
 ## Active paths
