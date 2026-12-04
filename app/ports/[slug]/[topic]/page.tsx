@@ -108,7 +108,14 @@ export default async function PortIntentPage({ params }: { params: Promise<{ slu
 
     <article className={`intent-article${isYokohamaTerminalArticle ? " intent-editorial-article" : ""}`}>
       {guide.template === "osaka-kaiyukan" ? <OsakaKaiyukanArticle guide={guide} /> : isYokohamaTerminalArticle ? <YokohamaTerminalArticle guide={guide} hub={hub} /> : guide.template === "tokyo-yokohama-transfer" ? <TokyoYokohamaTransferArticle guide={guide} hub={hub} /> : <>
-        <section className="intent-answer" aria-labelledby="quick-answer-title"><span>Quick answer</span><h2 id="quick-answer-title">{guide.quickAnswerHeading || "The decision in one minute"}</h2><p>{guide.quickAnswer}</p>{guide.template === "cozumel-taxi" && <CozumelCostLinks />}<div>{guide.facts.map((fact) => <dl key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></dl>)}</div></section>
+        <section className="intent-answer" aria-labelledby="quick-answer-title">
+          <span>Quick answer</span>
+          <h2 id="quick-answer-title">{guide.quickAnswerHeading || "The decision in one minute"}</h2>
+          <p>{guide.quickAnswer}</p>
+          {guide.sourcePortSlug === "cozumel" && guide.topic === "which-cruise-terminal" && <p>If your cruise app doesn&apos;t show a pier yet, check the <a href="https://servicios.apiqroo.com.mx/programacion/" target="_blank" rel="noopener noreferrer">Quintana Roo port authority&apos;s schedule</a> for your ship and port date. The schedule lists International Pier as SSA México. Reconfirm your pier and all-aboard time with your cruise line before you go ashore.</p>}
+          {guide.template === "cozumel-taxi" && <CozumelCostLinks />}
+          <div>{guide.facts.map((fact) => <dl key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></dl>)}</div>
+        </section>
 
         <PortDayFit fit={guide.fit} />
 

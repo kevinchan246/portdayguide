@@ -525,7 +525,7 @@ const guides: PortIntentGuide[] = [
       { label: "This Is Cozumel pier guide", url: "https://thisiscozumel.com/tourist-info/91-transport/419-piers-and-cruise-terminals", note: "Three-pier layout and downtown access comparison." },
       { label: "Cruise Critic Cozumel terminal guide", url: "https://www.cruisecritic.com/articles/cozumel-cruise-port-parking-address-amenity-info", note: "Independent cross-check for the three terminal names, locations, and passenger facilities." },
     ],
-    modified: "2026-10-07",
+    modified: "2026-12-04",
   },
   {
     sourcePortSlug: "cozumel",
