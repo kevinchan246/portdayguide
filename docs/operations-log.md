@@ -2,6 +2,12 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-07 — Approved Cozumel driver-comparison RSS item
+
+- Reviewed current main, the approved batch files and release ledger, open PRs and the 12-item production feed. The December 5 owner screenshot matched the approved Costa Maya return-budget photo and title prefix. Its RSS deployment was December 4 at 15:50:50.581 UTC. The individual Pin URL, exact Pinterest publication time, board and outbound URL remain unverified. [PR #50 production verification](https://github.com/kevinchan246/portdayguide/pull/50#issuecomment-7416506030)
+- Add only `cozumel-driver-inclusions-v1` with the approved image, copy, attribution and tracked destination at `#transport-budget-title`. The earlier beach-pass variant for the same guide was visible by November 25 and entered RSS November 6. The feed preparation time is `2026-12-07T16:27:11Z`. Preserve the twelve existing entries and await evidence of the Cozumel Pin’s appearance.
+- The final Tokyo–Yokohama item remains queued. Its 14-day same-page interval ends December 14, after the December 13 cutoff. Local tests, CI, deploy preview and production checks are recorded in the release PR.
+
 ## 2026-12-04 — Approved Costa Maya return-budget RSS item
 
 - Reviewed main `2d490c82021fc48b140374243a7c0d6e311386c1`, the batch ledger, approved copy and image manifest, public RSS and open PRs. PR #49 is a separate draft for the Cozumel terminal guide.
