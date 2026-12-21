@@ -4,8 +4,8 @@ This is a public technical log. Business metrics and private reports belong in p
 
 ## 2026-12-21 04:14 UTC — Viator availability and attribution
 
-- Checked main `bb99f02ae0ad65b0a39d26248f5a32942cd5a687`, open PRs, CI, scheduled HTTP checks and the production deploy. Public GETs showed intermittent guide lookup failures and destination URLs without a campaign. The upstream cause is unconfirmed.
-- Branch `fix/viator-resilience-attribution-20261220` bounds read retries, respects cooldowns, coalesces duplicate requests and separates request failures from valid empty searches. Reviewed no-price fallback links cover the Cozumel driver guide and both Grand Cayman guides. Product campaigns and the existing Tokyo alternative remain intact.
+- Checked main `bb99f02ae0ad65b0a39d26248f5a32942cd5a687`, open PRs, CI, scheduled HTTP checks and the production deploy. Public GETs showed intermittent guide lookup failures and destination URLs without a campaign. During the [PR #53](https://github.com/kevinchan246/portdayguide/pull/53) preview, a function log identified a Viator /destinations HTTP 429. Other failures remain unclassified.
+- Branch `fix/viator-resilience-attribution-20261220` bounds read retries, respects cooldowns, coalesces duplicate requests and separates request failures from valid empty searches. Reviewed no-price fallback links cover the Cozumel driver guide and both Grand Cayman guides. Deploy-scoped conditional writes coordinate weekly directory refreshes across cold instances. Product campaigns and the existing Tokyo alternative remain intact.
 - Request a separate destination campaign, validate returned URLs, distinguish placements and extend existing read-only monitoring. No publishing schedule, title, booking or account changes.
 - Local lint and the production test suite passed, including simulated failures, recovery and in-memory click aggregation. Confirm the matching preview and production deployment in the release PR and follow the next scheduled run for repeat errors. Private event storage and partner reporting require separate verification.
 

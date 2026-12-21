@@ -1,4 +1,4 @@
-import { CatalogueError, createCatalogueReader, singleFlight } from "@/lib/viator-transport";
+import { CatalogueError, createCatalogueReader, sharedDirectory, singleFlight } from "@/lib/viator-transport";
 import { DIRECTORY_CAMPAIGN, matchesCampaign } from "@/lib/viator-links.mjs";
 import { profilesBySlug, type PortSlug } from "@/lib/shorepath";
 import { portIntentGuides, type PortIntentGuide } from "@/lib/port-intent-guides";
@@ -68,7 +68,8 @@ function pricingPackageTypeFromProduct(product: ViatorProduct): ViatorPricingPac
   return pricingPackageTypeFromValue(product);
 }
 
-let destinationCache: { expiresAt: number; items: Destination[] } | null = null;
+type PortDirectory = Record<string, Destination | undefined>;
+let destinationCache: { expiresAt: number; items: PortDirectory } | null = null;
 const productCache = new Map<string, { expiresAt: number; payload: ViatorProductsPayload }>();
 let featuredCache: { expiresAt: number; payload: FeaturedViatorProductsPayload } | null = null;
 let alaskaPillarCache: { expiresAt: number; payload: AlaskaViatorProductsPayload } | null = null;
@@ -121,18 +122,29 @@ function apiHeaders(apiKey: string, includeContentType = false) {
 }
 
 const readCatalogue = createCatalogueReader((url, options) => fetch(url, options));
-const loadDirectoryOnce = singleFlight<Destination[]>();
+const loadDirectoryOnce = singleFlight<PortDirectory>();
 const loadProductsOnce = singleFlight<ViatorProductsPayload | null>();
 
 async function getDestinations(apiRoot: string, apiKey: string) {
   if (destinationCache && destinationCache.expiresAt > Date.now()) return destinationCache.items;
   return loadDirectoryOnce(apiRoot, async () => {
-    const data = await readCatalogue<{ destinations?: Destination[] }>(
-      `${apiRoot}/destinations?campaign-value=${encodeURIComponent(DIRECTORY_CAMPAIGN)}`, { headers: apiHeaders(apiKey) });
-    const items = Array.isArray(data.destinations) ? data.destinations : [];
-    if (!items.length) throw new Error("Viator returned no destinations");
-    destinationCache = { expiresAt: Date.now() + DESTINATION_CACHE_MS, items };
-    return items;
+    const key = apiRoot === SANDBOX_API_ROOT ? "sandbox" : "production";
+    destinationCache = await sharedDirectory(key, async () => {
+      const data = await readCatalogue<{ destinations?: Destination[] }>(
+        `${apiRoot}/destinations?campaign-value=${encodeURIComponent(DIRECTORY_CAMPAIGN)}`, { headers: apiHeaders(apiKey) });
+      const destinations = Array.isArray(data.destinations) ? data.destinations : [];
+      if (!destinations.length) throw new Error("Viator returned no destinations");
+      const items: PortDirectory = {};
+      // Retain only the matching public directory fields, including the Tokyo departure city.
+      const profiles = { ...profilesBySlug, tokyo: { name: "Tokyo", country: "Japan" } };
+      for (const [slug, profile] of Object.entries(profiles)) {
+        const match = destinationForPort(destinations, slug, profile.name, profile.country);
+        if (match) items[slug] = { destinationId: match.destinationId, name: match.name, destinationUrl: directoryLink(match) };
+      }
+      if (!Object.keys(items).length) throw new Error("Unmatched Viator directory");
+      return { expiresAt: Date.now() + DESTINATION_CACHE_MS, items };
+    });
+    return destinationCache.items;
   });
 }
 
@@ -174,6 +186,7 @@ function destinationForPort(destinations: Destination[], slug: string, name: str
       else if (itemName.startsWith(candidate) || candidate.startsWith(itemName)) score = Math.max(score, 720 - index * 40);
       else if (itemName.includes(candidate) || candidate.includes(itemName)) score = Math.max(score, 520 - index * 30);
     });
+    if (!score) return { item, score };
     if (countryName && ancestorNames(item).some((ancestor) => ancestor === countryName || ancestor.includes(countryName))) score += 120;
     if (["CITY", "TOWN", "ISLAND", "VILLAGE"].includes(item.type || "")) score += 15;
     return { item, score };
@@ -349,7 +362,7 @@ async function loadPortProducts(apiRoot: string, apiKey: string, slug: string) {
   const profile = profilesBySlug[slug as PortSlug];
   if (!profile) return null;
   const destinations = await getDestinations(apiRoot, apiKey);
-  const destination = destinationForPort(destinations, slug, profile.name, profile.country);
+  const destination = destinations[slug];
   if (!destination) return null;
   const campaign = `portdayguide-${slug}`.slice(0, 200);
   const responsePromise = readCatalogue<{ products?: ViatorProduct[]; totalCount?: number }>(`${apiRoot}/products/search?campaign-value=${encodeURIComponent(campaign)}`, {
@@ -396,13 +409,13 @@ async function loadIntentProducts(apiRoot: string, apiKey: string, guide: PortIn
   const profile = profilesBySlug[guide.sourcePortSlug as PortSlug];
   if (!profile) return null;
   const destinations = await getDestinations(apiRoot, apiKey);
-  const destination = destinationForPort(destinations, guide.sourcePortSlug, profile.name, profile.country);
+  const destination = destinations[guide.sourcePortSlug];
   if (!destination) return null;
   const isTokyoTransfer = guide.sourcePortSlug === "yokohama-tokyo" && guide.topic === "tokyo-to-yokohama-cruise-terminal";
   const configuredQueries = guide.viator.searchQueries?.length ? guide.viator.searchQueries : [guide.viator.query];
   const searchQueries = isTokyoTransfer ? configuredQueries.slice(0, 2) : configuredQueries;
   // Hotel departures can be catalogued under Tokyo; retain one Yokohama search.
-  const departureDestination = isTokyoTransfer ? destinationForPort(destinations, "tokyo", "Tokyo", profile.country) : null;
+  const departureDestination = isTokyoTransfer ? destinations.tokyo : null;
   const searchResults = await Promise.allSettled(searchQueries.map((query, index) => searchHighlightProducts(apiRoot, apiKey,
     isTokyoTransfer && index === 0 && departureDestination ? departureDestination.destinationId : destination.destinationId,
     guide.viator.campaign, query)));
@@ -497,7 +510,7 @@ async function loadAlaskaPillarProducts(apiRoot: string, apiKey: string) {
   const searches = await Promise.allSettled(alaskaPillarTargets.map(async (target) => {
     const profile = profilesBySlug[target.portSlug as PortSlug];
     if (!profile) return null;
-    const destination = destinationForPort(destinations, target.portSlug, profile.name, profile.country);
+    const destination = destinations[target.portSlug];
     if (!destination) return null;
     const products = await searchHighlightProducts(apiRoot, apiKey, destination.destinationId, campaign, target.highlight);
     const ranked = products

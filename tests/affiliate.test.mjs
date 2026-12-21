@@ -611,3 +611,39 @@ test("Cozumel product and destination clicks remain distinct through the in-memo
   assert.ok(summary.some(item => item.product === "destination" && item.campaign === links.DIRECTORY_CAMPAIGN));
   assert.doesNotMatch(JSON.stringify(rows), /private|discard/);
 });
+
+test("cold workers share one deploy-scoped refresh, respect cooldowns and recover from an expired lease", async () => {
+  let version = 0;
+  const records = new Map();
+  const open = () => ({
+    async getWithMetadata(key) { return records.get(key) || null; },
+    async setJSON(key, data, options) {
+      const entry = records.get(key);
+      if (options.onlyIfNew ? entry : options.onlyIfMatch !== entry?.etag) return { modified: false };
+      const etag = String(++version);
+      records.set(key, { data, etag });
+      return { modified: true, etag };
+    },
+  });
+  let now = 1000;
+  let requests = 0;
+  const read = async () => {
+    requests++;
+    return { items: { cozumel: { destinationId: 632 } }, expiresAt: now + 5000 };
+  };
+  const lookup = (load = read) => transport.sharedDirectory("production", load, open, async () => {}, () => now);
+  const values = await Promise.all([lookup(), lookup(), lookup()]);
+  assert.ok(values.every(item => item.items.cozumel.destinationId === 632));
+  assert.equal(requests, 1);
+  now += 5001;
+  await assert.rejects(lookup(async () => { throw new transport.CatalogueError("/destinations", "throttled", 11); }), /throttled/);
+  await assert.rejects(lookup(), { retryAfter: 11 });
+  assert.equal(requests, 1);
+  now += 11000;
+  await lookup();
+  assert.equal(requests, 2);
+  records.set("production", { etag: "abandoned", data: { loadingUntil: now - 1 } });
+  await lookup();
+  assert.equal(requests, 3);
+  assert.ok((await transport.sharedDirectory("production", read, () => { throw Error("offline"); })).items.cozumel);
+});

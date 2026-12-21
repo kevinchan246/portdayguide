@@ -1,3 +1,5 @@
+import { getDeployStore, type Store } from "@netlify/blobs";
+
 // These four Partner API calls only read the catalogue (including the search POSTs).
 // Keep retry logic out of checkout, tracking and all other writes.
 type CataloguePath = "/destinations" | "/products/search" | "/search/freetext" | "/availability/schedules/bulk";
@@ -73,4 +75,61 @@ export function singleFlight<T>() {
     pending.set(key, task);
     return task;
   };
+}
+
+// A new serverless instance has no in-process cache. Elect one directory reader
+// per deployment, including on a cold preview. Never store headers, keys or fares.
+type Directory<T> = { items: T; expiresAt: number };
+export async function sharedDirectory<T>(
+  key: string,
+  load: () => Promise<Directory<T>>,
+  open: () => Pick<Store, "getWithMetadata" | "setJSON"> = () => getDeployStore("viator-directory-v1", { consistency: "strong" }),
+  wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms)),
+  now = Date.now,
+): Promise<Directory<T>> {
+  let store: ReturnType<typeof open>;
+  let lease: string | undefined;
+  try {
+    store = open();
+    const deadline = now() + 7000;
+    for (let i = 0; i < 10; i++) {
+      const record = await store.getWithMetadata(key, { type: "json" });
+      const data = record?.data;
+      if (data?.items && data.expiresAt > now()) {
+        console.info("Viator directory shared cache hit");
+        return data;
+      }
+      if (data?.retryAt > now()) throw new CatalogueError("/destinations", "cooldown", Math.ceil((data.retryAt - now()) / 1000));
+      if (!record || !(data?.loadingUntil > now())) {
+        const condition = record?.etag ? { onlyIfMatch: record.etag } : { onlyIfNew: true };
+        const claim = await store.setJSON(key, { loadingUntil: now() + 12000 }, condition);
+        if (claim.modified) {
+          lease = claim.etag;
+          break;
+        }
+      }
+      if (now() >= deadline) break;
+      await wait(Math.min(1000, 200 * (i + 1)));
+    }
+  } catch (error) {
+    if (error instanceof CatalogueError) throw error;
+    // Local development and storage failures can still use the process cache.
+    console.warn("Viator directory cache unavailable");
+    return load();
+  }
+  if (!lease) throw new CatalogueError("/destinations", "refresh in progress", 5);
+  const commit = async (value: unknown) => {
+    try { await store.setJSON(key, value, { onlyIfMatch: lease }); }
+    catch { console.warn("Viator directory cache write unavailable"); }
+  };
+  try {
+    console.info("Viator directory shared cache refresh");
+    const directory = await load();
+    await commit(directory);
+    return directory;
+  } catch (error) {
+    const seconds = (error instanceof CatalogueError && error.retryAfter) || 5;
+    await commit({ retryAt: now() + seconds * 1000 });
+    throw error;
+  }
 }
