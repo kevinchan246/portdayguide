@@ -32,12 +32,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const published = guide.published || "2026-07-21";
   const modified = guide.modified || published;
   const metadataTitle = guide.seoTitle.length > 45 ? { absolute: guide.seoTitle } : guide.seoTitle;
+  const socialTitle = guide.socialTitle ?? guide.seoTitle;
   return {
     title: metadataTitle,
     description: guide.description,
     alternates: { canonical },
-    openGraph: { title: `${guide.seoTitle} | PortdayGuide`, description: guide.description, url: canonical, siteName: "PortdayGuide", type: "article", publishedTime: published, modifiedTime: modified, section: `${profile.name} cruise planning`, images: [{ url: imageUrl, alt: imageAlt }] },
-    twitter: { card: "summary_large_image", title: guide.seoTitle, description: guide.description, images: [imageUrl] },
+    openGraph: { title: `${socialTitle} | PortdayGuide`, description: guide.description, url: canonical, siteName: "PortdayGuide", type: "article", publishedTime: published, modifiedTime: modified, section: `${profile.name} cruise planning`, images: [{ url: imageUrl, alt: imageAlt }] },
+    twitter: { card: "summary_large_image", title: socialTitle, description: guide.description, images: [imageUrl] },
   };
 }
 

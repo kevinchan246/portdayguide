@@ -801,7 +801,11 @@ test("publishes a distinct Tokyo embarkation guide with terminal-specific routes
   const html = await render(route);
   const visible = html.replace(/<script[\s\S]*?<\/script>/gi, "");
   assert.equal((visible.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /<title>Tokyo to Yokohama Cruise Terminal: Train &amp; Transfers<\/title>/);
+  assert.deepEqual(visible.match(/<title>.*?<\/title>/g), ["<title>Tokyo to Yokohama Cruise Port by Train or Private Transfer</title>"]);
+  assert.ok(visible.includes('<meta property="og:title" content="Tokyo to Yokohama Cruise Terminal: Train &amp; Transfers | PortdayGuide"'));
+  assert.ok(visible.includes('<meta name="twitter:title" content="Tokyo to Yokohama Cruise Terminal: Train &amp; Transfers"'));
+  assert.ok(visible.includes('<meta name="description" content="Compare trains, taxis, and private transfers from Tokyo hotels to Yokohama cruise terminals, with luggage advice and routes for Osanbashi, Shinko, and Daikoku."'));
+  assert.ok(visible.includes("<h1>Tokyo to Yokohama Cruise Terminal: Train, Taxi &amp; Transfers</h1>"));
   assert.ok(html.includes(`<link rel="canonical" href="https://portdayguide.com${route}"`));
   for (const text of ["How do I get from Tokyo to Yokohama Cruise Terminal?", "1-1-4 Kaigandori", "2-11-4 Shinko", "13 Daikoku-Futo", "Tokyo Station", "Shinagawa", "Shibuya", "Shinjuku", "arrive after the specified time", "boarding documentation"]) {
     assert.ok(visible.includes(text), `missing embarkation guidance: ${text}`);
@@ -825,6 +829,7 @@ test("publishes a distinct Tokyo embarkation guide with terminal-specific routes
   assert.ok(visible.includes(`href="${nearby}"`));
   assert.match(visible, /href="\/ports\/yokohama-tokyo"/);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]));
+  assert.equal(schemas.find(schema => schema["@type"] === "Article").headline, "Tokyo to Yokohama Cruise Terminal: Train, Taxi & Transfers");
   assert.equal(schemas.find(schema => schema["@type"] === "Article").mainEntityOfPage, `https://portdayguide.com${route}`);
   assert.equal(schemas.find(schema => schema["@type"] === "BreadcrumbList").itemListElement.at(-1).item, `https://portdayguide.com${route}`);
   const faq = schemas.find(schema => schema["@type"] === "FAQPage");
