@@ -7,7 +7,7 @@ import styles from "./TokyoTransferChecklist.module.css";
 
 const canonicalUrl = "https://portdayguide.com/ports/yokohama-tokyo/tokyo-to-yokohama-cruise-terminal";
 const shareUrl = `${canonicalUrl}?utm_source=checklist&utm_medium=shared_link&utm_campaign=tokyo_embarkation#tokyo-transfer-checklist`;
-const terminalUrl = "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html";
+const terminalUrl = "https://www.city.yokohama.lg.jp/kanko-bunka/minato/kyakusen/terminal.html";
 const checks = [
   { title: "Match the terminal to your cruise documents", detail: "Save the terminal name, address and assigned berth. Yokohama Station is not your cruise terminal." },
   { title: "Write down the arrival window and final check-in time", detail: "Plan around your cruise line’s instructions, not the ship’s departure time. Check again before leaving Tokyo." },
@@ -21,11 +21,11 @@ function TerminalReference() {
   return <div className={styles.terminals}>
     <h3>Confirm one of these destinations</h3>
     <dl>
-      <div><dt>Osanbashi</dt><dd>Yokohama International Passenger Terminal<br />1-1-4 Kaigandori, Naka-ku<br /><span>Nihon-odori station, then the terminal approach.</span></dd></div>
-      <div><dt>Shinko Pier</dt><dd>Shinko Pier Cruise Terminal<br />2-11-4 Shinko, Naka-ku<br /><span>Bashamichi station, then the terminal approach.</span></dd></div>
+      <div><dt>Osanbashi</dt><dd>Yokohama International Passenger Terminal<br />1-1-4 Kaigandori, Naka-ku<br /><span>Nihon-odori (MM05), exit 3 or 4. About 7 minutes on foot.</span></dd></div>
+      <div><dt>Shinko Pier</dt><dd>Shinko Pier Cruise Terminal<br />Yokohama Hammerhead, Shinko, Naka-ku<br /><span>Bashamichi (MM04), exit 4. About 10 minutes on foot.</span></dd></div>
       <div><dt>Daikoku Pier</dt><dd>Daikoku Pier Cruise Terminal<br />13 Daikoku-Futo, Tsurumi-ku<br /><span>Arrange the final vehicle leg. Carry boarding documents and follow the organizer’s arrival time.</span></dd></div>
     </dl>
-    <p>All addresses are in Yokohama, Japan. Your cruise documents determine the terminal and entry instructions for your sailing.</p>
+    <p>All three piers are in Yokohama, Japan. For Shinko, city listings give different street numbers. Use the drop-off address and entrance on your cruise documents.</p>
   </div>;
 }
 
@@ -33,7 +33,7 @@ function OfficialLinks() {
   return <div className={styles.sources}>
     <strong>Official maps &amp; entry guidance</strong>
     <ul>
-      <li><a href={terminalUrl} target="_blank" rel="noopener noreferrer">City of Yokohama terminal map and addresses</a></li>
+      <li><a href={terminalUrl} target="_blank" rel="noopener noreferrer">City of Yokohama terminal access and addresses (Japanese)</a></li>
       <li><a href="https://osanbashi.jp/en/access/" target="_blank" rel="noopener noreferrer">Osanbashi access map</a></li>
       <li><a href="https://www.mm21railway.co.jp/global/english/station/nihonodori/stationmap.html" target="_blank" rel="noopener noreferrer">Nihon-odori station map</a></li>
       <li><a href="https://osanbashi.jp/en/other/" target="_blank" rel="noopener noreferrer">Daikoku and Shinko entry guidance</a></li>

@@ -2,6 +2,14 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-21 14:04 UTC — Tokyo embarkation route diagram
+
+- Started from `5e3f23053c2f42a171b7e7f223e2405419f8a2b8` after reviewing open changes, CI, the production deploy and all 12 pre-release checks. The owner requested a more visual answer and a smaller ramp photograph.
+- On `ux/yokohama-terminal-route-map-20261221`, replace the dense opening and table with a responsive, server-rendered route diagram. Show the JR segment separately, then connect the three relevant Minatomirai stops to their respective piers. Put the uncropped ramp image beside the baggage choices and size the source to the layout.
+- The [city’s English listing](https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html) and [Japanese listing](https://www.city.yokohama.lg.jp/kanko-bunka/minato/kyakusen/terminal.html) give different Shinko street numbers. Identify [Yokohama Hammerhead](https://www.yokohamajapan.com/cruise/terminal/shinko/) and direct readers to their cruise documents for the exact drop-off address in the checklist. Check for a reconciled listing before printing a street number.
+- Keep the title from #54, canonical, headline, FAQs, affiliate destination and campaign, deep links and feeds intact. No floating promotion is part of this change. Review search and referral evidence after a complete observation period. Same-day editorial changes limit attribution to the title alone.
+- Test the stop order, final connections, image markup, existing metadata and booking fallback. Record local viewport checks, CI, preview and production results in the release PR.
+
 ## 2026-12-21 13:30 UTC — Tokyo embarkation title
 
 - Reviewed main `b1e1a3e4ac25d31c00b831fdccf6ae637fa86800`, open PRs, the live deployment and the latest CI and HTTP checks. All 12 pre-release checks passed.
