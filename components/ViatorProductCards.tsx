@@ -37,6 +37,6 @@ export function ViatorProductCards({ portSlug, portName, fallback }: { portSlug:
       </a>;
       })}
     </div>
-    {data.destinationUrl && <div className="viator-all-link"><a href={data.destinationUrl} target="_blank" rel="sponsored nofollow noopener">View all {portName} experiences on Viator ↗</a></div>}
+    {data.destinationUrl && <div className="viator-all-link"><a href={data.destinationUrl} data-affiliate-placement="port-all-experiences" target="_blank" rel="sponsored nofollow noopener">View all {portName} experiences on Viator ↗</a></div>}
   </>;
 }

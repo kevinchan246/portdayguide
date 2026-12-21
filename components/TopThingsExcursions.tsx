@@ -84,6 +84,6 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
       })}
     </div>
 
-    {data?.destinationUrl && <div className="combined-excursion-footer"><p>Before booking, check the meeting point, duration, accessibility, cancellation terms, and allow enough time to return to your ship.</p><a href={data.destinationUrl} target="_blank" rel="sponsored nofollow noopener">View more {portName} shore excursions on Viator ↗</a></div>}
+    {data?.destinationUrl && <div className="combined-excursion-footer"><p>Before booking, check the meeting point, duration, accessibility, cancellation terms, and allow enough time to return to your ship.</p><a href={data.destinationUrl} data-affiliate-placement="activity-directory" target="_blank" rel="sponsored nofollow noopener">View more {portName} shore excursions on Viator ↗</a></div>}
   </>;
 }

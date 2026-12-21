@@ -2,6 +2,13 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-21 04:14 UTC — Viator availability and attribution
+
+- Checked main `bb99f02ae0ad65b0a39d26248f5a32942cd5a687`, open PRs, CI, scheduled HTTP checks and the production deploy. Public GETs showed intermittent guide lookup failures and destination URLs without a campaign. The upstream cause is unconfirmed.
+- Branch `fix/viator-resilience-attribution-20261220` bounds read retries, respects cooldowns, coalesces duplicate requests and separates request failures from valid empty searches. Reviewed no-price fallback links cover the Cozumel driver guide and both Grand Cayman guides. Product campaigns and the existing Tokyo alternative remain intact.
+- Request a separate destination campaign, validate returned URLs, distinguish placements and extend existing read-only monitoring. No publishing schedule, title, booking or account changes.
+- Local lint and the production test suite passed, including simulated failures, recovery and in-memory click aggregation. Confirm the matching preview and production deployment in the release PR and follow the next scheduled run for repeat errors. Private event storage and partner reporting require separate verification.
+
 ## 2026-12-07 — Approved Cozumel driver-comparison RSS item
 
 - Reviewed current main, the approved batch files and release ledger, open PRs and the 12-item production feed. The December 5 owner screenshot matched the approved Costa Maya return-budget photo and title prefix. Its RSS deployment was December 4 at 15:50:50.581 UTC. The individual Pin URL, exact Pinterest publication time, board and outbound URL remain unverified. [PR #50 production verification](https://github.com/kevinchan246/portdayguide/pull/50#issuecomment-7416506030)
