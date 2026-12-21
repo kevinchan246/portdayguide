@@ -807,9 +807,25 @@ test("publishes a distinct Tokyo embarkation guide with terminal-specific routes
   assert.ok(visible.includes('<meta name="description" content="Compare trains, taxis, and private transfers from Tokyo hotels to Yokohama cruise terminals, with luggage advice and routes for Osanbashi, Shinko, and Daikoku."'));
   assert.ok(visible.includes("<h1>Tokyo to Yokohama Cruise Terminal: Train, Taxi &amp; Transfers</h1>"));
   assert.ok(html.includes(`<link rel="canonical" href="https://portdayguide.com${route}"`));
-  for (const text of ["How do I get from Tokyo to Yokohama Cruise Terminal?", "1-1-4 Kaigandori", "2-11-4 Shinko", "13 Daikoku-Futo", "Tokyo Station", "Shinagawa", "Shibuya", "Shinjuku", "arrive after the specified time", "boarding documentation"]) {
+  for (const text of ["How do I get from Tokyo to Yokohama Cruise Terminal?", "1-1-4 Kaigandori", "Yokohama Hammerhead, Shinko", "13 Daikoku-Futo", "Tokyo Station", "Shinagawa", "Shibuya", "Shinjuku", "arrive after the specified time", "boarding documentation"]) {
     assert.ok(visible.includes(text), `missing embarkation guidance: ${text}`);
   }
+  for (const id of ["confirm-yokohama-terminal", "tokyo-starting-station", "hotel-to-port-transfers", "tokyo-transfer-checklist"]) {
+    assert.equal(visible.split('id="' + id + '"').length, 2, 'expected one target for #' + id);
+  }
+  const map = visible.match(/<figure[^>]+id="confirm-yokohama-terminal"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(map, "route diagram should work without client JavaScript");
+  assert.match(renderedText(map), /Tokyo Station.*JR Tokaido Line.*About 25 min.*Yokohama Station.*MM01.*Minatomirai Line/);
+  const legs = [...map.matchAll(/<li [^>]*data-terminal="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.deepEqual(legs.map(leg => leg[1]), ["Shinko Pier", "Osanbashi", "Daikoku Pier"]);
+  assert.match(renderedText(legs[0][2]), /MM04.*Bashamichi.*Exit 4.*10 min walk.*Shinko Pier/);
+  assert.match(renderedText(legs[1][2]), /MM05.*Nihon-odori.*Exit 3 or 4.*7 min walk.*Osanbashi/);
+  assert.match(renderedText(legs[2][2]), /MM06.*Motomachi-Chukagai.*15 min taxi.*Daikoku Pier/);
+  assert.doesNotMatch(visible, /2-(?:11-4|14-1) Shinko/);
+  const luggage = visible.match(/<section[^>]+aria-labelledby="luggage-transport-choice"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(luggage);
+  assert.match(luggage, /<source [^>]*approach-480.webp 480w[^>]*sizes="[^"]*420px"/);
+  assert.match(luggage, /<img [^>]*approach.webp[^>]*width="1600" height="900" loading="lazy"/);
   assert.doesNotMatch(visible, /Port Day Fit|A cruise-safe sequence|Build my Yokohama|return timing on Viator/);
   assert.match(visible, /Tokyo city-hotel pickup to your Yokohama embarkation terminal/);
   assert.match(visible, /Confirm Osanbashi, Shinko or Daikoku by name/);

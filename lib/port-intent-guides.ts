@@ -852,10 +852,10 @@ const guides: PortIntentGuide[] = [
     seoTitle: "Tokyo to Yokohama Cruise Port by Train or Private Transfer",
     socialTitle: "Tokyo to Yokohama Cruise Terminal: Train & Transfers",
     description: "Compare trains, taxis, and private transfers from Tokyo hotels to Yokohama cruise terminals, with luggage advice and routes for Osanbashi, Shinko, and Daikoku.",
-    lede: "Choose your route from Tokyo around the terminal in your cruise documents, the luggage you can manage, and the time you must arrive for embarkation.",
-    quickAnswerHeading: "How do you get from Tokyo to Yokohama Cruise Terminal?",
-    quickAnswer: "For Osanbashi, take the JR Tokaido Line from Tokyo Station to Yokohama, then the Minatomirai Line to Nihon-odori and walk to the terminal. For Shinko, use the Minatomirai Line to Bashamichi and the terminal walking connection. For Daikoku, plan a taxi from Shin-Koyasu or Motomachi-Chukagai, or a confirmed cruise transfer; central-terminal walking directions do not apply. A taxi or private transfer from your Tokyo hotel can simplify travel with heavy luggage. Confirm the exact terminal and check-in deadline before choosing.",
-    reviewed: "September 2026",
+    lede: "Walk from the train to Osanbashi or Shinko. For Daikoku, plan a taxi or a confirmed cruise transfer.",
+    quickAnswerHeading: "How do I get from Tokyo to Yokohama Cruise Terminal?",
+    quickAnswer: "Take a local train toward Motomachi-Chukagai. Look for the pier on your cruise documents.",
+    reviewed: "December 2026",
     facts: [
       { label: "Journey direction", value: "Tokyo hotel or city → Yokohama cruise terminal" },
       { label: "Terminal check", value: "Osanbashi, Shinko, or Daikoku" },
@@ -883,7 +883,9 @@ const guides: PortIntentGuide[] = [
     },
     sources: [
       { label: "Official Osanbashi terminal access", url: "https://osanbashi.jp/en/access/", note: "Rail routes from Tokyo stations and the final connection from Nihon-odori to Osanbashi." },
-      { label: "City of Yokohama cruise terminal information", url: "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html", note: "Separate locations and station connections for Osanbashi, Shinko, and Daikoku." },
+      { label: "City of Yokohama cruise terminal information", url: "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html", note: "Taxi connections from Motomachi-Chukagai and Shin-Koyasu to Daikoku." },
+      { label: "City of Yokohama terminal access (Japanese)", url: "https://www.city.yokohama.lg.jp/kanko-bunka/minato/kyakusen/terminal.html", note: "Pier addresses and station exits for Osanbashi and Shinko." },
+      { label: "Shinko Pier Cruise Terminal (Yokohama Hammerhead)", url: "https://www.yokohamajapan.com/cruise/terminal/shinko/", note: "Shinko terminal location at Yokohama Hammerhead and access from Bashamichi." },
       { label: "Official Shinko and Daikoku access instructions", url: "https://osanbashi.jp/en/other/", note: "Daikoku entry documents, passenger-only access, and organizer-specified arrival timing." },
       { label: "Minatomirai Line accessibility information", url: "https://www.mm21railway.co.jp/global/english/info/", note: "Official station elevator and accessibility information." },
       { label: "Yokohama cruise port guide", url: "/ports/yokohama-tokyo", note: "Wider terminal context and planning a stay around your cruise." },
@@ -895,7 +897,7 @@ const guides: PortIntentGuide[] = [
       { question: "What time should I arrive at Yokohama Cruise Terminal?", answer: "Follow the assigned arrival window and final check-in or boarding deadline in your cruise documents, allowing for transport, luggage handling, and delays. Daikoku specifically asks passengers to arrive after the time set by their organizer. The ship’s departure time is not your terminal arrival deadline." },
     ],
     published: "2026-09-10",
-    modified: "2026-09-22",
+    modified: "2026-12-21",
   },
 ];
 
