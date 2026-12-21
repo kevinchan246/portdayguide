@@ -2,6 +2,13 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-21 13:30 UTC — Tokyo embarkation title
+
+- Reviewed main `b1e1a3e4ac25d31c00b831fdccf6ae637fa86800`, open PRs, the live deployment and the latest CI and HTTP checks. All 12 pre-release checks passed.
+- On `seo/tokyo-embarkation-title-20261221`, change only the document title of the existing Tokyo-to-Yokohama embarkation guide to describe the train and private transfer choices. Preserve the headline, description, schema, canonical, dates, social previews, booking links, other guides and feeds.
+- Regression checks cover the title and preserved fields. Compare preview and production HTML with the prior release. Record validation in the release PR.
+- Page-level exports are available. Query attribution to the specific page is unverified. Record actual search title adoption separately from deployment and compare complete 28-day periods, allowing more time for sparse data. To revert, restore the prior SEO title from the social title and remove the override.
+
 ## 2026-12-21 04:14 UTC — Viator availability and attribution
 
 - Checked main `bb99f02ae0ad65b0a39d26248f5a32942cd5a687`, open PRs, CI, scheduled HTTP checks and the production deploy. Public GETs showed intermittent guide lookup failures and destination URLs without a campaign. During the [PR #53](https://github.com/kevinchan246/portdayguide/pull/53) preview, a function log identified a Viator /destinations HTTP 429. Other failures remain unclassified.

@@ -8,6 +8,7 @@ export type PortIntentGuide = {
   eyebrow: string;
   title: string;
   seoTitle: string;
+  socialTitle?: string;
   description: string;
   lede: string;
   image?: { src: string; alt: string; sourceUrl: string; author?: string; position?: string; width?: number; height?: number; creditHref?: string };
@@ -848,7 +849,8 @@ const guides: PortIntentGuide[] = [
     template: "tokyo-yokohama-transfer",
     eyebrow: "Tokyo to Yokohama embarkation guide",
     title: "Tokyo to Yokohama Cruise Terminal: Train, Taxi & Transfers",
-    seoTitle: "Tokyo to Yokohama Cruise Terminal: Train & Transfers",
+    seoTitle: "Tokyo to Yokohama Cruise Port by Train or Private Transfer",
+    socialTitle: "Tokyo to Yokohama Cruise Terminal: Train & Transfers",
     description: "Compare trains, taxis, and private transfers from Tokyo hotels to Yokohama cruise terminals, with luggage advice and routes for Osanbashi, Shinko, and Daikoku.",
     lede: "Choose your route from Tokyo around the terminal in your cruise documents, the luggage you can manage, and the time you must arrive for embarkation.",
     quickAnswerHeading: "How do you get from Tokyo to Yokohama Cruise Terminal?",
