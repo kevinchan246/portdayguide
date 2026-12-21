@@ -93,3 +93,17 @@ test("base URL accepts HTTPS previews and localhost but rejects credentials and 
   assert.equal(parseBaseUrl("http://[::1]:4173"), "http://[::1]:4173");
   for (const value of ["http://example.com", "https://user:password@example.com", "https://example.com/path", "https://example.com?token=secret", "file:///tmp/site"]) assert.throws(() => parseBaseUrl(value));
 });
+
+test("monitored endpoints check the site owner, destination tag and recommendation attribution", () => {
+  const url = productUrl.replace("P123", "P00311056");
+  const destinationUrl = "https://www.viator.com/Tokyo/d334-ttd?pid=P00311056&campaign=pdg-destination-links";
+  const inspect = (dest, recommendation) => codes(checkProducts(JSON.stringify({
+    campaign, destinationUrl: dest, products: [{ productUrl: url }], recommendations: [{ product: { productUrl: recommendation } }],
+  }), campaign, true));
+  assert.deepEqual(inspect(destinationUrl, url), []);
+  assert.deepEqual(inspect(destinationUrl.split("&")[0], url), ["destination_tracking_invalid"]);
+  assert.deepEqual(inspect(destinationUrl, productUrl), ["product_affiliate_url_invalid"]);
+  assert.deepEqual(inspect(destinationUrl, url + "&pid=P123"), ["product_affiliate_url_invalid"]);
+  assert.deepEqual(inspect(destinationUrl, url + "&campaign=test"), ["product_affiliate_url_invalid"]);
+  assert.deepEqual(inspect(destinationUrl, url.replace(campaign, "wrong")), ["product_campaign_mismatch"]);
+});

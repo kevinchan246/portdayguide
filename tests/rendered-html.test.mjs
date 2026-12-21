@@ -548,7 +548,8 @@ test("varies Netlify API caches by application query parameters and serves the m
     readFile(new URL("app/api/port-image/route.ts", root), "utf8"),
     readFile(new URL("netlify.toml", root), "utf8"),
   ]);
-  assert.equal((viator.match(/"Netlify-Vary":\s*"query"/g) || []).length, 4);
+  assert.match(viator, /"Netlify-Vary":\s*"query"/);
+  assert.equal((viator.match(/return catalogueResponse\(payload\)/g) || []).length, 4);
   assert.equal((weather.match(/"Netlify-Vary":\s*"query"/g) || []).length, 1);
   assert.equal((portImage.match(/"Netlify-Vary":\s*"query"/g) || []).length, 1);
   assert.match(netlifyConfig, /for\s*=\s*"\/manifest\.webmanifest"/);

@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+import * as transport from "../lib/viator-transport.ts";
+import * as links from "../lib/viator-links.mjs";
+import { createMeasurementClient } from "../lib/measurement-client.mjs";
 import { affiliateLinkEvent, affiliateSourceFromSearch, validateAffiliateEvent, summarizeAffiliateEvents, AFFILIATE_STORE } from "../lib/affiliate-events.mjs";
 import { selectRoatanProducts, roatanProductGroup } from "../lib/roatan-products.ts";
 import { createHandler } from "../netlify/functions/affiliate-click.mjs";
@@ -227,7 +230,7 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
     viator: { query: "Tokyo hotel to Yokohama cruise port private transfer", searchQueries: ["Tokyo hotel to Yokohama cruise port private transfer", "Tokyo city to Yokohama port transfer", "unused extra query"], matchTerms: ["transfer"], campaign: "pdg-tokyo-to-yokohama-cruise-terminal" },
   };
   const product = (productCode, title, description = "One-way transfer.") => ({
-    productCode, title, description, productUrl: `https://www.viator.com/tours/Tokyo/Transfer/d0-${productCode}`,
+    productCode, title, description, productUrl: `https://www.viator.com/tours/Tokyo/Transfer/d0-${productCode}?pid=${links.PARTNER_ID}&campaign=${guide.viator.campaign}`,
     images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/transfer.jpg" }] }],
     pricing: { currency: "USD", summary: { fromPrice: 123 } },
   });
@@ -235,6 +238,8 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
   const searches = [];
   const exports = {};
   const imports = {
+    "@/lib/viator-transport": transport,
+    "@/lib/viator-links.mjs": links,
     "@/lib/shorepath": { profilesBySlug: { "yokohama-tokyo": { name: "Yokohama (Tokyo)", country: "Japan" } } },
     "@/lib/port-intent-guides": { portIntentGuides: [guide] },
     "@/lib/roatan-products": { selectRoatanProducts },
@@ -288,7 +293,7 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
   assert.ok(guide);
   const product = (productCode, title, price = 35) => ({
     productCode, title, description: "An experience in Osaka.",
-    productUrl: `https://www.viator.com/tours/Osaka/Experience/d333-${productCode}?pid=P123&campaign=${guide.viator.campaign}`,
+    productUrl: `https://www.viator.com/tours/Osaka/Experience/d333-${productCode}?pid=${links.PARTNER_ID}&campaign=${guide.viator.campaign}`,
     images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/experience.jpg" }] }],
     duration: { fixedDurationInMinutes: 60 },
     pricing: { currency: "USD", summary: { fromPrice: price } },
@@ -298,6 +303,8 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
   const searches = [];
   const exports = {};
   const imports = {
+    "@/lib/viator-transport": transport,
+    "@/lib/viator-links.mjs": links,
     "@/lib/shorepath": { profilesBySlug: { osaka: { name: "Osaka", country: "Japan" } } },
     "@/lib/port-intent-guides": { portIntentGuides: [guide] },
     "@/lib/roatan-products": { selectRoatanProducts },
@@ -358,13 +365,15 @@ test("Mahahual transport API excludes inland trips and beach admission without t
   assert.match(guide.viator.copy, /prices per person/);
   const product = (productCode, title) => ({
     productCode, title, description: "Costa Maya port excursion with transportation.",
-    productUrl: `https://www.viator.com/tours/Costa-Maya/Experience/d4345-${productCode}?pid=P123&campaign=${guide.viator.campaign}`,
+    productUrl: `https://www.viator.com/tours/Costa-Maya/Experience/d4345-${productCode}?pid=${links.PARTNER_ID}&campaign=${guide.viator.campaign}`,
     images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/beach.jpg" }] }],
     duration: { fixedDurationInMinutes: 300 },
     pricing: { currency: "USD", summary: { fromPrice: 95 } },
   });
   const exports = {}, searches = [];
   const imports = {
+    "@/lib/viator-transport": transport,
+    "@/lib/viator-links.mjs": links,
     "@/lib/shorepath": { profilesBySlug: { "costa-maya": { name: "Costa Maya", country: "Mexico" } } },
     "@/lib/port-intent-guides": { portIntentGuides: [guide] },
     "@/lib/roatan-products": { selectRoatanProducts },
@@ -420,13 +429,15 @@ test("Costa Maya comparison API excludes inland excursions and keeps one reviewe
   assert.match(guide.viator.copy, /not wheelchair-adapted/);
   const product = (productCode, title) => ({
     productCode, title, description: "Costa Maya port excursion with transportation.",
-    productUrl: `https://www.viator.com/tours/Costa-Maya/Experience/d4345-${productCode}?pid=P123&campaign=${guide.viator.campaign}`,
+    productUrl: `https://www.viator.com/tours/Costa-Maya/Experience/d4345-${productCode}?pid=${links.PARTNER_ID}&campaign=${guide.viator.campaign}`,
     images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/beach.jpg" }] }],
     duration: { fixedDurationInMinutes: 300 },
     pricing: { currency: "USD", summary: { fromPrice: 95 } },
   });
   const exports = {}, searches = [];
   const imports = {
+    "@/lib/viator-transport": transport,
+    "@/lib/viator-links.mjs": links,
     "@/lib/shorepath": { profilesBySlug: { "costa-maya": { name: "Costa Maya", country: "Mexico" } } },
     "@/lib/port-intent-guides": { portIntentGuides: [guide] },
     "@/lib/roatan-products": { selectRoatanProducts },
@@ -476,4 +487,163 @@ test("quote comparison never treats missing or invalid amounts as a free fare", 
   for (const passengers of ["0", "-1", "2.5", "31", ""]) assert.equal(compareTransportQuotes({ ...quote, passengers }), null);
   for (const outward of ["-5", "1e2", "1.234", "100001", "NaN"]) assert.equal(compareTransportQuotes({ ...quote, outward, back: "5" }).taxiTotal, null);
   assert.equal(compareTransportQuotes({ ...quote, outward: "0", back: "0" }).taxiTotal, 0);
+});
+
+test("catalogue reads bound retries and respect provider cooldowns without retaining failed promises", async () => {
+  const url = "https://api.viator.com/partner/search/freetext";
+  let now = 0;
+  let calls = 0;
+  const wait = async ms => { now += ms; };
+  const read = transport.createCatalogueReader(async () => {
+    calls++;
+    if (calls === 1) return new Response(null, { status: 502 });
+    if (calls === 3) return new Response(null, { status: 429, headers: { "Retry-After": "12" } });
+    if (calls === 5) return new Response(null, { status: 401 });
+    return Response.json({ ok: true });
+  }, wait, () => now);
+  assert.deepEqual(await read(url, {}), { ok: true });
+  assert.equal(calls, 2);
+  await assert.rejects(read(url, {}), { retryAfter: 12 });
+  await assert.rejects(read(url, {}), { retryAfter: 12 });
+  assert.equal(calls, 3);
+  now += 12000;
+  assert.deepEqual(await read(url, {}), { ok: true });
+  await assert.rejects(read(url, {}), /401/);
+  await assert.rejects(read("https://api.viator.com/partner/bookings", {}), /Unsupported/);
+  assert.equal(calls, 5);
+  let failed = 0;
+  const down = transport.createCatalogueReader(async () => { failed++; throw Error("private detail"); }, wait, () => now);
+  await assert.rejects(down(url, {}), { message: "/search/freetext transport failure" });
+  assert.equal(failed, 2);
+  await assert.rejects(down(url.replace("search/freetext", "availability/schedules/bulk"), {}));
+  assert.equal(failed, 3);
+});
+
+test("concurrent guide requests share a lookup, distinguish outage from empty and recover with attributed inventory", async () => {
+  const campaign = "pdg-grand-cayman-tender-guide";
+  const slug = "george-town-grand-cayman";
+  const guide = { sourcePortSlug: slug, urlPortSlug: slug, topic: "tender-guide", viator: { campaign, query: "reef" } };
+  const destinationUrl = "https://www.viator.com/Grand-Cayman/d50485-ttd?pid=P00311056&campaign=pdg-destination-links";
+  const product = { productCode: "10309P20", title: "Reef", pricingPackageType: "UNIT",
+    images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/test.jpg" }] }],
+    productUrl: `https://www.viator.com/tours/Grand-Cayman/Reef/d50485-10309P20?pid=P00311056&campaign=${campaign}`,
+    pricing: { currency: "USD", summary: { fromPrice: 100 } } };
+  let now = 0;
+  let directories = 0;
+  let searches = 0;
+  const exports = {};
+  const imports = {
+    "@/lib/viator-transport": { ...transport, createCatalogueReader: send => transport.createCatalogueReader(send, async ms => { now += ms; }, () => now) },
+    "@/lib/viator-links.mjs": links,
+    "@/lib/shorepath": { profilesBySlug: { [slug]: { name: "Grand Cayman", country: "Cayman Islands" } } },
+    "@/lib/port-intent-guides": { portIntentGuides: [guide] },
+    "@/lib/roatan-products": {}, "@/lib/cozumel-transport": {}, "@/lib/tokyo-yokohama-transfer": {},
+  };
+  const source = await readFile(new URL("../app/api/viator/products/route.ts", import.meta.url), "utf8");
+  runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
+    exports, require: name => { assert.ok(name in imports, name); return imports[name]; }, URL, Response, console: { error() {} },
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    fetch: async value => {
+      const url = new URL(value);
+      if (url.pathname.endsWith("/destinations")) {
+        directories++;
+        assert.equal(url.searchParams.get("campaign-value"), links.DIRECTORY_CAMPAIGN);
+        return Response.json({ destinations: [{ destinationId: 1, name: "Grand Cayman", destinationUrl }] });
+      }
+      searches++;
+      if (searches === 1) return new Response(null, { status: 503 });
+      if (searches === 2) return Response.json({ products: { results: [] } });
+      const invalid = { ...product, productCode: "bad", productUrl: product.productUrl + "&pid=wrong" };
+      return Response.json({ products: { results: searches === 3 ? [invalid] : [invalid, product] } });
+    },
+  });
+  const get = () => exports.GET(new Request(`https://example.com/api/viator/products?port=${slug}&intent=tender-guide`));
+  for (const response of await Promise.all([get(), get()])) {
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get("retry-after"), "60");
+    assert.equal(response.headers.get("cache-control"), "no-store");
+  }
+  assert.equal((await get()).status, 503);
+  assert.equal(searches, 1);
+  now += 60000;
+  const empty = await get();
+  assert.equal(empty.status, 200);
+  assert.equal(empty.headers.get("cache-control"), "no-store");
+  assert.deepEqual((await empty.json()).products, []);
+  assert.equal((await get()).status, 503);
+  const fresh = await get();
+  assert.equal(fresh.status, 200);
+  assert.match(fresh.headers.get("cache-control"), /s-maxage/);
+  const data = await fresh.json();
+  assert.equal(data.destinationUrl, destinationUrl);
+  assert.deepEqual(data.products.map(card => card.productUrl), [product.productUrl]);
+  assert.equal((await get()).status, 200);
+  assert.equal(directories, 1);
+  assert.equal(searches, 4);
+});
+
+test("Cozumel product and destination clicks remain distinct through the in-memory reporting path", async () => {
+  const rows = [];
+  const pending = [];
+  const handler = createHandler(() => ({ async setJSON(key, value) { rows.push(value); } }));
+  const page = "/ports/cozumel/taxi-rates";
+  const send = createMeasurementClient({
+    location: { hostname: "portdayguide.com", pathname: page, search: "?private=discard" },
+    document: { referrer: "" }, navigator: {},
+    fetch: (path, options) => {
+      assert.equal(path, "/.netlify/functions/affiliate-click");
+      const response = handler(request(JSON.parse(options.body)), context);
+      pending.push(response);
+      return response;
+    },
+  });
+  const product = "https://www.viator.com/tours/Cozumel/Driver/d632-22191P1?pid=P00311056&campaign=pdg-cozumel-taxi-rates";
+  const destination = "https://www.viator.com/Cozumel/d632-ttd?pid=P00311056&campaign=pdg-destination-links";
+  for (const [href, placement] of [[product, "cozumel-driver-options"], [product, "cozumel-driver-fallback"], [destination, "directory-cozumel"]]) {
+    const click = affiliateLinkEvent(href, page, placement);
+    assert.equal(send(click), true);
+    assert.equal(send(click), false);
+  }
+  assert.deepEqual((await Promise.all(pending)).map(response => response.status), [204, 204, 204]);
+  const summary = summarizeAffiliateEvents(rows);
+  assert.equal(summary.length, 3);
+  assert.equal(summary.filter(item => item.product === "22191P1" && item.campaign === "pdg-cozumel-taxi-rates").length, 2);
+  assert.ok(summary.some(item => item.product === "destination" && item.campaign === links.DIRECTORY_CAMPAIGN));
+  assert.doesNotMatch(JSON.stringify(rows), /private|discard/);
+});
+
+test("cold workers share one deploy-scoped refresh, respect cooldowns and recover from an expired lease", async () => {
+  let version = 0;
+  const records = new Map();
+  const open = () => ({
+    async getWithMetadata(key) { return records.get(key) || null; },
+    async setJSON(key, data, options) {
+      const entry = records.get(key);
+      if (options.onlyIfNew ? entry : options.onlyIfMatch !== entry?.etag) return { modified: false };
+      const etag = String(++version);
+      records.set(key, { data, etag });
+      return { modified: true, etag };
+    },
+  });
+  let now = 1000;
+  let requests = 0;
+  const read = async () => {
+    requests++;
+    return { items: { cozumel: { destinationId: 632 } }, expiresAt: now + 5000 };
+  };
+  const lookup = (load = read) => transport.sharedDirectory("production", load, open, async () => {}, () => now);
+  const values = await Promise.all([lookup(), lookup(), lookup()]);
+  assert.ok(values.every(item => item.items.cozumel.destinationId === 632));
+  assert.equal(requests, 1);
+  now += 5001;
+  await assert.rejects(lookup(async () => { throw new transport.CatalogueError("/destinations", "throttled", 11); }), /throttled/);
+  await assert.rejects(lookup(), { retryAfter: 11 });
+  assert.equal(requests, 1);
+  now += 11000;
+  await lookup();
+  assert.equal(requests, 2);
+  records.set("production", { etag: "abandoned", data: { loadingUntil: now - 1 } });
+  await lookup();
+  assert.equal(requests, 3);
+  assert.ok((await transport.sharedDirectory("production", read, () => { throw Error("offline"); })).items.cozumel);
 });

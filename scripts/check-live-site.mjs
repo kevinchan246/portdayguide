@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { HEALTH_TARGETS, PRODUCTION_ORIGIN, inspectTarget, parseBaseUrl } from "../lib/site-health.mjs";
 
-const TIMEOUT_MS = 10_000;
+const TIMEOUT_MS = 16_000;
 const BODY_LIMIT = 2 * 1024 * 1024;
 
 function options(args) {
@@ -59,9 +59,14 @@ async function inspect(target, config) {
         headers: { Accept: target.kind === "products" ? "application/json" : target.kind === "page" ? "text/html" : "*/*" },
       });
       if (attempt === 1 && [429, 502, 503, 504].includes(response.status)) {
-        await response.body?.cancel();
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        continue;
+        const retry = response.headers.get("retry-after");
+        const seconds = retry && !/^\d+$/.test(retry) ? (Date.parse(retry) - Date.now()) / 1000 : Number(retry);
+        if (Number.isFinite(seconds) && seconds <= 60) {
+          await response.body?.cancel();
+          await new Promise(resolve => setTimeout(resolve, Math.max(1, seconds) * 1000));
+          continue;
+        }
+        // Do not retry ahead of an upstream cooldown or exceed the CI budget.
       }
       const body = response.status === 200 ? await boundedText(response) : "";
       if (response.status !== 200) await response.body?.cancel();
