@@ -234,6 +234,7 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
     images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/transfer.jpg" }] }],
     pricing: { currency: "USD", summary: { fromPrice: 123 } },
   });
+  let bulkAttempts = 0;
   const forward = product("forward", "Tokyo City to Yokohama Cruise Port - Private Transfer");
   const searches = [];
   const exports = {};
@@ -272,6 +273,7 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
         ] } });
       }
       assert.equal(path, "/partner/availability/schedules/bulk");
+      bulkAttempts++;
       assert.deepEqual(body.productCodes, ["forward"]);
       return Response.json({ availabilitySchedules: [] });
     },
@@ -285,6 +287,8 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
   ]);
   assert.deepEqual(payload.products.map(item => item.productCode), ["forward"]);
   assert.equal(payload.products[0].price, 123);
+  assert.equal(bulkAttempts, 0);
+  assert.ok(payload.products[0].unitSelection);
   assert.equal(payload.products[0].pricingPackageType, null);
 });
 
@@ -317,7 +321,7 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
   runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
     exports, require: name => { assert.ok(name in imports, name); return imports[name]; },
     URL, Response, AbortSignal, console,
-    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_BULK_PRICING: "true", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
     fetch: async (url, options) => {
       const path = new URL(url).pathname;
       if (path === "/partner/destinations") return Response.json({ destinations: [
@@ -410,7 +414,7 @@ test("Mahahual transport API excludes inland trips and beach admission without t
   runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
     exports, require: name => { assert.ok(name in imports, name); return imports[name]; },
     URL, Response, AbortSignal, console,
-    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_BULK_PRICING: "true", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
     fetch: async (url, options) => {
       const path = new URL(url).pathname;
       if (path === "/partner/destinations") return Response.json({ destinations: [
@@ -474,7 +478,7 @@ test("Costa Maya comparison API excludes inland excursions and keeps one reviewe
   runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
     exports, require: name => { assert.ok(name in imports, name); return imports[name]; },
     URL, Response, AbortSignal, console,
-    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_BULK_PRICING: "true", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
     fetch: async (url, options) => {
       const path = new URL(url).pathname;
       if (path === "/partner/destinations") return Response.json({ destinations: [

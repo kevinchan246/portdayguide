@@ -67,7 +67,7 @@ test("pricing coverage warns once across distinct priced products without failin
   }, { pricingSamples });
   assert.equal(inspect([{ ...card(11), productUrl: "" }]).state, "failure");
   assert.equal(inspect([card(1), card(2), card(3), card(4), card(5), { ...card(12), price: null }, { ...card(13), productCode: " " }]).state, "pass");
-  assert.deepEqual(summarizePricingUnits(pricingSamples), { total: 5, missing: 5, issues: [] });
+  assert.deepEqual(summarizePricingUnits(pricingSamples), { total: 5, missing: 5, onDemand: 0, issues: [] });
   assert.equal(inspect([card(1, "PER_PERSON"), card(6), card(7), card(8), card(9, "other")],
     [{ product: card(10, "UNIT") }, { product: card(1) }]).state, "pass");
   const coverage = summarizePricingUnits(pricingSamples);
@@ -76,7 +76,9 @@ test("pricing coverage warns once across distinct priced products without failin
   assert.deepEqual(codes(coverage.issues), ["pricing_units_sparse"]);
   assert.equal(coverage.issues[0].severity, "warning");
   inspect([card(6, "UNIT")]);
-  assert.deepEqual(summarizePricingUnits(pricingSamples), { total: 10, missing: 7, issues: [] });
+  assert.deepEqual(summarizePricingUnits(pricingSamples), { total: 10, missing: 7, onDemand: 0, issues: [] });
+  inspect([card(1), ...[2, 3, 4, 5, 7, 8, 9].map(id => ({ ...card(id), unitSelection: "123P" + id + ".600000." + "a".repeat(43) }))]);
+  assert.deepEqual(summarizePricingUnits(pricingSamples), { total: 10, missing: 0, onDemand: 7, issues: [] });
 });
 
 test("robots honors path-specific rules, search crawler groups, allow precedence and preview exclusion", () => {

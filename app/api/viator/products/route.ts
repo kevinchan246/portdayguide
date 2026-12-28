@@ -353,7 +353,10 @@ async function addOfficialPricingUnits(apiRoot: string, apiKey: string, products
   if (!unresolved.length) return uniqueProducts;
   const withSelection = (product: ViatorProductCard) => product.pricingPackageType ? product :
     { ...product, unitSelection: unitSelection(apiKey, product.productCode) };
-  if (bulkBlockedUntil > Date.now()) return uniqueProducts.map(withSelection);
+  // Bulk schedules require separately granted catalogue access.
+  if (process.env.VIATOR_BULK_PRICING !== "true" || bulkBlockedUntil > Date.now()) {
+    return uniqueProducts.map(withSelection);
+  }
   try {
     const data = await readCatalogue<{ availabilitySchedules?: Array<{ productCode?: string } & Record<string, unknown>> }>(`${apiRoot}/availability/schedules/bulk`, {
       method: "POST",
