@@ -13,29 +13,38 @@ const origin = process.env.TEST_BASE_URL || "http://127.0.0.1:4173";
 test("scoped cards preserve attributed destinations and distinguish missing, person and group price units", async () => {
   const source = await readFile(new URL("../components/IntentViatorCards.tsx", import.meta.url), "utf8");
   const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+  const priceSource = await readFile(new URL("../components/ViatorPrice.tsx", import.meta.url), "utf8");
+  const priceExports = {};
+  runInNewContext(ts.transpileModule(priceSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText, {
+    exports: priceExports, require: name => ({ react: React, "react/jsx-runtime": jsx, "@/lib/viator": { viatorPriceUnitLabel } })[name],
+  });
   const product = { productCode: "test", productUrl: "https://www.viator.com/tours/Cozumel/Driver/d632-test?pid=P00311056&campaign=pdg-cozumel-taxi-rates", title: "Driver", duration: "5 hrs", price: 100, currency: "USD", imageUrl: "/test.jpg", imageAlt: "Test", rating: null, reviewCount: 0 };
   const render = (pricingPackageType, portSlug = "cozumel", topic = "taxi-rates", status = "available") => {
     let state = 0;
     const exports = {};
-    const imports = { "react": { ...React, useEffect() {}, useState: () => [state++ === 0 ? { products: status === "available" ? [{ ...product, pricingPackageType }] : [] } : status === "failed", () => {}] }, "react/jsx-runtime": jsx, "@/lib/viator": { viatorPriceUnitLabel }, "@/lib/roatan-products": {} };
+    const imports = { "react": { ...React, useEffect() {}, useState: () => [state++ === 0 ? { products: status === "available" ? [{ ...product, pricingPackageType }] : [] } : status === "failed", () => {}] }, "react/jsx-runtime": jsx, "./ViatorPrice": priceExports, "@/lib/roatan-products": {} };
     runInNewContext(compiled, { exports, require: name => { assert.ok(name in imports, name); return imports[name]; } });
     return renderToStaticMarkup(exports.IntentViatorCards({ portSlug, topic, portName: "Test", heading: "Options" }));
   };
   const unknown = render(null);
-  assert.match(unknown, /Price unit not supplied/);
+  assert.match(unknown, /Confirm per-person or group pricing/);
+  assert.match(unknown, /From <strong>\$100/);
+  const selectable = renderToStaticMarkup(React.createElement(priceExports.ViatorPrice, { product: { ...product, unitSelection: "issued" } }));
+  assert.match(selectable, /<button .*Per person or group\?/);
+  assert.doesNotMatch(selectable, /href=|per adult/);
   assert.match(unknown, /data-affiliate-placement="cozumel-driver-options"/);
   assert.match(unknown, /pid=P00311056&amp;campaign=pdg-cozumel-taxi-rates/);
   assert.match(unknown, /rel="sponsored nofollow noopener"/);
-  assert.doesNotMatch(render("UNIT"), /Price unit not supplied/);
+  assert.doesNotMatch(render("UNIT"), /Confirm per-person or group pricing/);
   assert.match(render("UNIT"), /per group/);
   assert.match(render("PER_PERSON"), /per person/);
-  assert.match(render(null, "yokohama-tokyo", "tokyo-to-yokohama-cruise-terminal"), /Price unit not supplied/);
+  assert.match(render(null, "yokohama-tokyo", "tokyo-to-yokohama-cruise-terminal"), /Confirm per-person or group pricing/);
   for (const [slug, topic, campaign, code] of [
     ["cozumel", "taxi-rates", "pdg-cozumel-taxi-rates", "22191P1"],
     ["george-town-grand-cayman", "tender-guide", "pdg-grand-cayman-tender-guide", "10309P20"],
     ["george-town-grand-cayman", "seven-mile-beach-from-port", "pdg-grand-cayman-seven-mile-beach", "5697779P5"],
   ]) {
-    assert.match(render(null, slug, topic), /Price unit not supplied/);
+    assert.match(render(null, slug, topic), /Confirm per-person or group pricing/);
     const failed = render(null, slug, topic, "failed");
     assert.match(failed, /data-inventory="request-failed"/);
     assert.ok(failed.includes(`campaign=${campaign}&amp;pid=P00311056`));
@@ -45,7 +54,7 @@ test("scoped cards preserve attributed destinations and distinguish missing, per
     assert.doesNotMatch(failed, /From |\$|viator-card-skeleton/);
     assert.equal(render(null, slug, topic, "empty"), "");
   }
-  assert.doesNotMatch(render(null, "roatan", "mahogany-bay-vs-coxen-hole"), /Price unit not supplied/);
+  assert.match(render(null, "roatan", "mahogany-bay-vs-coxen-hole"), /Confirm per-person or group pricing/);
 });
 
 test("decision links resolve to visible sections and preserve the two Yokohama travel directions", async () => {

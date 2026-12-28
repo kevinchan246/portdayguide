@@ -8,7 +8,7 @@ import { PINTEREST_ITEMS, buildPinterestFeed, pinterestDestination } from "../li
 test("curated RSS uses stable unique IDs and one image per resource", () => {
   const xml = buildPinterestFeed();
   assert.equal(xml, buildPinterestFeed());
-  assert.ok(PINTEREST_ITEMS.length >= 9);
+  assert.ok(PINTEREST_ITEMS.length >= 14);
   assert.equal((xml.match(/<item>/g) || []).length, PINTEREST_ITEMS.length);
   assert.equal((xml.match(/<media:content /g) || []).length, PINTEREST_ITEMS.length);
   assert.equal((xml.match(/<guid isPermaLink="false">/g) || []).length, PINTEREST_ITEMS.length);
@@ -17,7 +17,7 @@ test("curated RSS uses stable unique IDs and one image per resource", () => {
   assert.throws(() => buildPinterestFeed([PINTEREST_ITEMS[0], PINTEREST_ITEMS[0]]), /unique/);
 });
 
-test("approved six-Pin queue preserves pixels, copy, earlier RSS and staggered ownership", async () => {
+test("all six scenic Pins preserve approved pixels, copy, links and spacing", async () => {
   const root = new URL("../docs/pinterest-batches/2026-10-31/", import.meta.url);
   const manifest = JSON.parse(await readFile(new URL("manifest.json", root), "utf8"));
   const ledger = JSON.parse(await readFile(new URL("release-ledger.json", root), "utf8"));
@@ -25,8 +25,9 @@ test("approved six-Pin queue preserves pixels, copy, earlier RSS and staggered o
   assert.equal(ledger.approvedHead, "664f07595bb5c1fba15335202c017a8ae10a5553");
   assert.equal(ledger.pins.length, 6);
   assert.equal(new Set(ledger.pins.map(p => p.targetDate)).size, 6);
-  const ids = new Set(ledger.pins.map(p => p.id));
-  const earlier = PINTEREST_ITEMS.filter(p => !ids.has(p.id));
+  assert.equal(new Set(ledger.pins.map(p => p.id)).size, 6);
+  // Future releases can add GUIDs while the pre-batch feed stays byte-stable.
+  const earlier = PINTEREST_ITEMS.filter(p => Date.parse(p.publishedAt) < Date.parse("2026-11-04T21:50:53Z"));
   assert.equal(earlier.length, 8);
   assert.equal(createHash("sha256").update(buildPinterestFeed(earlier)).digest("hex"), "9080a0782c221d3a11fbd710efade38581e50d6702fdd68333ec38a6e7adb451");
   const pageTimes = new Map();
@@ -41,16 +42,13 @@ test("approved six-Pin queue preserves pixels, copy, earlier RSS and staggered o
     for (const key of ["author", "sourceUrl", "license", "licenseUrl"]) assert.equal(credit[key], source[key]);
     for (const value of [source.author, source.sourceUrl, source.licenseUrl, "Cropped; gradients and type added."]) assert.ok(approved.description.includes(value));
     const live = PINTEREST_ITEMS.find(p => p.id === queued.id);
-    if (queued.status === "queued-for-existing-acquisition-run") {
-      assert.equal(live, undefined, "Queued dates must not leak into static RSS");
-      assert.equal(queued.feedItemDate, null);
-    } else {
-      assert.ok(live);
-      assert.equal(live.title, approved.title); assert.equal(live.description, approved.description);
-      assert.equal(pinterestDestination(live), approved.destination);
-      assert.equal(live.imagePath, queued.imagePath); assert.equal(live.publishedAt, queued.feedItemDate);
-    }
-    if (!live) continue;
+    assert.ok(live, queued.id);
+    assert.notEqual(queued.status, "queued-for-existing-acquisition-run");
+    assert.equal(live.title, approved.title);
+    assert.equal(live.description, approved.description);
+    assert.equal(pinterestDestination(live), approved.destination);
+    assert.equal(live.imagePath, queued.imagePath);
+    assert.equal(live.publishedAt, queued.feedItemDate);
 
     const feedTime = Date.parse(live.publishedAt);
     const page = new URL(queued.destination).pathname;

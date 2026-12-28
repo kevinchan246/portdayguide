@@ -234,6 +234,7 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
     images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/transfer.jpg" }] }],
     pricing: { currency: "USD", summary: { fromPrice: 123 } },
   });
+  let bulkAttempts = 0;
   const forward = product("forward", "Tokyo City to Yokohama Cruise Port - Private Transfer");
   const searches = [];
   const exports = {};
@@ -272,6 +273,7 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
         ] } });
       }
       assert.equal(path, "/partner/availability/schedules/bulk");
+      bulkAttempts++;
       assert.deepEqual(body.productCodes, ["forward"]);
       return Response.json({ availabilitySchedules: [] });
     },
@@ -285,6 +287,8 @@ test("Tokyo transfer API searches both catalogs and only returns forward transfe
   ]);
   assert.deepEqual(payload.products.map(item => item.productCode), ["forward"]);
   assert.equal(payload.products[0].price, 123);
+  assert.equal(bulkAttempts, 0);
+  assert.ok(payload.products[0].unitSelection);
   assert.equal(payload.products[0].pricingPackageType, null);
 });
 
@@ -299,6 +303,8 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
     pricing: { currency: "USD", summary: { fromPrice: price } },
   });
   const workshop = product("467011P1", "WA-DAIKO RHYTHM QUEST Japanese drum experience", 45);
+  let lookups = 0;
+  let detail = { productCode: "467011P3", status: "ACTIVE", pricingInfo: { type: "UNIT" } };
   const performance = product("467011P3", "UTAGE Japanese Music Show at Tempo Harbor Theater", 28);
   const searches = [];
   const exports = {};
@@ -315,13 +321,18 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
   runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
     exports, require: name => { assert.ok(name in imports, name); return imports[name]; },
     URL, Response, AbortSignal, console,
-    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_BULK_PRICING: "true", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
     fetch: async (url, options) => {
       const path = new URL(url).pathname;
       if (path === "/partner/destinations") return Response.json({ destinations: [
         { destinationId: 1, name: "Japan", type: "COUNTRY" },
         { destinationId: 333, name: "Osaka", type: "CITY", parentDestinationId: 1 },
       ] });
+      if (path === "/partner/products/467011P3") {
+        assert.equal(options.method, "GET");
+        lookups++;
+        return Response.json(detail);
+      }
       const body = JSON.parse(options.body);
       if (path === "/partner/search/freetext") {
         assert.equal(body.productFiltering.destination, "333");
@@ -337,7 +348,7 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
       assert.equal(path, "/partner/availability/schedules/bulk");
       assert.deepEqual([...body.productCodes].sort(), ["467011P1", "467011P3"]);
       return Response.json({ availabilitySchedules: [
-        { productCode: "467011P1", pricingRecords: [{ pricingPackageType: "PER_PERSON" }] },
+        { productCode: "467011P1", bookableItems: [{ seasons: [{ pricingRecords: [{ pricingDetails: [{ pricingPackageType: "PER_PERSON" }] }] }] }] },
       ] });
     },
   });
@@ -347,6 +358,25 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
   assert.deepEqual(searches, guide.viator.searchQueries);
   assert.deepEqual(payload.products.map(item => item.productCode).sort(), ["467011P1", "467011P3"]);
   assert.equal(payload.campaign, "pdg-osaka-kaiyukan-from-cruise-port");
+  const token = payload.products.find(item => item.productCode === performance.productCode).unitSelection;
+  assert.ok(token && !token.includes("test-only"));
+  assert.equal(payload.products.find(item => item.productCode === workshop.productCode).unitSelection, undefined);
+  const choose = (selection = token) => exports.GET(new Request("https://example.com/api/viator/products?selection=" + encodeURIComponent(selection)));
+  assert.equal((await choose(token.replace("467011P3", "467011P1"))).status, 400);
+  assert.equal((await choose(transport.unitSelection("test-only", "467011P3", 0))).status, 400);
+  assert.equal(lookups, 0);
+  const responses = await Promise.all([choose(), choose()]);
+  assert.equal(lookups, 1);
+  assert.deepEqual(await responses[0].json(), { productCode: "467011P3", pricingPackageType: "UNIT" });
+  detail.pricingInfo.type = "PER_PERSON";
+  assert.equal((await (await choose()).json()).pricingPackageType, "PER_PERSON");
+  for (const update of [{ status: "INACTIVE" }, { productCode: "other" }, { pricingPackageType: "UNIT" }, { pricingInfo: {} }]) {
+    detail = { productCode: "467011P3", status: "ACTIVE", pricingInfo: { type: "PER_PERSON" }, ...update };
+    const missing = await choose();
+    assert.equal((await missing.json()).pricingPackageType, null);
+    assert.equal(missing.headers.get("cache-control"), "no-store");
+  }
+  assert.doesNotMatch(response.headers.get("cache-control"), /stale/);
   for (const item of payload.products) {
     const original = item.productCode === workshop.productCode ? workshop : performance;
     assert.equal(item.price, original.pricing.summary.fromPrice);
@@ -384,7 +414,7 @@ test("Mahahual transport API excludes inland trips and beach admission without t
   runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
     exports, require: name => { assert.ok(name in imports, name); return imports[name]; },
     URL, Response, AbortSignal, console,
-    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_BULK_PRICING: "true", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
     fetch: async (url, options) => {
       const path = new URL(url).pathname;
       if (path === "/partner/destinations") return Response.json({ destinations: [
@@ -448,7 +478,7 @@ test("Costa Maya comparison API excludes inland excursions and keeps one reviewe
   runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
     exports, require: name => { assert.ok(name in imports, name); return imports[name]; },
     URL, Response, AbortSignal, console,
-    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_BULK_PRICING: "true", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
     fetch: async (url, options) => {
       const path = new URL(url).pathname;
       if (path === "/partner/destinations") return Response.json({ destinations: [

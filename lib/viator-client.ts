@@ -19,14 +19,9 @@ export function loadViatorProducts(portSlug: string, signal?: AbortSignal) {
   const request = fetch(productsUrl(portSlug))
     .then(async (response) => {
       if (!response.ok) throw await response.json() as ViatorApiErrorPayload;
-      const payload = await response.json() as ViatorProductsPayload;
-      if (!payload.products.length) requests.delete(portSlug);
-      return payload;
+      return response.json() as Promise<ViatorProductsPayload>;
     })
-    .catch((error) => {
-      requests.delete(portSlug);
-      throw error;
-    });
+    .finally(() => { requests.delete(portSlug); });
   requests.set(portSlug, request);
   return request;
 }

@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { loadViatorProducts } from "@/lib/viator-client";
-import { viatorPriceUnitLabel, type ViatorProductsPayload } from "@/lib/viator";
+import { ViatorPrice } from "./ViatorPrice";
+import { type ViatorProductsPayload } from "@/lib/viator";
 import { osakaExcursionTiming, osakaIndependentPlans } from "@/lib/osaka-planning";
 import osakaStyles from "./OsakaPlanning.module.css";
 
@@ -14,10 +15,6 @@ type EditorialPick = {
 
 function normalize(value: string) {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
-}
-
-function currency(value: number, code: string) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: code, maximumFractionDigits: value % 1 ? 2 : 0 }).format(value);
 }
 
 export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: string; portName: string; items: EditorialPick[] }) {
@@ -47,7 +44,6 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
         const product = match?.product;
         const independent = isOsaka ? osakaIndependentPlans[item.name] : undefined;
         const timing = isOsaka && product ? osakaExcursionTiming(item.name, product.duration) : undefined;
-        const priceUnit = product ? viatorPriceUnitLabel(product.pricingPackageType) : null;
         return <article className="activity-excursion-card" data-activity-excursion-card key={item.name}>
           <div className="activity-editorial">
             <div className="activity-kicker"><span>0{index + 1}</span><small>{independent?.priority ?? item.priority}</small></div>
@@ -76,7 +72,7 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
                 {product.rating !== null ? <span><b>{product.rating.toFixed(1)} ★</b> ({product.reviewCount.toLocaleString()})</span> : <span>New on Viator</span>}
               </div>
               {timing && <p className={osakaStyles.qualification} data-status={timing.status}>{timing.note}</p>}
-              <div className="activity-match-action"><div><small>From</small><strong>{currency(product.price, product.currency)}</strong>{priceUnit && <span>{priceUnit}</span>}</div><a href={product.productUrl} target="_blank" rel="sponsored nofollow noopener">{timing ? "Check tour details" : "View excursion"} <span aria-hidden="true">↗</span></a></div>
+              <div className="activity-match-action"><ViatorPrice key={product.productCode} product={product} /><a href={product.productUrl} target="_blank" rel="sponsored nofollow noopener">{timing ? "Check tour details" : "View excursion"} <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>}
 

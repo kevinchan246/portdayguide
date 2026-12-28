@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { HEALTH_TARGETS, PRODUCTION_ORIGIN, inspectTarget, parseBaseUrl } from "../lib/site-health.mjs";
+import { HEALTH_TARGETS, PRODUCTION_ORIGIN, inspectTarget, parseBaseUrl, summarizePricingUnits } from "../lib/site-health.mjs";
 
 const TIMEOUT_MS = 16_000;
 const BODY_LIMIT = 2 * 1024 * 1024;
@@ -88,10 +88,11 @@ async function inspect(target, config) {
 async function main() {
   const config = options(process.argv.slice(2));
   if (config.help) {
-    console.log("Usage: node scripts/check-live-site.mjs [--base-url HTTPS_OR_LOCALHOST_ORIGIN] [--output outputs/site-health.json]\nRead-only GET checks; at most 3 concurrent requests and one retry. Production canonicals remain required on previews; preview noindex is accepted. Failures and incomplete checks exit 1; empty inventory warns and exits 0.");
+    console.log("Usage: node scripts/check-live-site.mjs [--base-url HTTPS_OR_LOCALHOST_ORIGIN] [--output outputs/site-health.json]\nRead-only GET checks; at most 3 concurrent requests and one retry. Production canonicals remain required on previews; preview noindex is accepted. Failures and incomplete checks exit 1. Empty inventory and sparse pricing units only warn.");
     return;
   }
   const checkedAt = new Date().toISOString();
+  config.pricingSamples = new Map();
   const checks = new Array(HEALTH_TARGETS.length);
   let next = 0;
   await Promise.all(Array.from({ length: 3 }, async () => {
@@ -102,7 +103,9 @@ async function main() {
   }));
   const summary = { pass: 0, warning: 0, failure: 0 };
   for (const check of checks) summary[check.state]++;
-  const report = { schemaVersion: 1, checkedAt, baseUrl: config.baseUrl, mode: config.preview ? "preview" : "production", state: summary.failure ? "failure" : summary.warning ? "warning" : "pass", summary, checks };
+  const pricingUnits = summarizePricingUnits(config.pricingSamples);
+  const state = summary.failure ? "failure" : summary.warning || pricingUnits.issues.length ? "warning" : "pass";
+  const report = { schemaVersion: 1, checkedAt, baseUrl: config.baseUrl, mode: config.preview ? "preview" : "production", state, summary, pricingUnits, checks };
   const json = `${JSON.stringify(report, null, 2)}\n`;
   if (config.output) {
     await mkdir(path.dirname(config.output), { recursive: true });

@@ -2,11 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { viatorPriceUnitLabel, type FeaturedViatorProductsPayload, type ViatorApiErrorPayload } from "@/lib/viator";
-
-function currency(value: number, code: string) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: code, maximumFractionDigits: value % 1 ? 2 : 0 }).format(value);
-}
+import { ViatorPrice } from "./ViatorPrice";
+import { type FeaturedViatorProductsPayload, type ViatorApiErrorPayload } from "@/lib/viator";
 
 export function FeaturedViatorDeals() {
   const [data, setData] = useState<FeaturedViatorProductsPayload | null>(null);
@@ -30,16 +27,18 @@ export function FeaturedViatorDeals() {
 
   return <div className="viator-product-grid featured-viator-grid">
     {data.products.map((product) => {
-      const priceUnit = viatorPriceUnitLabel(product.pricingPackageType);
-      return <a className="viator-product-card" data-affiliate-placement="featured-products" data-affiliate-product={product.productCode} href={product.productUrl} target="_blank" rel="sponsored nofollow noopener" key={product.productCode} aria-label={`${product.title} in ${product.portName}, opens on Viator`}>
+      return <article className="viator-product-card tour-listing" key={product.productCode}>
+        <a className="tour-link" data-affiliate-placement="featured-products" data-affiliate-product={product.productCode} href={product.productUrl} target="_blank" rel="sponsored nofollow noopener" aria-label={`${product.title} in ${product.portName}, opens on Viator`}>
       <div className="viator-card-image">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={product.imageUrl} alt={product.imageAlt} loading="lazy" />
         <b className="featured-value-badge">Best value</b>
         {product.likelyToSellOut && <span>Likely to sell out</span>}
       </div>
-      <div className="viator-card-body"><span className="featured-port-link">{product.portName}</span><h3>{product.title}</h3><div className="viator-card-features"><span>◷ {product.duration}</span>{product.freeCancellation && <span className="free-cancel">✓ Free cancellation</span>}</div><div className="viator-card-rating">{product.rating !== null ? <><b>{product.rating.toFixed(1)}</b><span aria-hidden="true">★</span><small>({product.reviewCount.toLocaleString()})</small></> : <small>New on Viator</small>}</div><div className="viator-card-price"><span>from</span>{product.priceBeforeDiscount && <del>{currency(product.priceBeforeDiscount, product.currency)}</del>}<strong>{currency(product.price, product.currency)}</strong>{priceUnit && <small>{priceUnit}</small>}</div></div>
-    </a>;
+      <div className="viator-card-body"><span className="featured-port-link">{product.portName}</span><h3>{product.title}</h3><div className="viator-card-features"><span>◷ {product.duration}</span>{product.freeCancellation && <span className="free-cancel">✓ Free cancellation</span>}</div><div className="viator-card-rating">{product.rating !== null ? <><b>{product.rating.toFixed(1)}</b><span aria-hidden="true">★</span><small>({product.reviewCount.toLocaleString()})</small></> : <small>New on Viator</small>}</div></div>
+        </a>
+        <ViatorPrice key={product.productCode} product={product} />
+      </article>;
     })}
   </div>;
 }

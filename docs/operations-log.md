@@ -2,6 +2,13 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-28 04:12 UTC — Excursion pricing and Yokohama checklist
+
+- Checked main at `535411d`, open work, production deploy and live health. No changes to product selection, partner campaigns, click tracking or the three unrelated open PRs.
+- Give all five card layouts a shared pricing control. If the catalogue has no explicit unit, the reader can select a single product to inspect its pricing basis via [Viator product content](https://docs.viator.com/partner-api/technical/). Keep the booking link independent. Never guess a unit or promise date-specific availability. Limit search cache lifetime and summarize missing units in the existing daily checks.
+- Add the sixth scenic Pin to the native feed with its original title, artwork and transfer-checklist destination. The [ledger](pinterest-batches/2026-10-31/release-ledger.json) distinguishes preparation, production supply and Pinterest import.
+- Local production build and tests passed. Mocked browser checks covered known and unavailable units at 375 and 1280 pixels. The first preview resolved both per-person and group units on selection. The revised implementation leaves bulk schedules off by default. See [PR #56](https://github.com/kevinchan246/portdayguide/pull/56) for CI, deployment and live checks. Compare future referral and purchase evidence privately.
+
 ## 2026-12-21 14:04 UTC — Tokyo embarkation route diagram
 
 - Started from `5e3f23053c2f42a171b7e7f223e2405419f8a2b8` after reviewing open changes, CI, the production deploy and all 12 pre-release checks. The owner requested a more visual answer and a smaller ramp photograph.

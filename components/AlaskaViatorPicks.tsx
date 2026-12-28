@@ -2,15 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { viatorPriceUnitLabel, type AlaskaViatorProductsPayload } from "@/lib/viator";
-
-function currency(value: number, code: string) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: code,
-    maximumFractionDigits: value % 1 ? 2 : 0,
-  }).format(value);
-}
+import { ViatorPrice } from "./ViatorPrice";
+import { type AlaskaViatorProductsPayload } from "@/lib/viator";
 
 export function AlaskaViatorPicks() {
   const [data, setData] = useState<AlaskaViatorProductsPayload | null>(null);
@@ -32,25 +25,19 @@ export function AlaskaViatorPicks() {
 
   const cards = unavailable ? <p className="booking-check">{failed ? "Current excursion options could not be loaded." : "No matching excursion cards were returned for this collection."} Use the <Link href="/ports/regions/alaska-pacific-northwest">Alaska port guides</Link> to compare local activities and pickup requirements, then check your date directly before booking.</p> : data ? <div className="intent-viator-grid" data-alaska-viator-count={data.products.length}>
     {data.products.map((product) => {
-      const priceUnit = viatorPriceUnitLabel(product.pricingPackageType);
-      return <a
-        className="intent-viator-card"
-        data-affiliate-placement="alaska-products" data-affiliate-product={product.productCode} href={product.productUrl}
-        target="_blank"
-        rel="sponsored nofollow noopener"
-        key={`${product.portSlug}-${product.productCode}`}
-        aria-label={`${product.title} in ${product.portName}, opens on Viator`}
-      >
+      return <article className="intent-viator-card tour-listing" key={`${product.portSlug}-${product.productCode}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={product.imageUrl} alt={product.imageAlt} loading="lazy" />
         <div>
           <span>{product.portName} · {product.highlight} · {product.duration}{product.freeCancellation ? " · Free cancellation" : ""}</span>
           <h3>{product.title}</h3>
           <p>{product.rating !== null ? `${product.rating.toFixed(1)} ★ · ${product.reviewCount.toLocaleString()} reviews` : "New on Viator"}</p>
-          <strong>From {currency(product.price, product.currency)} {priceUnit || ""}</strong>
-          <b>View excursion ↗</b>
+          <ViatorPrice key={product.productCode} product={product} />
+          <a className="tour-link" data-affiliate-placement="alaska-products" data-affiliate-product={product.productCode}
+            href={product.productUrl} target="_blank" rel="sponsored nofollow noopener"
+            aria-label={`${product.title} in ${product.portName}, opens on Viator`}><b>View excursion ↗</b></a>
         </div>
-      </a>;
+      </article>;
     })}
   </div> : <div className="intent-viator-grid" aria-label="Loading direct Viator matches for featured Alaska cruise ports">
     {[0, 1, 2, 3].map((item) => <div className="viator-card-skeleton" key={item}><span /><div><i /><i /><i /></div></div>)}
