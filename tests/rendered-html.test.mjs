@@ -574,7 +574,7 @@ test("Viator price units come from API pricingPackageType and never default to p
   assert.match(types, /pricingPackageType === "UNIT"\) return "per group"/);
   assert.match(types, /pricingPackageType === "PER_PERSON"\) return "per person"/);
   [topThings, featured, productCards].forEach((source) => {
-    assert.match(source, /viatorPriceUnitLabel/);
+    assert.match(source, /<ViatorPrice [^>]+product=\{product\}/);
     assert.doesNotMatch(source, /per adult/i);
   });
   assert.doesNotMatch(topThings, /No close live match found|Matched from current Viator listing text|Matched live excursion/i);
@@ -894,7 +894,7 @@ test("intent Viator searches use page-level campaigns and preserve sponsored pri
   assert.match(route, /titleMatches/);
   assert.match(route, /slice\(0, 4\)/);
   assert.match(cards, /rel="sponsored nofollow noopener"/);
-  assert.match(cards, /viatorPriceUnitLabel\(product\.pricingPackageType\)/);
+  assert.match(cards, /<ViatorPrice [^>]+product=\{product\}/);
   assert.match(guides, /pdg-costa-maya-to-mahahual/);
   assert.match(guides, /pdg-grand-cayman-seven-mile-beach/);
   assert.match(guides, /Grand Cayman Seven Mile Beach cruise port transfer/);

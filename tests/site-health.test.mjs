@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PAGE_PATHS, PRODUCTION_ORIGIN, checkPage, checkProducts, checkRobots, checkSitemap, classifyStatus, inspectTarget, parseBaseUrl } from "../lib/site-health.mjs";
+import { PAGE_PATHS, PRODUCTION_ORIGIN, checkPage, checkProducts, checkRobots, checkSitemap, classifyStatus, inspectTarget, parseBaseUrl, summarizePricingUnits } from "../lib/site-health.mjs";
 
 const body = "Use this practical port guide to compare terminal directions, travel time, meeting points, luggage limits, and return options before choosing your route.";
 const html = (path = "/planner", extra = "") => `<html><head><link rel="canonical" href="${PRODUCTION_ORIGIN}${path}">${extra}</head><body><h1>Plan a port day</h1><p>${body}</p><a href="/ports/yokohama-tokyo">Yokohama port guide</a></body></html>`;
@@ -57,6 +57,26 @@ test("empty inventory is a warning, malformed API data is a failure", () => {
   assert.ok(codes(checkProducts("<html>blocked</html>")).includes("products_invalid_json"));
   assert.ok(codes(checkProducts(JSON.stringify({ campaign, products: {} }))).includes("products_invalid_shape"));
   assert.ok(codes(checkProducts(JSON.stringify({ products: [] }))).includes("products_campaign_invalid"));
+});
+
+test("pricing coverage warns once across distinct priced products without failing any endpoint", () => {
+  const pricingSamples = new Map();
+  const card = (id, pricingPackageType = null) => ({ productCode: `123P${id}`, price: 50, productUrl, pricingPackageType });
+  const inspect = (products, recommendations = []) => inspectTarget({ kind: "products" }, {
+    status: 200, body: JSON.stringify({ campaign, products, recommendations }),
+  }, { pricingSamples });
+  assert.equal(inspect([{ ...card(11), productUrl: "" }]).state, "failure");
+  assert.equal(inspect([card(1), card(2), card(3), card(4), card(5), { ...card(12), price: null }, { ...card(13), productCode: " " }]).state, "pass");
+  assert.deepEqual(summarizePricingUnits(pricingSamples), { total: 5, missing: 5, issues: [] });
+  assert.equal(inspect([card(1, "PER_PERSON"), card(6), card(7), card(8), card(9, "other")],
+    [{ product: card(10, "UNIT") }, { product: card(1) }]).state, "pass");
+  const coverage = summarizePricingUnits(pricingSamples);
+  assert.equal(coverage.total, 10);
+  assert.equal(coverage.missing, 8);
+  assert.deepEqual(codes(coverage.issues), ["pricing_units_sparse"]);
+  assert.equal(coverage.issues[0].severity, "warning");
+  inspect([card(6, "UNIT")]);
+  assert.deepEqual(summarizePricingUnits(pricingSamples), { total: 10, missing: 7, issues: [] });
 });
 
 test("robots honors path-specific rules, search crawler groups, allow precedence and preview exclusion", () => {

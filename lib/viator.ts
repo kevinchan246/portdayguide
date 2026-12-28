@@ -16,6 +16,7 @@ export type ViatorProductCard = {
   currency: string;
   pricingPackageType: ViatorPricingPackageType | null;
   productUrl: string;
+  unitSelection?: string;
 };
 
 export type ViatorHighlightRecommendation = {

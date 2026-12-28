@@ -1,4 +1,4 @@
-import { CatalogueError, createCatalogueReader, sharedDirectory, singleFlight } from "@/lib/viator-transport";
+import { CatalogueError, createCatalogueReader, sharedDirectory, singleFlight, unitSelection, selectedCode } from "@/lib/viator-transport";
 import { DIRECTORY_CAMPAIGN, matchesCampaign } from "@/lib/viator-links.mjs";
 import { profilesBySlug, type PortSlug } from "@/lib/shorepath";
 import { portIntentGuides, type PortIntentGuide } from "@/lib/port-intent-guides";
@@ -43,6 +43,7 @@ type ViatorProduct = {
     summary?: { fromPrice?: number; fromPriceBeforeDiscount?: number };
   };
   pricingPackageType?: string;
+  pricingInfo?: { type?: string };
   flags?: string[];
   productUrl?: string;
 };
@@ -56,6 +57,10 @@ function pricingPackageTypeFromValue(value: unknown): ViatorPricingPackageType |
       return;
     }
     Object.entries(value as Record<string, unknown>).forEach(([key, nested]) => {
+      if (key === "pricingInfo" && nested && typeof nested === "object") {
+        const type = (nested as { type?: string }).type;
+        if (type === "PER_PERSON" || type === "UNIT") packageTypes.add(type);
+      }
       if (key === "pricingPackageType" && (nested === "PER_PERSON" || nested === "UNIT")) packageTypes.add(nested);
       else visit(nested, depth + 1);
     });
@@ -320,10 +325,35 @@ function chooseHighlightRecommendations(highlights: string[], searched: ViatorPr
   return recommendations.sort((a, b) => highlights.indexOf(a.highlight) - highlights.indexOf(b.highlight));
 }
 
+// Viator search summaries may omit the unit. Only request a full product
+// after a reader chooses that listing. Never enumerate the catalogue.
+const loadUnitOnce = singleFlight<ViatorPricingPackageType | null>();
+async function selectedUnit(apiRoot: string, apiKey: string, selection: string) {
+  const code = selectedCode(apiKey, selection);
+  if (!code || ["search", "bulk", "tags", "modified-since", "booking-questions", "recommendations"].includes(code)) {
+    return Response.json({ error: "invalid_selection" }, { status: 400, headers: { "Cache-Control": "no-store" } });
+  }
+  const unit = await loadUnitOnce(apiRoot + ":" + code, async () => {
+    const detail = await readCatalogue<ViatorProduct & { status?: string }>(apiRoot + "/products/" + code, {
+      method: "GET", headers: apiHeaders(apiKey), redirect: "error",
+    });
+    if (detail.productCode !== code || detail.status !== "ACTIVE") return null;
+    return pricingPackageTypeFromProduct(detail);
+  });
+  return Response.json({ productCode: code, pricingPackageType: unit }, { headers: {
+    "Cache-Control": unit ? "public, max-age=300, s-maxage=900, must-revalidate" : "no-store",
+    "Netlify-Vary": "query",
+  } });
+}
+
+let bulkBlockedUntil = 0;
 async function addOfficialPricingUnits(apiRoot: string, apiKey: string, products: ViatorProductCard[]) {
   const uniqueProducts = [...new Map(products.map((product) => [product.productCode, product])).values()];
   const unresolved = uniqueProducts.filter((product) => product.pricingPackageType === null);
   if (!unresolved.length) return uniqueProducts;
+  const withSelection = (product: ViatorProductCard) => product.pricingPackageType ? product :
+    { ...product, unitSelection: unitSelection(apiKey, product.productCode) };
+  if (bulkBlockedUntil > Date.now()) return uniqueProducts.map(withSelection);
   try {
     const data = await readCatalogue<{ availabilitySchedules?: Array<{ productCode?: string } & Record<string, unknown>> }>(`${apiRoot}/availability/schedules/bulk`, {
       method: "POST",
@@ -334,9 +364,13 @@ async function addOfficialPricingUnits(apiRoot: string, apiKey: string, products
       if (!schedule.productCode) return [];
       return [[schedule.productCode, pricingPackageTypeFromValue(schedule)] as const];
     }));
-    return uniqueProducts.map((product) => ({ ...product, pricingPackageType: product.pricingPackageType ?? units.get(product.productCode) ?? null }));
-  } catch {
-    return uniqueProducts;
+    return uniqueProducts.map((product) => withSelection({ ...product, pricingPackageType: product.pricingPackageType ?? units.get(product.productCode) ?? null }));
+  } catch (error) {
+    // Only log the transport's sanitized category. Basic keys cannot use bulk.
+    const reason = error instanceof CatalogueError ? error.message : "invalid response";
+    if (reason.endsWith("HTTP 403")) bulkBlockedUntil = Date.now() + PRODUCT_CACHE_MS;
+    console.warn("Viator bulk pricing unavailable", reason);
+    return uniqueProducts.map(withSelection);
   }
 }
 
@@ -489,8 +523,10 @@ async function loadFeaturedProducts(apiRoot: string, apiKey: string) {
   });
   const products = [...bestPerPort.values()].sort((a, b) => bestValueScore(b) - bestValueScore(a)).slice(0, 4);
   requireResults(results, products.length > 0);
-  const payload: FeaturedViatorProductsPayload = { products, updatedAt: new Date().toISOString() };
-  if (products.length) featuredCache = { expiresAt: Date.now() + PRODUCT_CACHE_MS, payload };
+  const oldest = Math.min(Date.now(), ...results.flatMap(result =>
+    result.status === "fulfilled" && result.value?.products.length ? [Date.parse(result.value.updatedAt)] : []));
+  const payload: FeaturedViatorProductsPayload = { products, updatedAt: new Date(oldest).toISOString() };
+  if (products.length) featuredCache = { expiresAt: oldest + PRODUCT_CACHE_MS, payload };
   return payload;
 }
 
@@ -557,9 +593,11 @@ async function loadAlaskaPillarProducts(apiRoot: string, apiKey: string) {
 }
 
 function catalogueResponse(payload: ViatorProductsPayload | FeaturedViatorProductsPayload | AlaskaViatorProductsPayload) {
-  // Never extend a temporary empty collection into the CDN's stale window.
+  // The origin already caches for 30 minutes. Do not let CDN or browser
+  // revalidation extend the lifetime of a search result beyond one hour.
+  const ttl = Math.min(1500, Math.floor((Date.parse(payload.updatedAt) + 3600000 - Date.now()) / 1000));
   return Response.json(payload, { headers: {
-    "Cache-Control": payload.products.length ? "public, max-age=900, s-maxage=1800, stale-while-revalidate=86400" : "no-store",
+    "Cache-Control": payload.products.length && ttl > 0 ? `public, max-age=${Math.min(ttl, 300)}, s-maxage=${ttl}, must-revalidate` : "no-store",
     "Netlify-Vary": "query",
   } });
 }
@@ -569,10 +607,12 @@ export async function GET(request: Request) {
   const slug = params.get("port") || "";
   const intent = params.get("intent") || "";
   const featured = params.get("featured") || "";
-  if (!featured && !profilesBySlug[slug as PortSlug]) return Response.json({ error: "destination_not_found", message: "This port is not supported." }, { status: 404 });
+  const selection = params.get("selection");
+  if (selection === null && !featured && !Object.hasOwn(profilesBySlug, slug)) return Response.json({ error: "destination_not_found", message: "This port is not supported." }, { status: 404 });
   const { apiKey, apiRoot } = await configuredViator();
   if (!apiKey) return Response.json({ error: "not_configured", message: "Live Viator tours are not configured yet." }, { status: 503, headers: { "Cache-Control": "no-store" } });
   try {
+    if (selection !== null) return await selectedUnit(apiRoot, apiKey, selection);
     if (featured === "home") {
       const payload = await loadFeaturedProducts(apiRoot, apiKey);
       return catalogueResponse(payload);

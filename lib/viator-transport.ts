@@ -1,8 +1,26 @@
 import { getDeployStore, type Store } from "@netlify/blobs";
 
-// These four Partner API calls only read the catalogue (including the search POSTs).
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+// Restrict on-demand detail lookups to a recent card, without a session,
+// a list of visitors, or an unrestricted product proxy.
+function selectionTag(key: string, selection: string) {
+  return createHmac("sha256", key).update("pdg:price-unit:v1:" + selection).digest("base64url");
+}
+export function unitSelection(key: string, code: string, now = Date.now()) {
+  const selection = code + "." + (Math.floor(now / 3600000) + 2);
+  return selection + "." + selectionTag(key, selection);
+}
+export function selectedCode(key: string, value: string, now = Date.now()) {
+  const match = /^([A-Za-z0-9_-]{1,64})\.(\d{1,10})\.([A-Za-z0-9_-]{43})$/.exec(value);
+  if (!match || Number(match[2]) * 3600000 <= now) return null;
+  const expected = selectionTag(key, match[1] + "." + match[2]);
+  return timingSafeEqual(Buffer.from(match[3]), Buffer.from(expected)) ? match[1] : null;
+}
+
+// These Partner API calls only read the catalogue (including the search POSTs).
 // Keep retry logic out of checkout, tracking and all other writes.
-type CataloguePath = "/destinations" | "/products/search" | "/search/freetext" | "/availability/schedules/bulk";
+type CataloguePath = "/destinations" | "/products/search" | "/search/freetext" | "/availability/schedules/bulk" | "/products/selected";
 const retryable = new Set([408, 429, 500, 502, 503, 504]);
 
 export class CatalogueError extends Error {
@@ -32,9 +50,11 @@ export function createCatalogueReader(
   const cooldowns = new Map<string, number>();
   return async function read<T>(url: string, init: RequestInit): Promise<T> {
     const endpoint = new URL(url);
-    const path = endpoint.pathname.replace(/^\/partner/, "") as CataloguePath;
+    const rawPath = endpoint.pathname.replace(/^\/partner/, "");
+    const detail = /^\/products\/[a-zA-Z0-9_-]{1,64}$/.test(rawPath) && rawPath !== "/products/search" && init.method === "GET";
+    const path = (detail ? "/products/selected" : rawPath) as CataloguePath;
     const known = ["/destinations", "/products/search", "/search/freetext", "/availability/schedules/bulk"];
-    if (!known.includes(path)) throw new Error("Unsupported catalogue operation");
+    if (!detail && !known.includes(path)) throw new Error("Unsupported catalogue operation");
     const optional = path === "/availability/schedules/bulk";
     const key = endpoint.origin + path;
     const deadline = now() + (optional ? 2000 : 6000);

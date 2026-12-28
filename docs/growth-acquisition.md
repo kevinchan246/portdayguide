@@ -1,22 +1,18 @@
 # Organic acquisition operating instructions
 
-## Approved six-Pin batch - November 4, 2026
+## Recurring Pinterest publication — December 27, 2026
 
-The owner approved the final six scenic images and explicitly instructed publication on November 4. This resolves the earlier PR #45 batch-allocation hold as a specifically approved one-time batch; recurring allowances and article reservations remain unchanged. The accepted creative/caption source is commit `664f07595bb5c1fba15335202c017a8ae10a5553`. Never rerender or rewrite those approved images, titles, descriptions or credits during release.
+The owner authorized recurring publication without per-Pin approval. This replaces the expired December 13 cutoff and the old requirement to wait for a screenshot before supplying the next distinct item. Use the existing native RSS connection for **Cruise Port Guides & Tips**. Leave the retired acquisition and revenue jobs disabled.
 
-Use the existing native RSS connection for the **Cruise Port Guides & Tips** board. The owner’s November 5 screenshot shows the approved Mahahual image and title. The owner’s November 25 management screenshot shows the approved Cozumel beach-pass image and matching title prefix, along with the two earlier scenic variants and the Osaka Castle and LGB cards. Individual target boards, exact Pinterest publication times and complete Visit site destinations remain unverified for the approved batch. The first three batch items entered the feed on November 4, 6 and 30. The owner’s December 3 screenshot shows the approved Yokohama skyline card and matching title prefix. The Costa Maya return-budget item entered the feed on December 4. The owner’s December 5 screenshot shows the matching Mahahual photo and title prefix. The December 7 release adds only `cozumel-driver-inclusions-v1`. Its Pinterest appearance is pending. The final Tokyo–Yokohama item remains queued because the 14-day same-page interval runs through December 14, after the December 13 cutoff. [The release ledger](pinterest-batches/2026-10-31/release-ledger.json) records approved IDs, hashes, destinations and release states.
+For each release, check main, open PRs and the live feed for the proposed image, destination and GUID. Keep older items stable. Select a distinct, useful traveler decision, verify the rights and landing section, then test the feed, image, credits and UTM link in preview and production. If import evidence is unavailable, record that separately and avoid duplicate uploads. Investigate confirmed connection failures before sending further items.
 
-The ledger retains the original target slots for reference. Before the next item, confirm the preceding item appeared on Pinterest through authorized evidence. If import remains unverified after 24 hours, hold the remaining items and report the specific evidence gap without asking again for material already supplied. Keep at least 14 days between variants of one landing page. The final Tokyo–Yokohama variant cannot meet that gap before December 13. Missed slots confer no catch-up allowance or extension.
+### November 4 scenic batch
 
-Refresh main and open PRs, add at most one eligible item to `PINTEREST_ITEMS`, and preserve the approved copy, immutable image path and stable ID. Record feed preparation, production deployment and observed Pinterest appearance separately. Use the current feed/image/credit tests and exact-head CI and preview, then verify production after merging. Observe the existing Pinterest access restriction.
+The [release ledger](pinterest-batches/2026-10-31/release-ledger.json) tracks six fixed images and captions from commit `664f07595bb5c1fba15335202c017a8ae10a5553`. Account screenshots confirmed the first four items. The [December 7 release](https://github.com/kevinchan246/portdayguide/pull/51#issuecomment-7488745201) added the Cozumel driver comparison. The sixth item links to the Tokyo hotel transfer checklist for passengers and bags, over 14 days after the November 30 terminal selection Pin. Pinterest appearance, exact publication time and outbound visits for items five and six remain unverified.
 
-The existing acquisition task owns this queue. Other tasks must not independently release these IDs or change their approved images/captions. Do not alter recurring schedules or re-enable SEO. No new page or GSC indexing request is created.
+## Current distribution cadence
 
-## Current article distribution allowance — October 7, 2026
-
-The owner approved the eight-week two-article trial described in [operating instructions](automated-operations.md#current-cadence-and-audit-authorization-october-7-2026). A suitable new article receives one matching real-scenery 2:3 Pin and an owned RSS entry as part of its article package; acquisition may finish that package asynchronously. Reserve the independent existing-page/feed allowance separately. The trial permits at most two new-article Pins plus at most one distinct existing-resource Pin per rolling seven days. Do not duplicate a delayed Pin, reset GUID/date, fill a calendar, or claim actual import without evidence. At trial end, new-article production returns to one weekly unless the owner changes direction; that article's Pin remains in its package. These rules supersede historical quota references; keep other verification, source and account boundaries.
-
-Owner request, September 22, 2026: automate the work that improves revenue efficiency, including acquisition. The owner will export Viator reports manually when asked. Keep acquisition truthful, useful, bounded and compatible with the project's existing maintenance budget.
+Use the [current operating plan](automated-operations.md#current-operating-plan--december-27-2026) for cadence and ownership instead of trial quotas below. Use the existing RSS connection, preserve published items and record the verification status separately for each publication.
 
 ## Active paths
 

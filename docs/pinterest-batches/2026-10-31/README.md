@@ -1,6 +1,6 @@
 # PortdayGuide: six scenic Pinterest drafts
 
-**Owner approved the six final creatives on November 4.** The immutable creative snapshot below is retained; current publication state and the revised staggered plan are in [release-ledger.json](release-ledger.json). Only the first item is included in the initial release; later items depend on the existing acquisition task and actual-import checks. Six finished 1000 x 1500 PNGs, English publishing copy, direct destinations, photo rights and a staged publication plan are included. The original eight feed entries, existing images, GUIDs/dates and automation schedules are unchanged.
+The owner approved all six 1000 × 1500 scenic images on November 4. The [release ledger](release-ledger.json) tracks feed supply and observed imports separately. The final item links to the Tokyo transfer checklist. Follow the [current distribution instructions](../../growth-acquisition.md) for the December 27 authorization. The original planning dates and approval process below are historical.
 
 ![All six draft Pins](contact-sheet.png)
 

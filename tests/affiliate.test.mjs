@@ -299,6 +299,8 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
     pricing: { currency: "USD", summary: { fromPrice: price } },
   });
   const workshop = product("467011P1", "WA-DAIKO RHYTHM QUEST Japanese drum experience", 45);
+  let lookups = 0;
+  let detail = { productCode: "467011P3", status: "ACTIVE", pricingInfo: { type: "UNIT" } };
   const performance = product("467011P3", "UTAGE Japanese Music Show at Tempo Harbor Theater", 28);
   const searches = [];
   const exports = {};
@@ -322,6 +324,11 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
         { destinationId: 1, name: "Japan", type: "COUNTRY" },
         { destinationId: 333, name: "Osaka", type: "CITY", parentDestinationId: 1 },
       ] });
+      if (path === "/partner/products/467011P3") {
+        assert.equal(options.method, "GET");
+        lookups++;
+        return Response.json(detail);
+      }
       const body = JSON.parse(options.body);
       if (path === "/partner/search/freetext") {
         assert.equal(body.productFiltering.destination, "333");
@@ -337,7 +344,7 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
       assert.equal(path, "/partner/availability/schedules/bulk");
       assert.deepEqual([...body.productCodes].sort(), ["467011P1", "467011P3"]);
       return Response.json({ availabilitySchedules: [
-        { productCode: "467011P1", pricingRecords: [{ pricingPackageType: "PER_PERSON" }] },
+        { productCode: "467011P1", bookableItems: [{ seasons: [{ pricingRecords: [{ pricingDetails: [{ pricingPackageType: "PER_PERSON" }] }] }] }] },
       ] });
     },
   });
@@ -347,6 +354,25 @@ test("Kaiyukan API only offers the verified nearby theater products and preserve
   assert.deepEqual(searches, guide.viator.searchQueries);
   assert.deepEqual(payload.products.map(item => item.productCode).sort(), ["467011P1", "467011P3"]);
   assert.equal(payload.campaign, "pdg-osaka-kaiyukan-from-cruise-port");
+  const token = payload.products.find(item => item.productCode === performance.productCode).unitSelection;
+  assert.ok(token && !token.includes("test-only"));
+  assert.equal(payload.products.find(item => item.productCode === workshop.productCode).unitSelection, undefined);
+  const choose = (selection = token) => exports.GET(new Request("https://example.com/api/viator/products?selection=" + encodeURIComponent(selection)));
+  assert.equal((await choose(token.replace("467011P3", "467011P1"))).status, 400);
+  assert.equal((await choose(transport.unitSelection("test-only", "467011P3", 0))).status, 400);
+  assert.equal(lookups, 0);
+  const responses = await Promise.all([choose(), choose()]);
+  assert.equal(lookups, 1);
+  assert.deepEqual(await responses[0].json(), { productCode: "467011P3", pricingPackageType: "UNIT" });
+  detail.pricingInfo.type = "PER_PERSON";
+  assert.equal((await (await choose()).json()).pricingPackageType, "PER_PERSON");
+  for (const update of [{ status: "INACTIVE" }, { productCode: "other" }, { pricingPackageType: "UNIT" }, { pricingInfo: {} }]) {
+    detail = { productCode: "467011P3", status: "ACTIVE", pricingInfo: { type: "PER_PERSON" }, ...update };
+    const missing = await choose();
+    assert.equal((await missing.json()).pricingPackageType, null);
+    assert.equal(missing.headers.get("cache-control"), "no-store");
+  }
+  assert.doesNotMatch(response.headers.get("cache-control"), /stale/);
   for (const item of payload.products) {
     const original = item.productCode === workshop.productCode ? workshop : performance;
     assert.equal(item.price, original.pricing.summary.fromPrice);
