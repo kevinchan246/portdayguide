@@ -96,7 +96,7 @@ function GuideCards({ portSlug, topic, portName, heading, intro, bookingNote, ac
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={product.imageUrl} alt={product.imageAlt} loading="lazy" />
         <div><span>{product.duration}{product.freeCancellation ? " · Free cancellation" : ""}</span><h3>{product.title}</h3><p>{product.rating !== null ? `${product.rating.toFixed(1)} ★ · ${product.reviewCount.toLocaleString()} reviews` : "New on Viator"}</p><ViatorPrice key={product.productCode} product={product} />
-          <a className="tour-link" data-affiliate-placement={placement} data-affiliate-product={product.productCode} href={product.productUrl} target="_blank" rel="sponsored nofollow noopener" aria-label={`${product.title}, opens on Viator`}><b>{actionLabel || (isHotelTransfer ? "Check transfer details ↗" : isCozumelDriver ? "Check driver & pickup ↗" : "View excursion ↗")}</b></a>
+          <a className="tour-link" data-affiliate-placement={placement} data-affiliate-product={product.productCode} href={product.productUrl} target="_blank" rel="sponsored nofollow noopener" aria-label={`${product.title}, opens on Viator`}><b>{actionLabel || (isHotelTransfer ? "Check transfer details" : isCozumelDriver ? "Check driver & pickup" : "View excursion")} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a>
         </div>
       </article>;
     })}
