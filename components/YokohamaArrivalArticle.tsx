@@ -103,10 +103,10 @@ export function YokohamaArrivalArticle({ guide, hub }: { guide: PortIntentGuide;
               <circle cx="12" cy="12" r="10"/><path d="M8 7l4 5 4-5m-4 5v5m-3-5h6m-6 3h6"/>
             </svg>Rail fares
           </a>
-          <a href="#hotel-exit">
+          <a href="#hotel-exit" aria-label="Tokyo Station exits">
             <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2v2m0 5v3m0 5v5M4 4h14l3 2.5L18 9H4zm16 8H6l-3 2.5L6 17h14z"/>
-            </svg>Tokyo exits
+            </svg>Exits
           </a>
           <a href="#pickup-window"><TravelIcon name="taxi" />Pickup</a>
         </div>

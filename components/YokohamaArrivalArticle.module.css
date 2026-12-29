@@ -284,6 +284,7 @@
   .stationSide:last-child li::before { left: 0; right: auto; }
 }
 @media (max-width: 365px) {
+  .guide .heading .shortcuts a { font-size: 12px; }
   .bags dl > div { padding-left: 0; }
   .pair { float: left; position: static; margin: 0 12px 6px 0; width: 96px; }
   .cutaway li { height: 87px; padding-inline: 7px 4px; gap: 6px; }
