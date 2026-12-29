@@ -102,6 +102,10 @@
   .piers li { grid-template-columns: 1fr .9fr 1.35fr; }
   .station { align-items: center; flex-direction: row; }
 }
+@media (max-width: 560px) {
+  .guide .booking :global(.intent-viator-card) { grid-template-columns: minmax(0, 1fr); }
+  .guide .booking :global(.intent-viator-card) > img { min-width: 0; min-height: 0; height: auto; }
+}
 @media (max-width: 540px) {
   .guide { --inset: 15px; }
   .guide .heading { gap: 6px; margin-bottom: 13px; }
