@@ -2256,5 +2256,30 @@
         "bytes": 181120
       }
     ]
+  },
+  "/media/articles/yokohama-osanbashi-asuka-ii.webp": {
+    "width": 1600,
+    "height": 1309,
+    "bytes": 414838,
+    "variants": [
+      {
+        "src": "/media/articles/yokohama-osanbashi-asuka-ii-480.webp",
+        "width": 480,
+        "height": 392,
+        "bytes": 49232
+      },
+      {
+        "src": "/media/articles/yokohama-osanbashi-asuka-ii-800.webp",
+        "width": 800,
+        "height": 655,
+        "bytes": 127688
+      },
+      {
+        "src": "/media/articles/yokohama-osanbashi-asuka-ii.webp",
+        "width": 1600,
+        "height": 1309,
+        "bytes": 414838
+      }
+    ]
   }
 }

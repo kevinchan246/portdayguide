@@ -12,7 +12,7 @@ The [release ledger](pinterest-batches/2026-10-31/release-ledger.json) tracks si
 
 ## Current distribution cadence
 
-Use the [current operating plan](automated-operations.md#current-operating-plan--december-27-2026) for cadence and ownership instead of trial quotas below. Use the existing RSS connection, preserve published items and record the verification status separately for each publication.
+Use the [current operating plan](automated-operations.md#current-operating-plan--december-29-2026) for cadence and ownership instead of trial quotas below. Use the existing RSS connection, preserve published items and record the verification status separately for each publication.
 
 ## Active paths
 

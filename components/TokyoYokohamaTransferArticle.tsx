@@ -30,7 +30,7 @@ export function TokyoYokohamaTransferArticle({ guide, hub }: { guide: PortIntent
         <a href="#hotel-to-port-transfers"><TravelIcon name="taxi" />Compare hotel-to-port transfers</a>
         <a href="#tokyo-transfer-checklist"><TravelIcon name="check" />Free embarkation checklist</a>
       </div>
-      <p className={styles.scope}>Already arriving by ship for a shore visit? See the <Link href={nearbyGuide}>near-terminal Yokohama walking guide</Link>. For Haneda or Narita departures, use an airport route instead.</p>
+      <p className={styles.scope}>Ending your cruise here? See <Link href="/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo">Yokohama cruise port to Tokyo hotels</Link>. Visiting for the day? See the <Link href={nearbyGuide}>near-terminal Yokohama walking guide</Link>. For Haneda or Narita departures, use an airport route instead.</p>
     </section>
 
     <aside className={styles.daikoku} aria-labelledby="daikoku-arrival">

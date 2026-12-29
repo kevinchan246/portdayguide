@@ -1,4 +1,14 @@
 {
+  "roatan-west-bay-booking-checks-v1": {
+    "author": "Pi3.124",
+    "file": "Roatan West Bay looking north.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roatan_West_Bay_looking_north.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "checked": "2026-12-29",
+    "changes": "Pi3.124 photographed West Bay on September 5, 2016. PortdayGuide cropped the original to portrait, reduced its size and added the place name, website and a subtle footer gradient. The photograph and the complete Pin are available under CC BY-SA 4.0.",
+    "licenseChecked": "2026-12-29"
+  },
   "cozumel-beach-pass-transport-v1": {
     "author": "The Travel Nook",
     "file": "Nachi Cocom beach, Cozumel",

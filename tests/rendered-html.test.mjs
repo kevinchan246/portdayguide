@@ -350,9 +350,9 @@ test("publishes a crawlable blog hub and SEO article with same-origin images", a
   assert.match(blog, /"@type":"CollectionPage"/i);
   assert.match(blog, /"@type":"ItemList"/i);
   const collection = schemasFrom(blog).find((schema) => schema["@type"] === "CollectionPage");
-  assert.equal(collection.mainEntity.numberOfItems, 18);
+  assert.equal(collection.mainEntity.numberOfItems, 19);
   const articleUrls = collection.mainEntity.itemListElement.map((item) => item.url);
-  assert.equal(new Set(articleUrls).size, 18, "planning directory must contain one entry per canonical article");
+  assert.equal(new Set(articleUrls).size, 19, "planning directory must contain one entry per canonical article");
   for (const url of articleUrls) assert.ok(blog.includes(`href="${new URL(url).pathname}"`), `${url}: schema entry must have a visible article link`);
   assert.match(blog, /href="\/ports\/osaka\/kaiyukan-from-cruise-port"/i);
   assert.match(blog, /href="\/ports\/yokohama-tokyo\/tokyo-to-yokohama-cruise-terminal"/i);
@@ -1023,4 +1023,28 @@ test("Hobby overnight guide preserves all three journeys and conditional return 
   assert.equal(schema.image, "https://portdayguide.com/media/articles/galveston-terminal-10.webp");
   for (const entry of ["/blog", "/blog/future-of-cruise-ship-terminals/mco-to-port-canaveral"]) assert.ok((await render(entry)).includes(`href="${path}"`), entry);
   assert.ok((await (await request("/sitemap.xml")).text()).includes(`https://portdayguide.com${path}`));
+});
+
+test("Yokohama disembarkation gives hotels the correct transfer direction and pier-specific connections", async () => {
+  const hub = "/ports/yokohama-tokyo";
+  const route = hub + "/yokohama-cruise-port-to-tokyo";
+  const outbound = hub + "/tokyo-to-yokohama-cruise-terminal";
+  const html = (await render(route)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.ok(html.includes('rel="canonical" href="https://portdayguide.com' + route + '"'));
+  for (const term of ["Nihon-odori", "Bashamichi", "Daikoku", "Shibuya", "Tokyo Station", "driver-message", "pickup-window"]) {
+    assert.ok(html.includes(term), term);
+  }
+  assert.ok(html.includes('href="' + outbound + '"'));
+  const link = html.match(/<a [^>]*data-affiliate-product="60559P97"[^>]*>/)?.[0];
+  assert.ok(link?.includes('rel="sponsored nofollow noopener"'));
+  const url = new URL(link.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&"));
+  assert.equal(url.hostname, "www.viator.com");
+  assert.ok(url.pathname.endsWith("/d25747-60559P97"));
+  assert.equal(url.searchParams.get("campaign"), "pdg-yokohama-port-to-tokyo");
+  assert.equal(url.searchParams.get("pid"), "P00311056");
+  assert.doesNotMatch(html, /320728P219|Build my Yokohama/);
+  for (const path of [hub, outbound, "/blog"]) {
+    const visible = (await render(path)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    assert.ok(visible.includes('href="' + route + '"'), path);
+  }
 });

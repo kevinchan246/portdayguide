@@ -10,6 +10,7 @@ import { YokohamaTerminalArticle } from "@/components/YokohamaTerminalArticle";
 import { BeachTransferArticle } from "@/components/BeachTransferArticle";
 import { CozumelTaxiArticle } from "@/components/CozumelTaxiArticle";
 import { CozumelCostLinks } from "@/components/IntentBookingLinks";
+import { YokohamaArrivalArticle } from "@/components/YokohamaArrivalArticle";
 import { TokyoYokohamaTransferArticle } from "@/components/TokyoYokohamaTransferArticle";
 import { portPhotos, portPhotoUrl } from "@/lib/port-photos";
 import { intentGuide, intentGuidePath, intentGuidesForPort, portIntentGuides } from "@/lib/port-intent-guides";
@@ -108,7 +109,7 @@ export default async function PortIntentPage({ params }: { params: Promise<{ slu
     <div className="intent-meta"><span>Reviewed {guide.reviewed}</span><span>By PortdayGuide editorial</span><Link href="/about">About PortdayGuide</Link></div>
 
     <article className={`intent-article${isYokohamaTerminalArticle ? " intent-editorial-article" : ""}`}>
-      {guide.template === "osaka-kaiyukan" ? <OsakaKaiyukanArticle guide={guide} /> : isYokohamaTerminalArticle ? <YokohamaTerminalArticle guide={guide} hub={hub} /> : guide.template === "tokyo-yokohama-transfer" ? <TokyoYokohamaTransferArticle guide={guide} hub={hub} /> : <>
+      {guide.template === "osaka-kaiyukan" ? <OsakaKaiyukanArticle guide={guide} /> : isYokohamaTerminalArticle ? <YokohamaTerminalArticle guide={guide} hub={hub} /> : guide.template === "yokohama-arrival" ? <YokohamaArrivalArticle guide={guide} hub={hub} /> : guide.template === "tokyo-yokohama-transfer" ? <TokyoYokohamaTransferArticle guide={guide} hub={hub} /> : <>
         <section className="intent-answer" aria-labelledby="quick-answer-title"><span>Quick answer</span><h2 id="quick-answer-title">{guide.quickAnswerHeading || "The decision in one minute"}</h2><p>{guide.quickAnswer}</p>{guide.template === "cozumel-taxi" && <CozumelCostLinks />}<div>{guide.facts.map((fact) => <dl key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></dl>)}</div></section>
 
         <PortDayFit fit={guide.fit} />
