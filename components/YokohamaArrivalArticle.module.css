@@ -138,3 +138,71 @@
   .scale { margin-inline: 34px; }
   .ticks { font-size: 12px; }
 }
+
+/* Keep the decisions and costs in view, with the same branch colors as the route. */
+.shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; }
+.guide .station a { color: var(--navy); text-decoration-color: #819baa; }
+.guide .station a:hover { color: var(--rail); text-decoration-color: currentColor; }
+.guide p.start, .guide .timing p.when { margin: 0 0 16px; font-size: 16px; }
+.times, .comparison, .exits { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.times { margin-top: 20px; }
+.guide .times p { margin: 0; border-left: 3px solid var(--rail); padding: 0 10px 0 14px; font-size: 15px; }
+.times b { display: block; color: var(--rail); margin-bottom: 3px; font-size: 17px; }
+.guide .times p + p { border-color: var(--jr); }
+.times p + p b { color: var(--jr); }
+.guide p.tip, .guide p.tap, .guide .arrival p { font-size: 15px; margin: 16px 0 0; }
+.guide p.tip, .guide p.tap { border-top: 1px solid var(--rule); padding-top: 14px; }
+.guide .costs h2 { font-size: clamp(22px, 2.3vw, 29px); margin: 0 0 16px; }
+.comparison { align-items: start; gap: clamp(20px,3vw,36px); }
+.fareBox { background: white; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
+.fareControls { align-items: center; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; background: #0d3552; padding: 11px var(--inset); color: #fff; font-size: 16px; }
+.fareControls select { cursor: pointer; border: 1px solid #bdd5e0; border-radius: 8px; background-color: white; color: var(--navy); font-size: 16px; padding: 7px 8px; min-height: 40px; }
+.fareControls select:focus-visible { outline: 3px solid #5be0ce; outline-offset: 2px; }
+.fareBox table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.fareBox :is(td,th) { padding: 12px 5px; text-align: right; border-bottom: 1px solid #dfeaec; color: var(--navy); }
+.fareBox th:first-child { padding-left: var(--inset); text-align: left; }
+.fareBox tr > :last-child { padding-right: var(--inset); color: var(--jr); }
+.fareBox tr > :nth-child(2) { color: var(--rail); }
+.fareBox thead th { background: #f2f7f8; font-size: 14px; }
+.fareBox td { font-weight: 700; font-size: 18px; }
+.fareBox small { display: block; font-size: 12px; margin-top: 2px; color: var(--fine); font-weight: 500; }
+.guide .fareBox p { padding: 14px var(--inset); font-size: 14px; margin: 0; color: var(--fine); }
+.guide .fareBox strong { color: #8e4306; }
+.guide .bags h3 { font-size: 20px; font-weight: 650; margin: 0 0 14px; }
+.bags dl, .bags dd { margin: 0; }
+.bags dl div + div { margin-top: 14px; }
+.bags dt { display: flex; gap: 9px; align-items: flex-start; font-size: 16px; font-weight: 700; color: var(--navy); }
+.bags svg { flex: none; width: 21px; height: 21px; margin-top: 1px; color: var(--rail); }
+.bags dd { font-size: 15px; margin: 4px 0 0 30px; }
+.exits { gap: 2px; background: #fff; border-radius: 14px; overflow: hidden; }
+.exits > div { background: #0d3552; color: white; position: relative; display: flex; flex-direction: column; text-align: center; padding: 14px 0; }
+.exits strong { font-size: 19px; }
+.exits span { font-size: 14px; color: #e1f5fc; }
+.exits > div:last-child { background: #076b62; }
+.exits > div::before { content: "←"; font-size: 28px; position: absolute; left: 9%; top: 50%; transform: translateY(-50%); }
+.exits > div:last-child::before { content: "→"; left: auto; right: 9%; }
+@media (max-width: 780px) {
+  .comparison { grid-template-columns: 1fr; }
+  .times { gap: 14px; }
+  .bags dl div + div { margin-top: 12px; }
+}
+@media (max-width: 540px) {
+  .times { grid-template-columns: 1fr; }
+  .shortcuts { gap: 4px 16px; }
+  .shortcuts a { gap: 4px; }
+  .guide p.start, .guide .timing p.when { font-size: 15px; }
+  .fareBox td { font-size: 16px; }
+  .fareBox th { font-size: 14px; }
+  .fareBox thead th { font-size: 13px; }
+  .fareControls { font-size: 15px; }
+  .guide .bags h3 { font-size: 18px; }
+  .exits > div { padding: 12px 0; }
+  .exits strong { font-size: 16px; }
+  .exits span { font-size: 12px; }
+  .exits > div::before { content: none; }
+}
+@media (max-width: 365px) {
+  .fareControls { font-size: 14px; }
+  .fareControls select { padding: 6px 3px; }
+  .fareBox :is(td, th) { padding-inline: 3px; }
+}
