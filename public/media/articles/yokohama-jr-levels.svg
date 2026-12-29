@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 320" width="540" height="320">
+  <title>Yokohama Station transfer from the underground Minatomirai Line to JR</title>
+  <defs>
+    <pattern id="windows" width="13" height="12" patternUnits="userSpaceOnUse">
+      <path d="M3 2h6v7H3z" fill="#fff" opacity=".68"/>
+    </pattern>
+    <pattern id="edge" width="12" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h10v3H0z" fill="#edb059"/>
+    </pattern>
+    <g id="platform">
+      <path d="M0 68h540v12H0z" fill="#adcad2"/>
+      <path d="M0 68h540v4H0z" fill="url(#edge)"/>
+      <path d="M0 74h540v6H0z" fill="#7597a7"/>
+    </g>
+    <g id="train">
+      <rect x="7" y="56" width="269" height="9" rx="2" fill="#39556c"/>
+      <path d="M19 62h16m36 0h16m36 0h16m51 0h16" stroke="#0c3049" stroke-width="11" stroke-linecap="round"/>
+      <path d="M0 58V23q0-10 11-10h263v46H5z" fill="#fafdfc" stroke="#7794a5" stroke-width="1.4"/>
+      <path d="M0 45h274v6H0z" fill="currentColor"/>
+      <path d="M0 51h274v2H0z" fill="#f1ae52"/>
+      <path d="M0 41V24q0-7 8-7h14v24z" fill="#123956"/>
+      <path d="M3 24h16v13H3z" fill="#679caf"/>
+      <path d="M4 25h6l-6 8z" fill="#b1d8dd"/>
+      <path d="M3 45h12" stroke="#fff6cd" stroke-width="3"/>
+      <path d="M33 12h47m48 0h45" stroke="#7699a9" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#28546f">
+        <rect x="61" y="23" width="36" height="17" rx="3"/>
+        <rect x="102" y="23" width="36" height="17" rx="3"/>
+        <rect x="177" y="23" width="36" height="17" rx="3"/>
+        <rect x="218" y="23" width="36" height="17" rx="3"/>
+      </g>
+      <path d="M63 25h32m9 0h32m43 0h32m9 0h32" stroke="#5491a5" stroke-width="3"/>
+      <path d="M30 58V21h24v37m-12 0V21m103 37V21h24v37m-12 0V21" stroke="#829eae" stroke-width="1.2" fill="none"/>
+      <path d="M36 25v13m12 0V25m103 0v13m12 0V25" stroke="#234c66" stroke-width="7"/>
+      <path d="M0 68h274" stroke="#264760" stroke-width="3"/>
+    </g>
+    <g id="gate">
+      <path d="M0 40l9-7h27l5 6v26H0z" fill="#627f94"/>
+      <path d="M0 40h34v25H0z" fill="#fbfffe"/>
+      <path d="M0 41h34v7H0z" fill="currentColor"/>
+      <path d="M34 41h7v24h-7z" fill="#38576b"/>
+      <path d="M10 36h12" stroke="#87ebcc" stroke-width="3"/>
+      <path d="M13 53h8m-3-3 3 3-3 3" fill="none" stroke="#34556b" stroke-width="1.5"/>
+    </g>
+    <g id="passenger">
+      <circle cx="0" cy="17" r="6" fill="#d9906b"/>
+      <path d="M-6 20q-4-11 5-11 6 0 7 5l-8 1-1 5z" fill="#0c3049"/>
+      <path d="M-3 43l-1 12-5 10h4m6-22 3 12 6 10h4" fill="none" stroke="#153d59" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-8 45l2-17q1-5 6-5t6 5l2 17z" fill="currentColor"/>
+      <path d="M-4 29l-11 15m17-15 6 7 9-5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 31l3-2" stroke="#ca795e" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="17" y="25" width="11" height="6" rx="1" fill="#136d98" transform="rotate(12 20 30)"/>
+      <path d="M-15 44l-6 11" stroke="#3a5468" stroke-width="2"/>
+      <rect x="-33" y="46" width="14" height="19" rx="3" fill="#da8431" transform="rotate(16 -25 55)"/>
+      <path d="M-23 49l-4 12" stroke="#fdd086" stroke-width="2"/>
+      <circle cx="-30" cy="66" r="2" fill="#11354f"/>
+    </g>
+    <g id="escalator">
+      <path d="M0 75h22l82-70h32" stroke="#89a8b7" stroke-width="10" fill="none"/>
+      <path d="M0 69h20L102 0h34" stroke="#edf6f7" stroke-width="4" fill="none"/>
+      <path d="M10 55h11l72-62" stroke="#779dae" stroke-width="2.5" fill="none"/>
+      <path d="M39 39l27-23m-12 1 13-2-4 13" fill="none" stroke="#0e6684" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="wall">
+      <path d="M0 0h540v68H0z" fill="#e3eff0"/>
+      <path d="M0 18h540M0 42h540M74 0v67M154 0v67M386 0v67M466 0v67" fill="none" stroke="#c7dcdf"/>
+      <path d="M0 0h540v6H0z" fill="#bdd2da"/>
+      <path d="M45 6h58m333 0h58" stroke="white" stroke-width="4"/>
+    </g>
+  </defs>
+  <path d="M0 0h540v80H0z" fill="#e1f5fa"/>
+  <path d="M0 68V4h47v32h11V19h31v22h10V11h53v32h13V28h32v40zm372 0V25h44V4h69v40h16V26h39v42z" fill="#bad9e2"/>
+  <path d="M0 7h43v52H0zm100 7h50v45h-50zm320-6h63v38h-63z" fill="url(#windows)"/>
+  <path d="M54 68V23h166m-64 0v45" fill="none" stroke="#7493a1" stroke-width="4"/>
+  <path d="M33 23h183l-17-9H42z" fill="#7192a3" stroke="#7493a1" stroke-width="4"/>
+  <path d="M152 25v11m39-11v11" stroke="#345978" stroke-width="2"/>
+  <rect x="145" y="34" width="53" height="18" rx="2" fill="#174266"/>
+  <path d="M152 43h33m-6-5 6 5-6 5" stroke="white" fill="none" stroke-width="2"/>
+  <use xlink:href="#platform"/>
+  <use xlink:href="#train" x="287" color="#26805f"/>
+  <use xlink:href="#passenger" transform="translate(257 7) scale(.9)" color="#1f5da9"/>
+  <g transform="translate(0 80)">
+    <use xlink:href="#wall"/>
+    <use xlink:href="#escalator" x="348"/>
+    <use xlink:href="#platform"/>
+    <use xlink:href="#gate" x="275" color="#26805f"/>
+    <use xlink:href="#passenger" transform="translate(254 7) scale(.9)" color="#1f5da9"/>
+    <path d="M107 10h79v23h-79z" fill="#1d6856"/>
+    <path d="M122 22h46m-6-6 6 6-6 6" stroke="#fff" stroke-width="2.5" fill="none"/>
+  </g>
+  <g transform="translate(0 160)">
+    <use xlink:href="#wall"/>
+    <use xlink:href="#escalator" transform="translate(201 0) scale(-1 1)"/>
+    <use xlink:href="#platform"/>
+    <use xlink:href="#gate" transform="translate(265 0) scale(-1 1)" color="#2878ad"/>
+    <use xlink:href="#passenger" transform="translate(286 7) scale(-.9 .9)" color="#1f5da9"/>
+    <path d="M356 10h75v23h-75z" fill="#205a89"/>
+    <path d="M368 22h47m-41-6-6 6 6 6" stroke="#fff" stroke-width="2.5" fill="none"/>
+  </g>
+  <g transform="translate(0 240)">
+    <use xlink:href="#wall"/>
+    <use xlink:href="#escalator" x="348"/>
+    <use xlink:href="#platform"/>
+    <use xlink:href="#train" transform="translate(250 0) scale(-1 1)" color="#2878ad"/>
+    <use xlink:href="#passenger" transform="translate(288 7) scale(.9)" color="#1f5da9"/>
+  </g>
+</svg>

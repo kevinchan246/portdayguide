@@ -2,6 +2,12 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-29 — Illustrated transfers and station exits
+
+- All 12 production checks passed at `3edacd6`. Keep the travel estimates, fare calculator, pickup example, page address and hotel transfer product in place.
+- Add an original cross-section for the change to JR at Yokohama, luggage and transport illustrations, and a north-up diagram of the six main 1F exit groups at Tokyo Station. Official station guides remain linked for complete layouts and elevator routes.
+- Check that the illustrations and text remain legible together at phone widths, the station links work and the supported booking and calculator states still render. Release details are in the PR.
+
 ## 2026-12-29 — Yokohama fares and hotel arrival
 
 - Production passed all 12 baseline checks at `614595f`. Retain the route diagram, pickup timeline, article URL and port-to-hotel campaign.

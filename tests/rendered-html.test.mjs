@@ -1035,7 +1035,7 @@ test("Yokohama disembarkation gives hotels the correct transfer direction and pi
     assert.ok(html.includes(term), term);
   }
   assert.ok(html.includes('href="' + outbound + '"'));
-  for (const id of ["getting-to-tokyo", "arrival-pier", "hotel-station", "train-fares", "hotel-exit", "pickup-window", "driver-message", "arrival-sources", "port-to-hotel-transfer"]) {
+  for (const id of ["getting-to-tokyo", "arrival-pier", "hotel-station", "yokohama-transfer", "train-fares", "hotel-exit", "pickup-window", "driver-message", "arrival-sources", "port-to-hotel-transfer"]) {
     assert.equal(html.split('id="' + id + '"').length, 2, id + " resolves once");
   }
   const directions = renderedText(html);
@@ -1045,6 +1045,9 @@ test("Yokohama disembarkation gives hotels the correct transfer direction and pi
   assert.match(directions, /Pickup 09:00–10:00.*11:00/s);
   const visible = renderedText(html.replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, ""));
   assert.match(visible, /37 minutes from Nihon-odori.*35 from Bashamichi/s);
+  assert.match(visible, /B5.*Get off at Yokohama.*B3.*Tap out.*B1.*Tap in at JR.*1F.*Board for Tokyo/s);
+  assert.ok(html.includes('href="#yokohama-transfer"') && html.includes('href="#hotel-exit"'));
+  assert.match(visible, /Marunouchi.*North.*北口.*Central.*中央口.*South.*南口.*Yaesu.*North.*北口.*Central.*中央口.*South.*南口/s);
   assert.match(visible, /Osanbashi.*MM05.*¥533.*¥752.*Shinko.*MM04.*¥502.*¥721.*Daikoku.*MM06.*¥533.*¥752/s);
   assert.match(visible, /Daikoku’s taxi costs extra.*¥1,066 together/s);
   assert.match(visible, /Marunouchi.*West.*Yaesu.*East.*Shonan-Shinjuku/s);
