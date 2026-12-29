@@ -4,7 +4,7 @@ export type PortIntentGuide = {
   sourcePortSlug: string;
   urlPortSlug: string;
   topic: string;
-  template?: "osaka-kaiyukan" | "standard" | "yokohama-terminal-editorial" | "tokyo-yokohama-transfer" | "beach-transfer" | "cozumel-taxi";
+  template?: "osaka-kaiyukan" | "standard" | "yokohama-terminal-editorial" | "tokyo-yokohama-transfer" | "yokohama-arrival" | "beach-transfer" | "cozumel-taxi";
   eyebrow: string;
   title: string;
   seoTitle: string;
@@ -898,6 +898,55 @@ const guides: PortIntentGuide[] = [
     ],
     published: "2026-09-10",
     modified: "2026-12-21",
+  },
+  {
+    sourcePortSlug: "yokohama-tokyo",
+    urlPortSlug: "yokohama-tokyo",
+    topic: "yokohama-cruise-port-to-tokyo",
+    template: "yokohama-arrival",
+    eyebrow: "After your cruise",
+    title: "Yokohama Cruise Port to Tokyo Hotels",
+    seoTitle: "Yokohama Cruise Port to Tokyo Hotels by Train or Car",
+    description: "Find your first station from Osanbashi or Shinko, plan a Daikoku pickup and compare a train to Shibuya or Tokyo Station with a private hotel transfer.",
+    lede: "Your pier sets the first leg. Your hotel’s nearest station determines whether you need to change trains.",
+    quickAnswerHeading: "Can I get to my hotel by train?",
+    quickAnswer: "From Osanbashi or Shinko, take the Minatomirai Line toward Yokohama. For Shibuya, look for a through train. For Tokyo Station, change at Yokohama for JR. At Daikoku, arrange a ride off the pier first.",
+    reviewed: "December 29, 2026",
+    facts: [
+      { label: "Osanbashi", value: "Nihon-odori" },
+      { label: "Shinko", value: "Bashamichi" },
+      { label: "Daikoku", value: "Confirm road transport" },
+    ],
+    fit: {
+      bestFor: "Passengers staying in Tokyo after disembarkation",
+      minimumWindow: "Use your assigned departure group to plan a pickup",
+      diyLevel: "Choose a train with luggage you can handle at stations",
+      mobility: "Confirm lift access and suitable vehicle space",
+      weather: "Allow extra walking time in rain",
+      mainRisk: "Booking a driver before your party can clear the terminal",
+    },
+    sections: [],
+    steps: [],
+    decision: "Choose a through train for a hotel near Shibuya. With several heavy bags, compare a taxi to the station with a confirmed hotel pickup.",
+    viator: {
+      heading: "Private ride from Yokohama to a Tokyo hotel",
+      copy: "Choose the cruise port pickup option. This operator limits drop-off to Tokyo city addresses with an 03 phone number. Confirm your hotel, terminal and vehicle capacity before paying.",
+      query: "Yokohama Private Departure Transfer from Yokohama Port or Hotels to Tokyo Hotels",
+      campaign: "pdg-yokohama-port-to-tokyo",
+      productCodes: ["60559P97"],
+      matchTerms: ["transfer"],
+      excludeTerms: ["airport", "narita", "haneda"],
+    },
+    sources: [
+      { label: "City of Yokohama", url: "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html", note: "Cruise terminals, station access and indicative journey times." },
+      { label: "Yokohama visitor guide", url: "https://www.yokohamajapan.com/cruise/terminal/shinko/", note: "Walking connections from Shinko Pier at Hammerhead." },
+      { label: "Port of Yokohama", url: "https://osanbashi.jp/en/other/", note: "Daikoku access restrictions and vehicle arrangements." },
+      { label: "Minatomirai Line", url: "https://www.mm21railway.co.jp/global/english/info/", note: "Through service to Shibuya and station accessibility." },
+      { label: "JR East", url: "https://timetables.jreast.co.jp/en/timetable/list1638.html", note: "Tokyo-bound services from Yokohama Station by day of travel." },
+      { label: "Princess Cruises", url: "https://www.princess.com/en-int/faq/post-cruise", note: "Disembarkation groups and a cruise line’s guidance on timing." },
+    ],
+    published: "2026-12-29",
+    modified: "2026-12-29",
   },
 ];
 

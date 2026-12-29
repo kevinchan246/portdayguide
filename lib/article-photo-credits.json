@@ -141,5 +141,17 @@
     "changes": "Photographed August 21, 2023. Full original proportionally resized and compressed as WebP; display frames may crop. Matching Pinterest graphic combines the same unaltered photograph with typography. No scenery generated or replaced. Historical image does not establish current pickup arrangements.",
     "sourceSha1": "ccdece9e00cc62a3e045dd820df5c967e1cfad68",
     "checked": "2026-10-13"
+  },
+  "yokohama-osanbashi-asuka-ii": {
+    "author": "Steven Byles",
+    "file": "Asuka II (51947158018).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asuka_II_(51947158018).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "creditLine": "Asuka II by Steven Byles (SJByles), March 19, 2022.",
+    "authorUrl": "https://www.flickr.com/photos/sjbyles/51947158018/",
+    "changes": "Photographed at Osanbashi Pier in Yokohama. The full 3093 × 2530 image was resized proportionally and compressed as WebP. Display frames may crop the photograph. All versions retain the original license.",
+    "sourceSha1": "4ed784b582199890047725d1b3142c6c45e8fef7",
+    "checked": "2026-12-29"
   }
 }

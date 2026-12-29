@@ -2,6 +2,13 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-29 — Getting from a Yokohama ship to a Tokyo hotel
+
+- Checked production at `3694bb7`, the existing feed and open work. The direct read-only site check passed all 12 targets. The previous daily report was from December 28.
+- Address the post-cruise hotel journey separately from embarkation and port visits. Compare station access at three piers, the through service to Shibuya, the JR change for Tokyo Station and a pickup delay example. Restrict the transfer card to the reviewed port-to-hotel option 60559P97. Keep group totals and availability subject to operator confirmation.
+- Credit the new Osanbashi cover to Steven Byles with its license and responsive derivatives. Supply a separate Roatán West Bay checklist for the existing booking anchor with Pi3.124’s licensed beach photograph. Preserve all existing feed identities. Confirm production supply separately from Pinterest publication and referrals.
+- Updated the weekly operating plan. Inspect the release PR for test and production evidence. Keep acquisition and booking results private.
+
 ## 2026-12-28 04:12 UTC — Excursion pricing and Yokohama checklist
 
 - Checked main at `535411d`, open work, production deploy and live health. No changes to product selection, partner campaigns, click tracking or the three unrelated open PRs.

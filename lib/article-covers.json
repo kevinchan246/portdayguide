@@ -169,5 +169,15 @@
     "author": "Larry D. Moore",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_caribbean_Terminal_10_Galveston_Texas_2023.jpg",
     "creditHref": "/photo-credits#galveston-terminal-10"
+  },
+  "/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo": {
+    "src": "/media/articles/yokohama-osanbashi-asuka-ii.webp",
+    "alt": "The cruise ship Asuka II behind pink blossoms at Osanbashi Pier in Yokohama in March 2022",
+    "width": 1600,
+    "height": 1309,
+    "author": "Steven Byles",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asuka_II_(51947158018).jpg",
+    "creditHref": "/photo-credits#yokohama-osanbashi-asuka-ii",
+    "position": "34% 70%"
   }
 }
