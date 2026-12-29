@@ -4,14 +4,15 @@ import { PARTNER_ID } from "@/lib/viator-links.mjs";
 import { IntentViatorCards } from "./IntentViatorCards";
 import { TravelIcon } from "./YokohamaRouteMap";
 import { PickupWindow } from "./PickupWindow";
+import { YokohamaTrainFares } from "./YokohamaTrainFares";
 import shared from "./TokyoYokohamaTransferArticle.module.css";
 import styles from "./YokohamaArrivalArticle.module.css";
 
 const listing = "https://www.viator.com/tours/Yokohama/Yokohama-Private-Departure-Transfer-from-Yokohama-Port-or-Hotels-to-Tokyo-Hotels/d25747-60559P97";
 const piers = [
-  { name: "Osanbashi", local: "大さん橋", mode: "walk", minutes: "5–7", station: "Nihon-odori", code: "05" },
-  { name: "Shinko", local: "新港ふ頭", mode: "walk", minutes: "10", station: "Bashamichi", code: "04" },
-  { name: "Daikoku", local: "大黒ふ頭", mode: "taxi", minutes: "15", station: "Motomachi-Chukagai", code: "06" },
+  { name: "Osanbashi", local: "大さん橋", mode: "walk", minutes: "5–7", station: "Nihon-odori", code: "05", map: "nihonodori" },
+  { name: "Shinko", local: "新港ふ頭", mode: "walk", minutes: "10", station: "Bashamichi", code: "04", map: "basyamichi" },
+  { name: "Daikoku", local: "大黒ふ頭", mode: "taxi", minutes: "15", station: "Motomachi-Chukagai", code: "06", map: "motomachi" },
 ] as const;
 
 function PierConnections() {
@@ -28,7 +29,10 @@ function PierConnections() {
           </svg>
           <span>~{pier.minutes} min</span>
         </div>
-        <div className={styles.station}><span className={styles.code}>MM{pier.code}</span>{pier.station}</div>
+        <div className={styles.station}><span className={styles.code}>MM{pier.code}</span>
+          <a href={"https://www.mm21railway.co.jp/global/english/station/" + pier.map + "/stationmap.html"}
+            aria-label={pier.station + " station map"} target="_blank" rel="noopener noreferrer">{pier.station}</a>
+        </div>
       </li>)}
     </ul>
     <p><b>Daikoku has restricted access.</b> Confirm a taxi or ship shuttle and the meeting point in advance.</p>
@@ -48,7 +52,43 @@ function TrainConnections() {
       <div><strong>Shibuya</strong><b>Stay on board</b><span>Tokyu Toyoko<br />through train</span></div>
       <div><strong>Tokyo Station</strong><b>Change to JR</b><span>Tokaido or<br />Yokosuka Line</span></div>
     </div>
-    <p>For Shibuya, check that your train continues beyond Yokohama to Shibuya.</p>
+    <p>For Shibuya, check the stops on the platform display. The train may show a final destination beyond Shibuya.</p>
+  </section>;
+}
+
+function TrainCosts() {
+  return <section aria-labelledby="train-fares" className={styles.costs}>
+    <h2 id="train-fares">How much is the train?</h2>
+    <div className={styles.comparison}>
+      <YokohamaTrainFares />
+      <div className={styles.bags}>
+        <h3>Train, taxi or hotel pickup?</h3>
+        <dl>
+          <div><dt><TravelIcon name="train" />One rolling bag each</dt>
+            <dd>Try a through train. For example, two adults from Osanbashi pay <b>¥1,066 together</b> to Shibuya with no change at Yokohama.</dd></div>
+          <div><dt><TravelIcon name="bag" />A long walk at the Tokyo end</dt>
+            <dd>Take the train, then a taxi. At Tokyo Station, check the hotel’s side before leaving the platform.</dd></div>
+          <div><dt><TravelIcon name="taxi" />More suitcases than free hands</dt>
+            <dd>Price a direct pickup. Give the operator your largest bag dimensions and ask for the total with luggage and waiting fees.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p className={styles.tap}><strong>Using Suica or PASMO?</strong> Each rider needs their own card. For a JR transfer at Yokohama, tap out at the Minatomirai gates and back in at JR.</p>
+  </section>;
+}
+
+function HotelArrival() {
+  return <section className={styles.arrival} aria-labelledby="hotel-exit">
+    <div className={styles.heading}>
+      <h2 id="hotel-exit">Which side of Tokyo Station?</h2>
+      <a href="https://www.jreast.co.jp/en/e/stations/e1039.html" target="_blank" rel="noopener noreferrer">Open JR station map</a>
+    </div>
+    <div className={styles.exits}>
+      <div><strong>Marunouchi</strong><span><span lang="ja">丸の内</span> · West</span></div>
+      <div><strong>Yaesu</strong><span><span lang="ja">八重洲</span> · East</span></div>
+    </div>
+    <p>Both sides have north, central and south exits. Save the full exit name from your hotel’s directions. “Central” alone could leave you across the station with your bags.</p>
+    <p><strong>Staying near Shinjuku Station?</strong> At Yokohama, look for a northbound JR Shonan-Shinjuku Line train calling at Shinjuku. You can skip Tokyo Station.</p>
   </section>;
 }
 
@@ -58,22 +98,25 @@ export function YokohamaArrivalArticle({ guide, hub }: { guide: PortIntentGuide;
     <section aria-labelledby="getting-to-tokyo">
       <div className={styles.heading}>
         <h2 id="getting-to-tokyo">From your ship to Tokyo</h2>
-        <a href="#pickup-window"><TravelIcon name="taxi" />Check pickup times ↓</a>
+        <div className={styles.shortcuts}>
+          <a href="#train-fares"><TravelIcon name="train" />Train fares ↓</a>
+          <a href="#pickup-window"><TravelIcon name="taxi" />Pickup times ↓</a>
+        </div>
       </div>
+      <p className={styles.start}>Check your cruise documents for the pier. Tap your first station for its entrance and elevator map.</p>
       <div className={styles.routes}>
         <PierConnections />
         <TrainConnections />
       </div>
-      <details className={styles.extra}>
-        <summary>Travel times, luggage and other routes</summary>
-        <ul>
-          <li>Allow about 40 minutes from Osanbashi or Shinko to Tokyo Station by public transport. Add time for customs, bags and the walk to your hotel.</li>
-          <li>From Shinko (Hammerhead), JR Sakuragicho is also about 15 minutes away on foot.</li>
-          <li>Check your hotel’s nearest station, exit and elevators. With heavy bags, compare everyone’s fares plus a taxi with a direct hotel ride.</li>
-        </ul>
-      </details>
+      <div className={styles.times}>
+        <p><b>To Shibuya</b> A daytime through express takes about 37 minutes from Nihon-odori or 35 from Bashamichi. Add the walk above and time for the next train.</p>
+        <p><b>To Tokyo Station</b> The city estimates about 40 minutes from Osanbashi or Shinko and 50 from Daikoku by taxi and rail. Allow extra time for ship clearance and your hotel connection.</p>
+      </div>
+      <p className={styles.tip}><strong>At Osanbashi</strong>, look for entrances 3 or 4 at Nihon-odori. <strong>At Shinko (Hammerhead)</strong>, you can also walk about 15 minutes to JR Sakuragicho if your route starts on JR.</p>
     </section>
 
+    <TrainCosts />
+    <HotelArrival />
     <PickupWindow />
 
     <div className={styles.booking} id="port-to-hotel-transfer">

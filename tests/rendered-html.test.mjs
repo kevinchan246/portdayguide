@@ -1035,7 +1035,7 @@ test("Yokohama disembarkation gives hotels the correct transfer direction and pi
     assert.ok(html.includes(term), term);
   }
   assert.ok(html.includes('href="' + outbound + '"'));
-  for (const id of ["getting-to-tokyo", "arrival-pier", "hotel-station", "pickup-window", "driver-message", "arrival-sources", "port-to-hotel-transfer"]) {
+  for (const id of ["getting-to-tokyo", "arrival-pier", "hotel-station", "train-fares", "hotel-exit", "pickup-window", "driver-message", "arrival-sources", "port-to-hotel-transfer"]) {
     assert.equal(html.split('id="' + id + '"').length, 2, id + " resolves once");
   }
   const directions = renderedText(html);
@@ -1043,6 +1043,12 @@ test("Yokohama disembarkation gives hotels the correct transfer direction and pi
   assert.match(directions, /MM01.*Yokohama.*Shibuya.*Stay on board.*Tokyo Station.*Change to JR/s);
   assert.match(html, /<input[^>]*type="time"[^>]*value="07:00"/);
   assert.match(directions, /Pickup 09:00–10:00.*11:00/s);
+  const visible = renderedText(html.replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, ""));
+  assert.match(visible, /37 minutes from Nihon-odori.*35 from Bashamichi/s);
+  assert.match(visible, /Osanbashi.*MM05.*¥533.*¥752.*Shinko.*MM04.*¥502.*¥721.*Daikoku.*MM06.*¥533.*¥752/s);
+  assert.match(visible, /Daikoku’s taxi costs extra.*¥1,066 together/s);
+  assert.match(visible, /Marunouchi.*West.*Yaesu.*East.*Shonan-Shinjuku/s);
+  assert.equal(html.match(/english\/station\/(?:nihonodori|basyamichi|motomachi)\/stationmap\.html/g)?.length, 3);
   const link = html.match(/<a [^>]*data-affiliate-product="60559P97"[^>]*>/)?.[0];
   assert.ok(link?.includes('rel="sponsored nofollow noopener"'));
   const url = new URL(link.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&"));

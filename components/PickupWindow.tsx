@@ -24,6 +24,7 @@ export function PickupWindow() {
           onBlur={() => { if (!arrival) setArrival("07:00"); }} />
       </label>
     </div>
+    <p className={styles.when}>Enter your scheduled arrival in Yokohama local time. Cherry Tomato offers pickup 2–3 hours later. Princess advises allowing up to four hours for disembarkation and customs.</p>
     <figure className={styles.timeline} aria-label="Example pickup and clearance times in Yokohama local time">
       <div className={styles.scale} aria-hidden="true">
         <div className={styles.dock}>
@@ -43,7 +44,8 @@ export function PickupWindow() {
         {start + 240 >= 1440 && <small>+1 means the next day.</small>}
       </figcaption>
     </figure>
-    <p>The ride below picks up 2–3 hours after docking. Princess advises allowing up to 4 hours to get off the ship and clear customs. <b>Ask how long your driver will wait.</b></p>
+    <p><b>Even a {clock(start + 180)} pickup could be an hour too early.</b> Check your departure group before booking. Save the driver’s number and meeting point.</p>
+    <p><b>Still in customs?</b> Call before pickup. Ask how long the driver can wait, what it costs and how to rebook.</p>
     <a href="#driver-message">See what to ask the driver ↓</a>
   </section>;
 }

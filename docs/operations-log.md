@@ -2,6 +2,12 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-29 — Yokohama fares and hotel arrival
+
+- Production passed all 12 baseline checks at `614595f`. Retain the route diagram, pickup timeline, article URL and port-to-hotel campaign.
+- Move travel times and luggage choices into the article. Add links to official station maps, a Tokyo Station exit guide and an adjustable party fare table. The table combines each station’s Minatomirai IC fare with the Tokyu or JR East leg. Exclude the Daikoku taxi and final hotel connection.
+- Checked the December 2026 rail fares, station access, train types, operator pickup conditions and cruise clearance guidance. Review the component fares when operators revise prices. See the release PR for verification.
+
 ## 2026-12-29 — Yokohama arrival diagrams and indexing request
 
 - The owner confirmed a Google Search Console indexing request for [Yokohama Cruise Port to Tokyo Hotels](https://portdayguide.com/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo). Do not repeat the reminder for this URL. The request does not confirm indexing.
