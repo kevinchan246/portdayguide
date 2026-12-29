@@ -908,7 +908,7 @@ const guides: PortIntentGuide[] = [
     title: "Yokohama Cruise Port to Tokyo Hotels",
     seoTitle: "Yokohama Cruise Port to Tokyo Hotels by Train or Car",
     description: "Find your first station from Osanbashi or Shinko, plan a Daikoku pickup and compare a train to Shibuya or Tokyo Station with a private hotel transfer.",
-    lede: "Your pier sets the first leg. Your hotel’s nearest station determines whether you need to change trains.",
+    lede: "Find your station or check when to meet your driver.",
     quickAnswerHeading: "Can I get to my hotel by train?",
     quickAnswer: "From Osanbashi or Shinko, take the Minatomirai Line toward Yokohama. For Shibuya, look for a through train. For Tokyo Station, change at Yokohama for JR. At Daikoku, arrange a ride off the pier first.",
     reviewed: "December 29, 2026",
@@ -930,7 +930,7 @@ const guides: PortIntentGuide[] = [
     decision: "Choose a through train for a hotel near Shibuya. With several heavy bags, compare a taxi to the station with a confirmed hotel pickup.",
     viator: {
       heading: "Private ride from Yokohama to a Tokyo hotel",
-      copy: "Choose the cruise port pickup option. This operator limits drop-off to Tokyo city addresses with an 03 phone number. Confirm your hotel, terminal and vehicle capacity before paying.",
+      copy: "Select port pickup. This operator requires a Tokyo hotel with an 03 phone number.",
       query: "Yokohama Private Departure Transfer from Yokohama Port or Hotels to Tokyo Hotels",
       campaign: "pdg-yokohama-port-to-tokyo",
       productCodes: ["60559P97"],
@@ -939,6 +939,8 @@ const guides: PortIntentGuide[] = [
     },
     sources: [
       { label: "City of Yokohama", url: "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html", note: "Cruise terminals, station access and indicative journey times." },
+      { label: "Osanbashi terminal", url: "https://osanbashi.jp/en/access/", note: "Walk to Nihon-odori Station." },
+      { label: "Tokyu rail map (PDF)", url: "https://www.tokyu.co.jp/railway/map/pdf/rosen-japanese.pdf", note: "Station numbers and routes." },
       { label: "Yokohama visitor guide", url: "https://www.yokohamajapan.com/cruise/terminal/shinko/", note: "Walking connections from Shinko Pier at Hammerhead." },
       { label: "Port of Yokohama", url: "https://osanbashi.jp/en/other/", note: "Daikoku access restrictions and vehicle arrangements." },
       { label: "Minatomirai Line", url: "https://www.mm21railway.co.jp/global/english/info/", note: "Through service to Shibuya and station accessibility." },
