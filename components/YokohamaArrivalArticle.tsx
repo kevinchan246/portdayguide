@@ -3,6 +3,7 @@ import type { PortIntentGuide } from "@/lib/port-intent-guides";
 import { PARTNER_ID } from "@/lib/viator-links.mjs";
 import { IntentViatorCards } from "./IntentViatorCards";
 import { TravelIcon } from "./YokohamaRouteMap";
+import { LuggageDiagram, TokyoExitMap, YokohamaTransfer } from "./YokohamaArrivalDiagrams";
 import { PickupWindow } from "./PickupWindow";
 import { YokohamaTrainFares } from "./YokohamaTrainFares";
 import shared from "./TokyoYokohamaTransferArticle.module.css";
@@ -64,11 +65,11 @@ function TrainCosts() {
       <div className={styles.bags}>
         <h3>Train, taxi or hotel pickup?</h3>
         <dl>
-          <div><dt><TravelIcon name="train" />One rolling bag each</dt>
+          <div><dt><LuggageDiagram mode="train" />One rolling bag each</dt>
             <dd>Try a through train. For example, two adults from Osanbashi pay <b>¥1,066 together</b> to Shibuya with no change at Yokohama.</dd></div>
-          <div><dt><TravelIcon name="bag" />A long walk at the Tokyo end</dt>
+          <div><dt><LuggageDiagram mode="taxi" />A long walk at the Tokyo end</dt>
             <dd>Take the train, then a taxi. At Tokyo Station, check the hotel’s side before leaving the platform.</dd></div>
-          <div><dt><TravelIcon name="taxi" />More suitcases than free hands</dt>
+          <div><dt><LuggageDiagram mode="van" />More suitcases than free hands</dt>
             <dd>Price a direct pickup. Give the operator your largest bag dimensions and ask for the total with luggage and waiting fees.</dd></div>
         </dl>
       </div>
@@ -83,10 +84,7 @@ function HotelArrival() {
       <h2 id="hotel-exit">Which side of Tokyo Station?</h2>
       <a href="https://www.jreast.co.jp/en/e/stations/e1039.html" target="_blank" rel="noopener noreferrer">Open JR station map</a>
     </div>
-    <div className={styles.exits}>
-      <div><strong>Marunouchi</strong><span><span lang="ja">丸の内</span> · West</span></div>
-      <div><strong>Yaesu</strong><span><span lang="ja">八重洲</span> · East</span></div>
-    </div>
+    <TokyoExitMap />
     <p>Both sides have north, central and south exits. Save the full exit name from your hotel’s directions. “Central” alone could leave you across the station with your bags.</p>
     <p><strong>Staying near Shinjuku Station?</strong> At Yokohama, look for a northbound JR Shonan-Shinjuku Line train calling at Shinjuku. You can skip Tokyo Station.</p>
   </section>;
@@ -99,8 +97,18 @@ export function YokohamaArrivalArticle({ guide, hub }: { guide: PortIntentGuide;
       <div className={styles.heading}>
         <h2 id="getting-to-tokyo">From your ship to Tokyo</h2>
         <div className={styles.shortcuts}>
-          <a href="#train-fares"><TravelIcon name="train" />Train fares ↓</a>
-          <a href="#pickup-window"><TravelIcon name="taxi" />Pickup times ↓</a>
+          <a href="#yokohama-transfer"><TravelIcon name="train" />Transfer</a>
+          <a href="#train-fares">
+            <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M8 7l4 5 4-5m-4 5v5m-3-5h6m-6 3h6"/>
+            </svg>Rail fares
+          </a>
+          <a href="#hotel-exit" aria-label="Tokyo Station exits">
+            <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2v2m0 5v3m0 5v5M4 4h14l3 2.5L18 9H4zm16 8H6l-3 2.5L6 17h14z"/>
+            </svg>Exits
+          </a>
+          <a href="#pickup-window"><TravelIcon name="taxi" />Pickup</a>
         </div>
       </div>
       <p className={styles.start}>Check your cruise documents for the pier. Tap your first station for its entrance and elevator map.</p>
@@ -115,6 +123,7 @@ export function YokohamaArrivalArticle({ guide, hub }: { guide: PortIntentGuide;
       <p className={styles.tip}><strong>At Osanbashi</strong>, look for entrances 3 or 4 at Nihon-odori. <strong>At Shinko (Hammerhead)</strong>, you can also walk about 15 minutes to JR Sakuragicho if your route starts on JR.</p>
     </section>
 
+    <YokohamaTransfer />
     <TrainCosts />
     <HotelArrival />
     <PickupWindow />

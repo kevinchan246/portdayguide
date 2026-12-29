@@ -940,6 +940,7 @@ const guides: PortIntentGuide[] = [
     sources: [
       { label: "City of Yokohama", url: "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html", note: "Cruise terminals, station access and indicative journey times." },
       { label: "Osanbashi terminal", url: "https://osanbashi.jp/en/access/", note: "Walk to Nihon-odori Station." },
+      { label: "JR East Yokohama station map", url: "https://www.jreast.co.jp/en/e/stations/e1638.html", note: "JR gates on B1 and platforms on 1F." },
       { label: "Minatomirai station guide", url: "https://www.mm21railway.co.jp/global/english/station/yokohama/stationmap.html", note: "Yokohama transfers and IC fares for the first leg." },
       { label: "Minatomirai service map", url: "https://www.mm21railway.co.jp/global/english/info/route_map.html", note: "Daytime train types, stops and travel times." },
       { label: "Using the ticket gates", url: "https://www.mm21railway.co.jp/global/english/howto/", note: "IC cards and paper tickets." },
