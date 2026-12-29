@@ -1035,6 +1035,14 @@ test("Yokohama disembarkation gives hotels the correct transfer direction and pi
     assert.ok(html.includes(term), term);
   }
   assert.ok(html.includes('href="' + outbound + '"'));
+  for (const id of ["getting-to-tokyo", "arrival-pier", "hotel-station", "pickup-window", "driver-message", "arrival-sources", "port-to-hotel-transfer"]) {
+    assert.equal(html.split('id="' + id + '"').length, 2, id + " resolves once");
+  }
+  const directions = renderedText(html);
+  assert.match(directions, /Osanbashi.*Walk.*MM05.*Nihon-odori.*Shinko.*Walk.*MM04.*Bashamichi.*Daikoku.*Taxi.*MM06.*Motomachi-Chukagai/s);
+  assert.match(directions, /MM01.*Yokohama.*Shibuya.*Stay on board.*Tokyo Station.*Change to JR/s);
+  assert.match(html, /<input[^>]*type="time"[^>]*value="07:00"/);
+  assert.match(directions, /Pickup 09:00–10:00.*11:00/s);
   const link = html.match(/<a [^>]*data-affiliate-product="60559P97"[^>]*>/)?.[0];
   assert.ok(link?.includes('rel="sponsored nofollow noopener"'));
   const url = new URL(link.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&"));

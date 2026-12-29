@@ -2,6 +2,12 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-29 — Yokohama arrival diagrams and indexing request
+
+- The owner confirmed a Google Search Console indexing request for [Yokohama Cruise Port to Tokyo Hotels](https://portdayguide.com/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo). Do not repeat the reminder for this URL. The request does not confirm indexing.
+- The 12 pre-change checks passed on production at `e8a10de`. Replace the long route lists with a pier diagram and a choice of train at Yokohama. The private pickup example compares Cherry Tomato’s stated pickup interval with Princess’s clearance guidance. Arrival times stay in the browser.
+- Keep the existing URL, anchors, photo credit and 60559P97 campaign. This is a presentation change to the same article. See the release PR for layout and deployment checks.
+
 ## 2026-12-29 — Getting from a Yokohama ship to a Tokyo hotel
 
 - Checked production at `3694bb7`, the existing feed and open work. The direct read-only site check passed all 12 targets. The previous daily report was from December 28.
