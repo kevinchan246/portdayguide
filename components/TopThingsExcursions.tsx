@@ -49,10 +49,10 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
             <div className="activity-kicker"><span>0{index + 1}</span><small>{independent?.priority ?? item.priority}</small></div>
             <h3>{item.name}</h3>
             <p>{independent?.note ?? item.note}</p>
-            {independent ? <>
+            {independent && <>
               <details className={osakaStyles.route}><summary>{item.name === "Kyoto" ? "Plan the complete Kyoto round trip" : `How to reach ${item.name} from Tempozan`}</summary><p>{independent.route}</p></details>
               <a href={independent.href} target="_blank" rel="noopener noreferrer">{independent.linkLabel} <span aria-hidden="true">↗</span></a>
-            </> : <a href="#overview">Plan it independently <span aria-hidden="true">→</span></a>}
+            </>}
           </div>
 
           {!data && !failed && <div className="activity-match-skeleton" aria-label={`Loading matched Viator excursion for ${item.name}`}><span /><div><i /><i /><i /></div></div>}

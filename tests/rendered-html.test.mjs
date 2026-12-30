@@ -280,6 +280,7 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.doesNotMatch(html, /port-hero-map/i, `${slug}: hero must not fall back to a map`);
     assert.match(html, /Top Things to Do &amp; Shore Excursions in/i, `${slug}: missing combined activities and excursions section`);
     assert.equal((html.match(/data-activity-excursion-card="true"/gi) || []).length, 4, `${slug}: expected four editorial activity cards`);
+    assert.equal((html.match(/href="#overview"/gi) || []).length, 1, `${slug}: only the guide navigation should link back to the overview`);
     assert.match(html, /Loading matched Viator excursion for/i, `${slug}: missing live excursion matching`);
     assert.doesNotMatch(html, /href="#excursions"/i, `${slug}: contains the removed duplicate excursions anchor`);
     assert.match(html, /(?:Traveler|Planning) takeaways/i, `${slug}: missing planning takeaways`);
