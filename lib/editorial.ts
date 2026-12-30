@@ -34,19 +34,7 @@ export function guideReadMinutes(profile: PortProfile) {
   return profile.transfer >= 65 ? 10 : profile.transfer >= 45 ? 9 : 8;
 }
 
-export function highlightPlanningNote(profile: PortProfile, index: number) {
-  if (profile.slug === "barcelona") return [
-    "Leave time for the ride from your pier before timed entry.",
-    "A flexible walk if you have time after the basilica.",
-    "Check the entry slot and travel time from the port.",
-    "An alternative to a second ticketed attraction.",
-  ][index];
-  if (profile.slug === "cozumel") return [
-    "Check which park activities your ticket includes.",
-    "Punta Langosta is the closest pier for a downtown walk.",
-    "Arrange your return ride before heading south.",
-    "Allow time for the ruins and the trip back to your pier.",
-  ][index];
+export function highlightPlanningNote(index: number) {
   return [
     "Check entry times and the meeting point before you book.",
     "Leave this stop flexible if your ship arrives late.",

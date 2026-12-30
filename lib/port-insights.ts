@@ -172,6 +172,23 @@ function travelerThemes(profile: PortProfile) {
 }
 
 function transportChoices(profile: PortProfile): TransportChoice[] {
+  if (profile.slug === "barcelona") return [
+    {
+      icon: "↟", label: "Cruise Bus and metro", bestFor: "The old town or a metro connection",
+      reality: "From Moll Adossat, ride the Cruise Bus into town. Walk toward La Rambla for the old city or head to Drassanes for the metro.",
+      risk: "Moderate friction",
+    },
+    {
+      icon: "↗", label: "Taxi to the basilica", bestFor: "Timed admission",
+      reality: "For an individual ticket, ask for the Carrer de la Marina side of Sagrada Família. A guided tour may meet on a different street.",
+      risk: "Moderate friction",
+    },
+    {
+      icon: "◎", label: "Guided excursion", bestFor: "A pickup at the pier",
+      reality: "Look for pickup at your cruise terminal. A tour starting at the basilica leaves you to arrange the trip into Barcelona and back.",
+      risk: "Highest commitment",
+    },
+  ];
   const [primary] = profile.highlights;
   const tender = /tender/i.test(profile.pier);
   const distant = profile.transfer >= 60;
@@ -191,11 +208,9 @@ function transportChoices(profile: PortProfile): TransportChoice[] {
       icon: "↗",
       label: "Taxi or private transfer",
       bestFor: `${primary} with control over the return`,
-      reality: profile.slug === "barcelona"
-        ? "Give the driver your exact terminal for the ride back from the city."
-        : ["st-thomas", "roatan", "costa-maya"].includes(profile.slug)
-          ? profile.transport
-          : "Agree on the fare, return time and pickup point before you leave.",
+      reality: ["st-thomas", "roatan", "costa-maya"].includes(profile.slug)
+        ? profile.transport
+        : "Agree on the fare, return time and pickup point before you leave.",
       risk: "Moderate friction",
     },
     {

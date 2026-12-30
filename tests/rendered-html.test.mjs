@@ -130,8 +130,8 @@ test("gives Nassau and Grand Cayman distinct editorial structures with preserved
       assert.equal((html.match(new RegExp(`id="${id}"`, "g")) || []).length, 1);
     }
     assert.doesNotMatch(html, /Three realistic ways to move through/);
-    assert.match(html, /"dateModified":"2026-10-07"/);
-    assert.match(renderedText(html), /Content revised Oct 7, 2026/);
+    assert.match(html, /"dateModified":"2026-12-30"/);
+    assert.match(renderedText(html), /Content revised Dec 30, 2026/);
     assert.match(html, /Loading current review data/);
   }
 });
@@ -143,7 +143,7 @@ test("differentiates Cozumel area routes from Juneau weather decisions", async (
   ]) {
     const html = await render(`/ports/${slug}`);
     assert.ok(html.includes(`data-destination-plan="${marker}"`));
-    assert.match(html, /"dateModified":"2026-10-07"/);
+    assert.match(html, /"dateModified":"2026-12-30"/);
     for (const id of ["overview", "transport", "top-things", "itineraries", "local-tips", "faq"]) {
       assert.equal((html.match(new RegExp(`id="${id}"`, "g")) || []).length, 1);
     }
@@ -265,6 +265,8 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
   const uniqueSlugs = [...new Set(slugs)].filter((slug) => !slug.includes("/"));
   assert.equal(uniqueSlugs.length, 64);
   const titles = new Set();
+  const walks = new Set();
+  const advice = new Set();
   for (const slug of uniqueSlugs) {
     const html = await render(`/ports/${slug}`);
     const title = html.match(/<title>(.*?)<\/title>/i)?.[1];
@@ -281,6 +283,25 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.doesNotMatch(html, /port-hero-map/i, `${slug}: hero must not fall back to a map`);
     assert.match(html, /Top Things to Do &amp; Shore Excursions in/i, `${slug}: missing combined activities and excursions section`);
     assert.equal((html.match(/data-activity-excursion-card="true"/gi) || []).length, 4, `${slug}: expected four editorial activity cards`);
+    const route = html.match(/<div class="shore-walk">([\s\S]+?)<\/div>/)?.[1] ?? "";
+    assert.match(route, /<h3>.+? on foot<\/h3>/, slug);
+    const stops = Array.from(route.matchAll(/<li>(.+?)<\/li>/g), m => renderedText(m[1]));
+    assert.equal(stops.length, 3, slug);
+    assert.equal(new Set(stops).size, 3, slug);
+    walks.add(stops.join("|"));
+    const cards = [...html.matchAll(/<div class="activity-editorial"><h3>.+?<\/h3><p>(.+?)<\/p>/g)];
+    assert.equal(cards.length, 4, slug);
+    for (const [, text] of cards) {
+      const tip = renderedText(text);
+      assert.ok(tip.split(/\s+/).length >= 15, `${slug}: missing local details`);
+      advice.add(tip);
+    }
+    if (slug === "barcelona") {
+      assert.deepEqual(stops, ["Barcelona Cathedral", "Plaça de Sant Jaume", "Plaça Reial"]);
+      assert.match(html, /Drassanes[\s\S]{0,125}Paral·lel[\s\S]{0,95}Sagrada Família/);
+      assert.match(html, /Carrer de la Marina/);
+      assert.match(html, /sagradafamilia\.org\/en\/schedules-how-to-get/);
+    }
     assert.equal((html.match(/href="#overview"/gi) || []).length, 1, `${slug}: only the guide navigation should link back to the overview`);
     assert.equal((html.match(/id="itineraries"/g) || []).length, 1, slug);
     assert.match(html, /<details class="guide-note estimates-note"><summary>Time and budget estimates<\/summary>/, slug);
@@ -308,14 +329,16 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.match(html, /Illustrative mid-range budget \(USD\)/i, `${slug}: budget must identify its currency and editorial scope`);
     assert.match(html, /Related [\s\S]{0,80} cruise port guides/i, `${slug}: missing contextual internal links`);
     assert.match(html, /Plan with current sailing details/i, `${slug}: missing current-detail reminder`);
-    assert.match(renderedText(html), /Content revised Oct 7, 2026/, `${slug}: missing actual content revision date`);
+    assert.match(renderedText(html), /Content revised Dec 30, 2026/, `${slug}: missing actual content revision date`);
     assert.match(html, /href="\/photo-credits#/i, `${slug}: missing photographer attribution link`);
     const article = schemasFrom(html).find((schema) => schema["@type"] === "Article");
     assert.ok(article, `${slug}: missing article schema`);
     assert.equal(article.headline, renderedText(html.match(/<h1\b[^>]*>(.*?)<\/h1>/is)?.[1] ?? ""), `${slug}: schema headline must match the visible title`);
-    assert.equal(article.dateModified, "2026-10-07", `${slug}: content revision date must match the schema`);
+    assert.equal(article.dateModified, "2026-12-30", `${slug}: content revision date must match the schema`);
     assert.equal(article.publisher.logo.url, "https://portdayguide.com/icon-512.png", `${slug}: missing publisher logo`);
   }
+  assert.equal(walks.size, uniqueSlugs.length, "each port should have a distinct walking route");
+  assert.equal(advice.size, uniqueSlugs.length * 4, "each sight should have its own local advice");
 });
 
 test("presents About as a visitor-facing cruise planning introduction", async () => {
@@ -482,7 +505,7 @@ test("publishes only canonical apex URLs in the sitemap", async () => {
   assert.match(xml, /<image:loc>https:\/\/portdayguide\.com\/media\/editorial\/kaiyukan-exterior\.webp<\/image:loc>/i);
   for (const entry of [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1])) {
     if (/<loc>https:\/\/portdayguide\.com\/ports\/[^/<]+<\/loc>/.test(entry)) {
-      assert.match(entry, /<lastmod>2026-10-07(?:T[^<]+)?<\/lastmod>/, "hub sitemap dates must reflect the actual revision");
+      assert.match(entry, /<lastmod>2026-12-30(?:T[^<]+)?<\/lastmod>/, "hub sitemap dates must reflect the actual revision");
     }
   }
 });

@@ -101,7 +101,7 @@ export function portGuideDescription(profile: PortProfile) {
 
 export function portQuickAnswer(profile: PortProfile) {
   switch (profile.slug) {
-    case "barcelona": return "From Moll Adossat, check the shuttle drop-off or arrange a taxi before choosing your entry time. Confirm your terminal with the ship.";
+    case "barcelona": return "With a timed ticket, go straight to Sagrada Família for Gaudí’s stained glass. For a day without reservations, take the Cruise Bus from Moll Adossat and explore the Gothic Quarter on foot.";
     case "osaka": return "From Tempozan, use Osakako station for the city. Check your berth before following that route.";
     case "amber-cove": return "Choose Puerto Plata or a nature outing. For Mount Isabel de Torres, verify how you’ll reach the summit before booking.";
     case "puerto-plata": return "Explore Fortaleza San Felipe and the Malecón, or plan a separate trip to Damajagua. Check the cable car’s operating status before relying on it.";
@@ -115,6 +115,26 @@ export function portQuickAnswer(profile: PortProfile) {
 }
 
 export function portFaq(profile: PortProfile) {
+  if (profile.slug === "barcelona") {
+    return [
+      {
+        question: "Can I walk from the Barcelona cruise terminal to La Rambla?",
+        answer: "From Moll Adossat, the Cruise Bus saves the long approach across the port. From its city stop, follow signs toward the Columbus Monument at the waterfront end of La Rambla. Confirm where to board for the return.",
+      },
+      {
+        question: "Can I fit Sagrada Família and Park Güell into one port day?",
+        answer: "Both involve timed entry and a separate journey between them. With six hours, pick one. Even with eight, check the second admission slot, the uphill approach to the park and the ride back to your ship before buying both tickets.",
+      },
+      {
+        question: "What if Sagrada Família tickets are sold out?",
+        answer: "Compare the ornate Nativity façade from Plaça de Gaudí with the angular Passion façade on the opposite side. You can see both from outside. For a different day, walk the old town from Barcelona Cathedral to Plaça Reial.",
+      },
+      {
+        question: "When should I leave the city for the ship?",
+        answer: "The example allows 40 minutes for the trip back plus 120 minutes at the terminal. For a 5 pm all-aboard, that means leaving by 2:20 pm. Start earlier if the trip, shuttle line or your ship’s instructions require it.",
+      },
+    ];
+  }
   if (profile.slug === "cozumel") {
     return [
       {

@@ -217,6 +217,90 @@
 .port-guide-page .port-map figcaption { color: var(--hub-copy); font-size: .8rem; }
 .port-guide-page .local-overview .port-map { grid-row: 1; align-self: start; }
 .port-guide-page .local-overview .port-map iframe { min-height: clamp(320px, 32vw, 450px); }
+
+/* Match the overview columns. The walking route starts in the named area, often away from the berth. */
+.port-guide-page .shore-walk {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-areas: "title stops" "copy stops";
+  gap: 10px clamp(32px, 4vw, 64px);
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hub-rule);
+}
+.shore-walk h3 {
+  grid-area: title;
+  margin: 0;
+  font: 400 clamp(1.5rem, 2.1vw, 1.95rem)/1.15 var(--pdg-serif);
+  letter-spacing: -.025em;
+  color: var(--pdg-ink);
+}
+.shore-walk p { grid-area: copy; margin: 0; font-size: 1rem; line-height: 1.65; color: var(--hub-copy); }
+.shore-walk ol {
+  grid-area: stops;
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.shore-walk li {
+  position: relative;
+  padding: 26px 6px 0;
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--pdg-ink);
+}
+.shore-walk li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pdg-blue);
+}
+.shore-walk li:last-child::before { background: var(--pdg-sun); }
+.shore-walk li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 13px);
+  width: calc(100% - 26px);
+  border-top: 2px dotted #91afe0;
+}
+@media (max-width: 960px) {
+  .port-guide-page .shore-walk {
+    grid-row: 4;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "stops" "copy";
+    gap: 18px;
+    margin-top: 22px;
+    padding-top: 22px;
+  }
+}
+@media (max-width: 540px) {
+  .shore-walk ol { grid-template-columns: 1fr; }
+  .shore-walk li { padding: 0 0 15px 26px; text-align: left; }
+  .shore-walk li:last-child { padding-bottom: 0; }
+  .shore-walk li::before { top: 5px; left: 1px; width: 12px; height: 12px; }
+  .shore-walk li:not(:last-child)::after {
+    left: 6px;
+    top: 19px;
+    width: 0;
+    height: calc(100% - 16px);
+    border: 0;
+    border-left: 2px dotted #91afe0;
+  }
+}
 .port-guide-page .guide-note {
   min-width: 0;
   color: var(--hub-copy);

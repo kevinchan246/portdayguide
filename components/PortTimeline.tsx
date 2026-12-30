@@ -23,6 +23,16 @@ export function PortTimeline({ portSlug, name, sight, transfer, buffer }: Props)
         : "Leave earlier for traffic or tender queues."],
     ship: ["Back at the terminal", `Keep ${duration(plan.shipSide)} in reserve before all-aboard.`],
   };
+  if (portSlug === "barcelona") {
+    labels.start = ["Moll Adossat to Sagrada Família", "This example assumes a direct ride. Allow more time for the Cruise Bus and metro."];
+    labels.sight = [sight, hours === 6
+      ? "Focus on the nave and stained glass. Allow for security and use the entrance on your ticket."
+      : "Compare the Nativity and Passion façades, then linger in the nave. Save time for a café on Avinguda de Gaudí."];
+    labels.pause = hours === 6
+      ? ["Pause at Plaça de Gaudí", "Cross Carrer de la Marina for a view of the basilica across the pond. Skip this stop if entry ran late."]
+      : ["Optional Gothic Quarter walk", "Include the ride to Barcelona Cathedral in this block. Follow Carrer del Bisbe toward Plaça de Sant Jaume, or stay near the basilica if traffic is slow."];
+    labels.return = ["Ride back to Moll Adossat", "Give the driver your terminal letter. Leave earlier if you plan to take the shuttle."];
+  }
 
   const budget = [
     { label: plan.localOnly ? "Near port" : "Exploring", minutes: plan.explore, color: "var(--pdg-blue)" },
@@ -62,6 +72,8 @@ export function PortTimeline({ portSlug, name, sight, transfer, buffer }: Props)
               {description && <p>{description}</p>}
             </div>
             {phase === "sight" && <ItineraryOffer portSlug={portSlug} highlight={sight} minutes={end - start} />}
+            {phase === "pause" && portSlug === "barcelona" && hours === 8 &&
+              <ItineraryOffer portSlug={portSlug} highlight="Gothic Quarter" minutes={end - start - transfer} />}
           </li>;
         })}
       </ol>

@@ -38,9 +38,9 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
         return <article className="activity-excursion-card" data-activity-excursion-card key={item.name}>
           <div className="activity-editorial">
             <h3>{item.name}</h3>
-            <p>{independent?.note ?? item.note}</p>
+            <p>{item.note}</p>
             {independent && <>
-              <details className={osakaStyles.route}><summary>{item.name === "Kyoto" ? "Plan the complete Kyoto round trip" : `How to reach ${item.name} from Tempozan`}</summary><p>{independent.route}</p></details>
+              <details className={osakaStyles.route}><summary>{item.name === "Kyoto" ? "Plan the complete Kyoto round trip" : `How to reach ${item.name} from Tempozan`}</summary><p>{independent.note}</p><p>{independent.route}</p></details>
               <a href={independent.href} target="_blank" rel="noopener noreferrer">{independent.linkLabel} <span aria-hidden="true">↗</span></a>
             </>}
           </div>

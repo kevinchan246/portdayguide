@@ -1,0 +1,246 @@
+import type { ShoreVisit } from "./types";
+
+export const pacificVisits = {
+  juneau: {
+    area: "Juneau waterfront",
+    stops: ["Patsy Ann statue", "Seawalk totems", "Overstreet Park"],
+    walk: "Find the bronze dog facing the docks. Follow signed waterfront paths toward the totem poles and Tahku, the breaching whale sculpture. Look for floatplanes on Gastineau Channel along the way.",
+    sights: {
+      "Mendenhall Glacier": "Start with Photo Point for the glacier across the lake. Add the trail to Nugget Falls only if conditions and your return ride allow.",
+      "Whale watching": "For a boat leaving from Auke Bay, include the ride out of downtown. Bring binoculars to follow distant blows between surfacings.",
+      "Mount Roberts": "Check the cloud line from the waterfront before boarding the tram. From the upper station, look down the channel toward Douglas Island.",
+      "Downtown Juneau": "On the Seawalk beside the Marine Parking Garage, pause at Elizabeth Peratrovich Plaza to see Crystal Worl’s towering mural honoring the Tlingit civil rights leader.",
+    },
+  },
+  ketchikan: {
+    area: "Downtown Ketchikan",
+    stops: ["Welcome Arch", "Chief Johnson Pole", "Creek Street"],
+    walk: "From the downtown arch on Mission Street, head inland to the carved pole at Totem Way, then follow the creek boardwalk. From Ward Cove, arrange transport into town first.",
+    sights: {
+      "Creek Street": "Look down between the buildings to see how pilings support the wooden boardwalk. In salmon season, watch the current beneath the bridges.",
+      "Totem Bight": "North of town, a forest path opens onto a waterfront clearing. Compare the carved poles with the painted entrance of the replica clan house.",
+      "Misty Fjords": "A boat puts you below the granite walls and waterfalls. A flight gives a better sense of how the glacial valleys fit together.",
+      "Saxman Village": "Visit this Tlingit community south of Ketchikan with a local guide who can explain the family stories behind the carved figures.",
+    },
+  },
+  skagway: {
+    area: "Skagway",
+    stops: ["Broadway Depot", "Mascot Saloon", "Moore Homestead"],
+    walk: "Begin at the old depot at Second and Broadway. Follow the wooden storefronts north, then turn off Broadway to see the log cabin that predates the gold rush.",
+    sights: {
+      "White Pass Railway": "On the summit excursion, look for Bridal Veil Falls and the steep drop into Dead Horse Gulch. Keep your camera handy beyond town.",
+      "Klondike district": "Pick up the park’s walking information at the old railroad depot. The restored saloon and shopfronts tell the merchants’ side of the gold rush.",
+      Dyea: "Arrange a ride to the former townsite and follow the park’s walking tour to trace old streets through what is now forest.",
+      "Lower Reid Falls": "Walk beyond the Gold Rush Cemetery for the waterfall. The approach from downtown accounts for much more of the outing than the final trail.",
+    },
+  },
+  sitka: {
+    area: "Sitka",
+    stops: ["St. Michael’s Cathedral", "Russian Bishop’s House", "Totem Trail"],
+    walk: "From Sitka Sound Cruise Terminal, check the shuttle queue for downtown. Tender passengers land closer to town. Follow Lincoln Street past the bishop’s house to the national historical park and use the NPS app for the Totem Trail.",
+    sights: {
+      "Sitka National Historical Park": "Follow the Totem Trail along the water and pause at the site of the 1804 battle to learn about Tlingit resistance.",
+      "Fortress of the Bear": "Look for differences in the profiles of rescued black and brown bears. The sanctuary has viewing areas both indoors and outside.",
+      "Raptor Center": "Learn how injured eagles practice flying before release. Ask which of the resident birds you can meet during the education program.",
+      "Russian Bishop's House": "On Lincoln Street, look for the ochre wooden building. Check which rooms are open if you hope to see the restored upstairs quarters.",
+    },
+  },
+  "icy-strait-point": {
+    area: "Icy Strait Point",
+    stops: ["Duck Point", "Adventure Center", "Cannery Museum"],
+    walk: "Start on the rocky shore near the smokehouse at Ocean Landing. Walk past the Adventure Center and follow the waterfront boardwalk toward the cannery. From Wilderness Landing, follow signs for the Transporter gondola first.",
+    sights: {
+      Hoonah: "Head into town for the fishing harbor and views across Port Frederick. Check the return shuttle stop before exploring the waterfront.",
+      "Whale watching": "Look for humpback blows against the forested headlands. Check your boat’s departure dock carefully because several different piers serve excursions here.",
+      ZipRider: "The ride starts high above the port and finishes near the shore. Include the mountain gondola and staging time when comparing excursions.",
+      "Cannery district": "Inside the old salmon cannery, follow the machinery in processing order to see how fish moved from the waterfront into cans.",
+    },
+  },
+  "victoria-bc": {
+    area: "Victoria’s Inner Harbour",
+    stops: ["Parliament Buildings", "The Empress", "Bastion Square"],
+    walk: "Once at the Inner Harbour, follow the water past the lawns of the legislature. Continue up Government Street beyond the hotel and turn into Bastion Square for another angle on the harbor.",
+    sights: {
+      "Inner Harbour": "Walk the lower causeway for a close look at the little harbor ferries. Head up to street level for the Parliament Buildings skyline.",
+      "Butchart Gardens": "Start at the overlook above the Sunken Garden to see the contours of the former limestone quarry. Reserve a separate ride back to Ogden Point.",
+      "Beacon Hill Park": "Choose a short circuit around the ponds, watching for peacocks along the lawns. Extend toward Dallas Road if you want sea views.",
+      "Government Street": "Explore the shopfronts between the Empress and Bastion Square. Look for locally made chocolates or stop for a pot of tea.",
+    },
+  },
+  "yokohama-tokyo": {
+    area: "Yokohama waterfront",
+    stops: ["Red Brick Warehouse", "Zou-no-hana Park", "Yamashita Park"],
+    walk: "Follow the Yokohama waterfront past the curved breakwater and the entrance to Osanbashi Pier. Finish beside the moored ocean liner Hikawa Maru. From Daikoku, arrange transport to the waterfront first.",
+    sights: {
+      Tokyo: "Choose Asakusa for a compact introduction. Pass under the red lantern at Kaminarimon and browse the snack shops on Nakamise on your way to Sensō-ji.",
+      "Yokohama waterfront": "Walk onto Osanbashi’s undulating rooftop deck to frame the Minato Mirai skyline, then head back toward the brick warehouses for lunch.",
+      Kamakura: "Change to the Enoden at Kamakura and get off at Hase for the outdoor bronze Great Buddha at Kōtoku-in.",
+      "Sankeien Garden": "Follow the paths around the main pond for views of the three-story pagoda. Save time for the historic buildings tucked among the trees.",
+    },
+  },
+  osaka: {
+    area: "Dotonbori",
+    stops: ["Ebisubashi Bridge", "Dotonbori", "Hozenji Yokocho"],
+    walk: "From Namba, start with the Glico runner above the canal. Follow the giant restaurant signs, then slip into the narrow stone-paved lanes around Hozenji Temple for a quieter finish.",
+    sights: {
+      "Osaka Castle": "Follow the moat to the massive stone walls before entering the park. If the tower queue looks long, enjoy the grounds and skip the museum.",
+      Dotonbori: "Look up for the giant crab, share a tray of takoyaki and cross Ebisubashi Bridge for a view straight down the canal.",
+      Kyoto: "For a dedicated Kyoto day, pick one district. In Higashiyama, explore the sloping lanes near Kiyomizu-dera before returning to Osaka by train.",
+      Shinsekai: "Use Tsutenkaku Tower as your landmark as you explore the colorful side streets. Stop for kushikatsu, skewers fried in a crisp coating.",
+    },
+  },
+  kobe: {
+    area: "Meriken Park",
+    stops: ["Kobe Port Tower", "Maritime Museum", "BE KOBE sign"],
+    walk: "Trace the edge of Meriken Park from the red tower toward the museum’s white lattice roof. Walk out to the big letters by the water for views across to Harborland.",
+    sights: {
+      Kitano: "Climb the hillside lanes lined with former foreign merchants’ residences. Choose one house to explore inside and admire the others from the street.",
+      Nunobiki: "Ride the ropeway from near Shin-Kobe Station. Watch for the waterfall below before exploring the hillside herb gardens overlooking the city.",
+      "Arima Onsen": "In the hot spring town, look for the iron-rich golden waters known as kinsen. Choose a public bath that welcomes day visitors.",
+      "Himeji Castle": "The white keep looks close from the entrance, but the gates lead through a winding uphill approach. Expect steep stairs inside.",
+    },
+  },
+  nagasaki: {
+    area: "Minamiyamate",
+    stops: ["Glover Street", "Oura Cathedral", "Glover Garden"],
+    walk: "In Minami-Yamate, climb the stone-paved shopping street toward the cathedral and garden. Browse for castella, Nagasaki’s soft sponge cake, on the way back down toward the waterfront.",
+    sights: {
+      "Peace Park": "Begin at the Peace Statue and continue to the hypocenter memorial. Set aside quiet time for the personal accounts in the Atomic Bomb Museum.",
+      "Glover Garden": "Follow the hillside paths among historic Western-style residences. Pause on the terraces for a view over the harbor and the shipyards.",
+      Dejima: "Cross the bridge to the reconstructed trading post. Look inside the merchants’ rooms for European furnishings set against Japanese tatami floors.",
+      "Mount Inasa": "Check the summit for clouds from town before heading to the ropeway. In daylight, trace the winding harbor between the hills.",
+    },
+  },
+  fukuoka: {
+    area: "Hakata",
+    stops: ["Kawabata Shopping Arcade", "Kushida Shrine", "Canal City"],
+    walk: "In Hakata, enter the covered arcade from the Nakasu-Kawabata end. Look for traditional painted Hakata dolls in the shop windows, then visit the shrine before crossing to the canal-side complex.",
+    sights: {
+      Dazaifu: "On the approach to Dazaifu Tenmangu, try umegae mochi, a grilled rice cake filled with sweet bean paste. Look for plum motifs at the shrine.",
+      "Ohori Park": "Take the bridges across the islands in the lake for changing views of the shore. The full perimeter path makes a longer outing.",
+      "Kushida Shrine": "Find the old ginkgo tree in the shrine grounds and look for details linked to Hakata’s summer Gion Yamakasa festival.",
+      "Canal City": "Follow the open-air waterway through the complex and take an upper-level walkway to see how the curved buildings fit together.",
+    },
+  },
+  busan: {
+    area: "Nampo-dong",
+    stops: ["Jagalchi Market", "BIFF Square", "Gukje Market"],
+    walk: "In Nampo, start on the fish market’s harbor side. Cross toward the cinema handprints at BIFF Square, try a seed-filled hotteok pancake and continue into Gukje’s rows of small shops.",
+    sights: {
+      "Gamcheon Culture Village": "Begin high on the hillside for the layered rooftops. Stay on the marked visitor route as the narrow lanes also lead to private homes.",
+      "Haedong Yonggungsa": "The approach descends toward the rocky coast. Pause on the way down for a wide view of the temple buildings against the sea.",
+      "Jagalchi Market": "Wander past tanks and outdoor stalls. If choosing seafood to eat upstairs, ask about cooking and table charges before deciding.",
+      Haeundae: "Walk west along the sand toward Dongbaekseom for a different angle on the high-rise beachfront. This is a separate outing from Nampo.",
+    },
+  },
+  jeju: {
+    area: "Jeju City",
+    stops: ["Gwandeokjeong", "Chilseong-ro", "Dongmun Market"],
+    walk: "In old Jeju City, begin at the wooden pavilion and follow the shopping streets toward the market. If your ship docks at Gangjeong, this walk requires a transfer across the island.",
+    sights: {
+      "Seongsan Ilchulbong": "The steps lead to the volcanic crater rim. For a gentler visit, stay below and admire the steep seaward profile of the cone.",
+      "Jeju folk village": "At Pyoseon, compare the reconstructed homes and tools of fishing and farming households. Look for the low walls built from volcanic stone.",
+      "Hallasan viewpoints": "For a look at Hallasan’s highland landscape without a summit hike, consider the 1100 Highland Wetland if the mountain road is open.",
+      "Dongmun Market": "Browse the seafood and citrus stalls before choosing a snack. Look for locally grown mandarins in season or a bottle of Jeju orange juice.",
+    },
+  },
+  "hong-kong": {
+    area: "Tsim Sha Tsui",
+    stops: ["Star Ferry Pier", "Clock Tower", "Avenue of Stars"],
+    walk: "On the Tsim Sha Tsui side, follow the promenade east from the ferry. Find the film stars’ handprints on the railings, with Hong Kong Island across the water. Allow a transfer from Kai Tak.",
+    sights: {
+      "Victoria Peak": "Walk out along Lugard Road for glimpses of the harbor between the trees. Check the cloud cover before committing to the tram queue.",
+      "Star Ferry": "Take the Tsim Sha Tsui to Central crossing for a water-level view of the skyline. Watch the piers and towers change scale as you approach.",
+      "Temple Street": "Save this Yau Ma Tei market for a later call. The food stalls and evening atmosphere are much of the appeal.",
+      Lantau: "Choose Ngong Ping for the Big Buddha and Po Lin Monastery. Allow time for cable car queues at both ends of your visit.",
+    },
+  },
+  singapore: {
+    area: "Marina Bay",
+    stops: ["Merlion Park", "Jubilee Bridge", "Esplanade"],
+    walk: "Start at the river mouth and cross the pedestrian bridge toward the spiky domes of the Esplanade. Stop halfway for a wide view of the bay and the towers of the financial district.",
+    sights: {
+      "Gardens by the Bay": "Choose the Supertree Grove for an outdoor stroll. For a cool indoor break, head into Cloud Forest for the waterfall and elevated walkways.",
+      Chinatown: "Explore the Buddhist art inside the Buddha Tooth Relic Temple, then cross to Maxwell Food Centre for a plate of chicken rice.",
+      "Marina Bay": "Frame the three towers of Marina Bay Sands from the opposite shore. For a shorter walk, turn around at the Esplanade.",
+      "Kampong Glam": "Approach Sultan Mosque along Bussorah Street for the golden dome framed by shophouses. Turn toward Haji Lane for murals and small boutiques.",
+    },
+  },
+  "keelung-taipei": {
+    area: "Keelung",
+    stops: ["Keelung Ocean Plaza", "Dianji Temple", "Miaokou Market"],
+    walk: "Look for the large KEELUNG letters on the harbor deck near the station. Head inland to the temple and browse the food stands along Ren 3rd Road. Stall hours vary during the day.",
+    sights: {
+      "Taipei 101": "Check visibility before buying observatory tickets. Inside, look for the large golden sphere that helps control the tower’s sway in high winds.",
+      Jiufen: "Follow the old street for tea and bowls of chewy taro balls. Side stairways reveal views over the coast when the mist clears.",
+      "National Palace Museum": "Pick a gallery of jade, ceramics or calligraphy in advance. Check the current displays if you have a particular masterpiece in mind.",
+      "Keelung Night Market": "Look for fried fish cakes or braised pork over rice near Dianji Temple. A late port call gives you more choice as evening stalls open.",
+    },
+  },
+  shanghai: {
+    area: "The Bund",
+    stops: ["Waibaidu Bridge", "Peace Hotel", "Customs House"],
+    walk: "Begin at the north end of the Bund and follow the Huangpu south. Look for the hotel’s green roof and the Customs House clock tower. From Wusongkou, plan a city transfer before starting.",
+    sights: {
+      "The Bund": "Face the river for Pudong’s towers, then turn around to compare the stone banks and trading houses lining the opposite side of the promenade.",
+      "Yu Garden": "Go inside the classical garden for rockeries, ponds and framed views through patterned windows. The bustling bazaar outside is a separate experience.",
+      "French Concession": "Start at the wedge-shaped Wukang Mansion and explore the plane-tree-lined streets around Wukang Road. A café stop works well between architectural details.",
+      "Shanghai Tower": "Choose a clear day for the observation deck. Look down for the river bend and pick out the Bund’s rooftops across the water.",
+    },
+  },
+  "laem-chabang-bangkok": {
+    area: "Old Bangkok",
+    stops: ["Grand Palace", "Wat Pho", "Tha Tien Pier"],
+    walk: "After the long transfer to Bangkok, keep this walk on the east bank of the Chao Phraya. Follow the palace walls toward Wat Pho and finish by the river across from Wat Arun.",
+    sights: {
+      "Grand Palace": "Focus on the Temple of the Emerald Buddha and the painted galleries around its courtyards. Check the palace dress rules before leaving the ship.",
+      "Wat Pho": "Look closely at the reclining Buddha’s mother-of-pearl soles, then step outside to see the towering chedis covered in colorful ceramics.",
+      "Bangkok canals": "Choose a boat route through Thonburi for waterside homes and temples. Agree on the landing pier so your return driver knows where to meet you.",
+      Pattaya: "For a day on the coast, consider the Sanctuary of Truth. Its carved wooden halls make a rewarding alternative to the Bangkok round trip.",
+    },
+  },
+  "phu-my-ho-chi-minh-city": {
+    area: "Central Ho Chi Minh City",
+    stops: ["City Hall", "Nguyễn Huệ", "Bạch Đằng Wharf"],
+    walk: "Once in central Ho Chi Minh City, photograph City Hall from the square and follow the broad promenade toward the Saigon River. Pause for iced coffee while looking up at the balconies of the Café Apartments.",
+    sights: {
+      "Ho Chi Minh City": "Start at the Central Post Office for its vaulted hall and old maps, then follow Đồng Khởi toward the Opera House.",
+      "Reunification Palace": "Compare the formal reception rooms upstairs with the maps and communications equipment in the basement bunker. The contrast gives the building much of its character.",
+      "Ben Thanh Market": "Use the clock tower as your meeting landmark. Browse the coffee and spice stalls before settling down for a bowl of noodles.",
+      "Vũng Tàu": "Follow the curve of Front Beach for views between two hills, then look for bánh khọt, little savory pancakes often topped with shrimp.",
+    },
+  },
+  "chan-may-hue-da-nang": {
+    area: "Hoi An",
+    stops: ["Japanese Covered Bridge", "Tân Ký House", "Phúc Kiến Assembly Hall"],
+    walk: "Choose Hội An as your main outing from Chan May. Head east through the old trading streets, stopping for a bowl of cao lầu noodles. Check which interiors your Old Town ticket includes.",
+    sights: {
+      "Imperial City of Huế": "Begin at Ngọ Môn Gate and follow the central courtyards toward the throne hall. Pick one side compound to explore before retracing your steps.",
+      "Da Nang": "Pair the Museum of Cham Sculpture with the nearby riverfront. From the west bank you can see Dragon Bridge stretch across the Hàn River.",
+      "Hội An": "Step inside a merchant house to see how the narrow shopfront opens onto a courtyard. Continue to the river for views of wooden boats.",
+      "Lang Co Bay": "Keep the outing close to Chan May with a seafood lunch. Ask your driver about a stop at Lập An Lagoon for mountain views.",
+    },
+  },
+  "benoa-bali": {
+    area: "Ubud",
+    stops: ["Ubud Art Market", "Ubud Palace", "Saraswati Temple"],
+    walk: "After the drive inland from Benoa, browse the market and cross to the palace. Follow Jalan Raya Ubud west to the lotus ponds at Saraswati Temple. Agree on a pickup point away from the busiest junction.",
+    sights: {
+      Ubud: "Explore the palace courtyards open to visitors, then look for woven bags and woodcarvings nearby. Bali’s rice terraces require a separate ride beyond central Ubud.",
+      Uluwatu: "Follow the clifftop path for views of waves breaking far below the temple. Secure glasses and loose belongings around the resident monkeys.",
+      "Nusa Dua": "Pair a beach stroll with the Water Blow viewing area when open. The spray through the limestone channel depends on the waves and tide.",
+      Sanur: "Follow the beachfront path past colorful outrigger boats and stop for fresh coconut. Pick a named beach entrance to meet your driver afterward.",
+    },
+  },
+  phuket: {
+    area: "Phuket Old Town",
+    stops: ["Thai Hua Museum", "Thalang Road", "Soi Romanee"],
+    walk: "In Phuket Old Town, start on Krabi Road at the former Chinese school. Continue east past painted shophouses and turn into Soi Romanee. Arrange a ride from either the deep-sea port or Patong.",
+    sights: {
+      "Phang Nga Bay": "Choose a boat trip that includes paddling among limestone cliffs if you want a closer look. Ask how tides affect the cave route.",
+      "Old Phuket Town": "Look for the covered walkways and ornate upper windows on Thalang Road. Break for a plate of Phuket-style Hokkien noodles.",
+      "Wat Chalong": "Look for the tall chedi and the painted scenes inside. Dress for a working Buddhist temple and remove shoes where indicated.",
+      Patong: "For a beach day after a tender landing, save the exact pickup point before walking along the sand. The bay stretches beyond the busiest blocks.",
+    },
+  },
+} satisfies Record<string, ShoreVisit>;

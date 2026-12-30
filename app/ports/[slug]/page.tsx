@@ -15,6 +15,7 @@ import { ViatorDestinationLink } from "@/components/ViatorDestinationLink";
 import { alaskaCruisePortsPath, alaskaCruisePortsPost } from "@/lib/alaska-blog";
 import { osakaCastlePath, osakaCastlePost } from "@/lib/osaka-castle";
 import { guideUpdatedIso, highlightPlanningNote } from "@/lib/editorial";
+import { shoreVisits } from "@/lib/shore-visits";
 import { intentGuidePath, intentGuidesForPort } from "@/lib/port-intent-guides";
 import { portInsight } from "@/lib/port-insights";
 import { portPhotos, portPhotoUrl } from "@/lib/port-photos";
@@ -78,7 +79,12 @@ function marketFit(region: PortRegion) {
   }
 }
 
-function localHacks(region: string) {
+function localHacks(region: string, slug: string) {
+  if (slug === "barcelona") return [
+    "For a sweet break near the cathedral, turn onto Carrer de Petritxol. Order a suís, thick hot chocolate topped with whipped cream.",
+    "Near the basilica, walk along Avinguda de Gaudí for lunch. Look back down the avenue for a view of the spires.",
+    "Photograph the Cruise Bus return stop when you get off. Keep your terminal letter handy for the ride back along Moll Adossat.",
+  ];
   if (region === "Asia") return ["Save the terminal name and address in the local language before leaving Wi-Fi.", "Choose local currency when paying by card or using an ATM.", "For taxis or ride-hailing, match the plate and use the terminal’s official pickup zone."];
   return ["Confirm the fare at the taxi stand before setting off.", "Choose local currency when paying by card or using an ATM.", "Save tickets and your terminal address offline."];
 }
@@ -116,6 +122,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
   const profile = profilesBySlug[sourcePortSlug(slug) as PortSlug];
   if (!profile) notFound();
   const fit = marketFit(profile.region);
+  const visit = shoreVisits[profile.slug];
   const returnLead = Math.max(120, profile.buffer + profile.transfer);
   const shipSideMinutes = returnLead - profile.transfer;
   const heading = visibleGuideHeading(profile);
@@ -212,8 +219,16 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
           <div><dt>Example transfer allowance</dt><dd>{profile.transfer} minutes each way. Check the route from your assigned berth.</dd></div>
           <div><dt>Example ship-side allowance</dt><dd>{shipSideMinutes} minutes at the terminal before all-aboard. Follow your ship’s instructions if you need more time.</dd></div>
           <div><dt>Illustrative mid-range budget (USD)</dt><dd>{profile.cost["$$"].replace(/ pp$/, "")} per person. Check current fares and entry fees before booking.</dd></div>
+          {profile.slug === "barcelona" && <div><dt>Finding your terminal</dt><dd>Check the <a href="https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/cruise-forecast" target="_blank" rel="noopener noreferrer">port’s cruise forecast ↗</a> against the latest instructions from your ship. Allow extra time for shuttle queues.</dd></div>}
         </dl>
       </details>
+      {visit && <div className="shore-walk">
+        <h3>{visit.area} on foot</h3>
+        <ol aria-label={`Suggested walk in ${visit.area}`}>
+          {visit.stops.map(stop => <li key={stop}>{stop}</li>)}
+        </ol>
+        <p>{visit.walk}</p>
+      </div>}
     </section>
 
     {isCozumel && <section className="section cozumel-terminal-guide" id="terminals">
@@ -241,6 +256,18 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
         </article>)}
       </div>
       <div className="transport-notes">
+        {profile.slug === "barcelona" && <details className="guide-note">
+          <summary>Metro and entry tips</summary>
+          <p><strong>To Sagrada Família.</strong> From the Cruise Bus city stop, walk to Drassanes. Ride L3 one stop toward Zona Universitària, change at Paral·lel and take L2 toward Badalona Pompeu Fabra to Sagrada Família.</p>
+          <p><strong>At the basilica.</strong> Individual visitors enter on Carrer de la Marina by the Nativity façade. For a guided visit, use the meeting point on your voucher.</p>
+          <p><strong>For Park Güell.</strong> From Lesseps on L3, allow about 20 minutes for the uphill approach. Choose an entry slot that leaves time for the walk.</p>
+          <div className="note-sources">
+            <a href="https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services" target="_blank" rel="noopener noreferrer">Cruise Bus ↗</a>
+            <a href="https://www.tmb.cat/en/barcelona-transport/metro-bus-map" target="_blank" rel="noopener noreferrer">Metro map ↗</a>
+            <a href="https://sagradafamilia.org/en/schedules-how-to-get" target="_blank" rel="noopener noreferrer">Basilica entrances ↗</a>
+            <a href="https://parkguell.barcelona/en/planning-your-visit/how-to-get-there" target="_blank" rel="noopener noreferrer">Park access ↗</a>
+          </div>
+        </details>}
         <details className="guide-note">
           <summary>{insight.sourceCheckedLabel || !insight.sources.length ? "Planning takeaways" : "Traveler takeaways"}</summary>
           {insight.sourceCheckedLabel && <p>{insight.summary}</p>}
@@ -266,7 +293,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
       </div>
       {!edition && <PortEditorialPhotos slug={profile.slug} />}
       <TopThingsExcursions portSlug={profile.slug} portName={profile.name}
-        items={profile.highlights.map((name, index) => ({ name, note: highlightPlanningNote(profile, index) }))} />
+        items={profile.highlights.map((name, index) => ({ name, note: visit?.sights[name] ?? highlightPlanningNote(index) }))} />
     </section>
 
     {edition ? !isCayman && <LocalItineraries slug={profile.slug} /> :
@@ -275,7 +302,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
 
     {edition ? <LocalTips slug={profile.slug} /> : <section className="section local-hacks" id="local-tips">
       <div className="section-heading compact"><h2>{profile.name} cruise port tips</h2></div>
-      <div className="hack-grid">{localHacks(profile.region).map((hack, index) =>
+      <div className="hack-grid">{localHacks(profile.region, profile.slug).map((hack, index) =>
         <article key={hack}><span>{String(index + 1).padStart(2, "0")}</span><p>{hack}</p></article>)}
       </div>
     </section>}
