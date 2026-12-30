@@ -1,11 +1,11 @@
 .checklist { scroll-margin-top: 24px; padding: 30px; border: 1px solid #c9dddc; border-radius: 14px; background: #f5faf9; }
-.heading .kicker { margin: 0 0 10px; color: #075f65; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.heading .kicker { margin: 0 0 10px; color: var(--pdg-blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .heading > p:last-child { max-width: 640px; }
 .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
-.toolbar button { min-height: 44px; padding: 10px 17px; border: 1px solid #075f65; border-radius: 7px; background: #075f65; color: white; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.toolbar button + button { background: white; color: #075f65; }
-.toolbar button:hover { background: #05494e; color: white; }
-.toolbar button:focus-visible, .items input:focus-visible, .linkFallback input:focus-visible { outline: 3px solid #087e85; outline-offset: 4px; }
+.toolbar button { min-height: 44px; padding: 10px 17px; border: 1px solid var(--pdg-blue); border-radius: 7px; background: var(--pdg-blue); color: white; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.toolbar button + button { background: white; color: var(--pdg-blue); }
+.toolbar button:hover { background: var(--pdg-blue-dark); color: white; }
+.toolbar button:focus-visible, .items input:focus-visible, .linkFallback input:focus-visible { outline: 3px solid var(--pdg-blue); outline-offset: 4px; }
 .toolbar button:disabled { opacity: .65; cursor: wait; }
 .progress { margin-left: auto; font-size: 13px; color: #3a625e; }
 .checklist .status { margin: 8px 0; min-height: 22px; font-size: 13px; }
@@ -14,14 +14,14 @@
 .items { list-style: none; margin: 0; padding: 0; }
 .items li { border-top: 1px solid #d6e5e2; }
 .items label { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; cursor: pointer; }
-.items input { flex: 0 0 auto; width: 20px; height: 20px; margin: 3px 0 0; accent-color: #075f65; }
+.items input { flex: 0 0 auto; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--pdg-blue); }
 .items strong { display: block; color: #082d4c; font-size: 16px; line-height: 1.45; }
 .items label > span > span { display: block; margin-top: 5px; font-size: 14px; line-height: 1.6; }
 .checklist .sessionNote { margin: 4px 0 24px; color: #4a686a; font-size: 12px; }
 .terminals { padding: 22px; border: 1px solid #d6e5e2; border-radius: 10px; background: white; }
 .terminals h3 { margin: 0 0 16px; color: #082d4c; font-size: 19px; }
 .terminals dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; }
-.terminals dt { margin-bottom: 7px; color: #075f65; font-size: 15px; font-weight: 750; }
+.terminals dt { margin-bottom: 7px; color: var(--pdg-blue); font-size: 15px; font-weight: 750; }
 .terminals dd { margin: 0; font-size: 13px; line-height: 1.6; }
 .terminals dd span { display: block; margin-top: 8px; color: #496974; }
 .terminals > p { margin: 16px 0 0; font-size: 12px; line-height: 1.6; }

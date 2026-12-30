@@ -5,7 +5,7 @@
 .guide h3 { margin: 0 0 8px; color: #082d4c; font-size: 21px; line-height: 1.35; }
 .guide p { margin: 14px 0; }
 .guide a { text-decoration: underline; text-underline-offset: 3px; }
-.guide a:focus-visible, .guide summary:focus-visible { outline: 3px solid #087e85; outline-offset: 4px; }
+.guide a:focus-visible, .guide summary:focus-visible { outline: 3px solid var(--pdg-blue); outline-offset: 4px; }
 :global(.intent-guide-page):has(.guide) :global(.intent-hero) { min-height: 0; }
 :global(.intent-guide-page):has(.guide) :global(.intent-hero-copy) { padding-block: 96px 31px; width: min(980px, calc(100% - 48px)); }
 :global(.intent-guide-page):has(.guide) :global(.intent-hero-copy) h1 { font-size: clamp(32px, 3.3vw, 46px); max-width: 820px; text-wrap: balance; }
@@ -13,11 +13,11 @@
 :global(.intent-guide-page):has(.guide) :global(.intent-article) { padding-top: 26px; }
 .guide .answer h2 { margin-bottom: 8px; font-size: clamp(24px, 2.6vw, 30px); text-wrap: balance; }
 .quickLinks { display: flex; flex-wrap: wrap; gap: 7px 24px; margin-top: 20px; font-size: 15px; font-weight: 700; }
-.quickLinks a { display: inline-flex; gap: 9px; align-items: center; color: #075f65; padding: 7px 0; }
+.quickLinks a { display: inline-flex; gap: 9px; align-items: center; color: var(--pdg-blue); padding: 7px 0; }
 .quickLinks svg { width: 20px; height: 20px; }
 .transferOptions, .guide aside { scroll-margin-top: 24px; }
 .guide .scope, .guide .sourceNote { color: #435e70; font-size: 14px; line-height: 1.6; }
-.guide .sourceNote a, .guide .scope a { color: #07665f; }
+.guide .sourceNote a, .guide .scope a { color: var(--pdg-blue); }
 .routes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; list-style: none; padding: 0; margin: 22px 0; }
 .routes li { --line-color: #126958; }
 .routes li:nth-child(2) { --line-color: #a95314; }
@@ -40,7 +40,7 @@
 .choices { margin: 0; }
 .choices > div { padding: 12px 0; }
 .choices > div + div { border-top: 1px solid #d5e2e4; }
-.choices dt { display: flex; gap: 10px; align-items: center; font-weight: 750; color: #075f65; }
+.choices dt { display: flex; gap: 10px; align-items: center; font-weight: 750; color: var(--pdg-blue); }
 .choices dd { margin: 3px 0 0 34px; font-size: 15px; line-height: 1.55; }
 .fares, .arrivalPlan { list-style: none; margin: 0; padding: 0; }
 .fares li { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 16px; padding: 13px 0; font-size: 16px; line-height: 1.6; }
@@ -52,7 +52,7 @@
 .arrivalPlan { counter-reset: step; }
 .arrivalPlan li { position: relative; counter-increment: step; font-size: 16px; line-height: 1.5; padding: 0 0 18px 48px; }
 .arrivalPlan li:last-child { padding-bottom: 0; }
-.arrivalPlan li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; border-radius: 50%; width: 32px; height: 32px; font-weight: 700; color: #fff; background: #056b66; }
+.arrivalPlan li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; border-radius: 50%; width: 32px; height: 32px; font-weight: 700; color: #fff; background: var(--pdg-blue-dark); }
 .arrivalPlan li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; border-left: 2px dotted #7db2b2; }
 .arrivalPlan strong { display: block; color: var(--navy); }
 .faq details { border-bottom: 1px solid #d5e2e4; }

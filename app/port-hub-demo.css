@@ -1,12 +1,8 @@
 /* Destination and regional editions. Preserve the underlying guide and all jump targets. */
 :is(.port-guide-page, .region-page) {
   --hub-width: min(1200px, 100% - 2 * clamp(18px, 4vw, 54px));
-  --hub-copy: #415c63;
-  --hub-rule: #d4ded9;
-  --teal: var(--pdg-green);
-  --navy: var(--pdg-ink);
-  --blue: var(--pdg-green);
-  --blue-dark: #064e49;
+  --hub-copy: #41516b;
+  --hub-rule: var(--pdg-rule);
   color: var(--pdg-ink);
   background: var(--pdg-paper);
 }
@@ -19,23 +15,23 @@
 :is(.port-guide-page, .region-page) .section-heading { max-width: 790px; margin-bottom: 30px; }
 :is(.port-guide-page, .region-page) .eyebrow {
   margin-bottom: 13px;
-  color: var(--pdg-green);
+  color: var(--pdg-blue);
   font-size: .72rem;
   line-height: 1.45;
   font-weight: 750;
   letter-spacing: .14em;
 }
-:is(.port-guide-page, .region-page) .eyebrow span { width: 28px; flex-shrink: 0; }
+:is(.port-guide-page, .region-page) .eyebrow span { background: var(--pdg-sun); width: 28px; flex-shrink: 0; }
 :is(.port-guide-page, .region-page) .breadcrumbs {
   align-items: baseline;
   margin: 0 0 clamp(18px, 2.1vw, 32px);
   gap: 4px 9px;
   font-weight: 500;
   font-size: .82rem;
-  color: #516b70;
+  color: #52617a;
 }
 :is(.port-guide-page, .region-page) .breadcrumbs a { text-decoration: none; }
-:is(.port-guide-page, .region-page) .breadcrumbs a:hover { color: var(--pdg-green); text-decoration: underline; }
+:is(.port-guide-page, .region-page) .breadcrumbs a:hover { color: var(--pdg-blue); text-decoration: underline; }
 :is(.port-guide-page, .region-page) .breadcrumbs [aria-current] { color: var(--pdg-ink); }
 :is(.port-guide-page, .region-page) :is(h1, .section h2) {
   font-family: var(--pdg-serif);
@@ -112,7 +108,7 @@
   right: 14px;
   bottom: 14px;
   padding: 5px 9px;
-  background: #102f3dbd;
+  background: #14294cbd;
   color: white;
   font-size: .69rem;
   font-weight: 500;
@@ -152,14 +148,14 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23006b63' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23284e99' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 }
 .port-guide-page .guide-facts span + span::before { left: clamp(12px, 2vw, 32px); }
 .port-guide-page .guide-facts span:nth-child(2)::before {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23006b63' stroke-width='1.5' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19 8V4a1 1 0 0 0-1-1L5 5c-3 .5-3 3 0 3h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6.5M21 12h-5a2 2 0 0 0 0 4h5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23284e99' stroke-width='1.5' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19 8V4a1 1 0 0 0-1-1L5 5c-3 .5-3 3 0 3h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6.5M21 12h-5a2 2 0 0 0 0 4h5'/%3E%3C/svg%3E");
 }
 .port-guide-page .guide-facts span:last-child::before {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23006b63' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Cpath d='M12 8v13M8 11h8M2 14c1 5 5 6 10 7 5-1 9-2 10-7l-4 2m-16-2 4 2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23284e99' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Cpath d='M12 8v13M8 11h8M2 14c1 5 5 6 10 7 5-1 9-2 10-7l-4 2m-16-2 4 2'/%3E%3C/svg%3E");
 }
 .port-guide-page .guide-facts b { min-width: 0; color: var(--pdg-ink); font-size: 1.18rem; font-weight: 650; line-height: 1.34; }
 .port-guide-page .guide-facts span:last-child b { font-size: 1.04rem; }
@@ -169,12 +165,12 @@
   justify-content: flex-start;
   padding: 15px 0;
   background: none;
-  color: #526870;
+  color: #52617a;
   border: 0;
   font-size: .8125rem;
   font-weight: 500;
 }
-.port-guide-page .guide-meta-bar a { color: var(--pdg-green); text-decoration: underline; text-underline-offset: .22em; }
+.port-guide-page .guide-meta-bar a { color: var(--pdg-blue); text-decoration: underline; text-underline-offset: .22em; }
 .port-guide-page .guide-contents {
   width: 100%;
   position: sticky;
@@ -199,20 +195,20 @@
   border-radius: 30px;
 }
 .port-guide-page .guide-contents a::after { content: none; }
-.port-guide-page .guide-contents a:hover { color: var(--pdg-green); background: #edf5f1; }
-.port-guide-page .guide-contents a[href="#top-things"] { color: white; background: var(--pdg-green); }
-.port-guide-page .guide-contents a[href="#top-things"]:hover { background: #004f4b; }
+.port-guide-page .guide-contents a:hover { color: var(--pdg-blue); background: var(--pdg-wash); }
+.port-guide-page .guide-contents a[href="#top-things"] { color: white; background: var(--pdg-blue); }
+.port-guide-page .guide-contents a[href="#top-things"]:hover { background: var(--pdg-blue-dark); }
 
 /* Give the berth, transfers and return plan complementary visual roles. */
 .port-guide-page .port-overview { gap: 30px clamp(28px, 5vw, 80px); }
 .port-guide-page .overview-copy { min-width: 0; }
-.port-guide-page .overview-copy > .quick-answer { border-color: var(--pdg-green); background: #e6f2ed; }
+.port-guide-page .overview-copy > .quick-answer { border-color: var(--pdg-blue); background: var(--pdg-wash); }
 .port-guide-page .overview-facts { padding: clamp(20px, 2.4vw, 34px); border-color: var(--hub-rule); }
-.port-guide-page .overview-facts dt { font-size: .7rem; color: var(--pdg-green); font-weight: 700; }
+.port-guide-page .overview-facts dt { font-size: .7rem; color: var(--pdg-blue); font-weight: 700; }
 .port-guide-page .overview-facts dd { font-size: 1rem; color: var(--pdg-ink); }
 .port-guide-page .overview-facts p { color: var(--hub-copy); font-size: .82rem; line-height: 1.6; }
 .port-guide-page .port-map figcaption { color: var(--hub-copy); font-size: .78rem; }
-.port-guide-page .reality-verdict { background: #eaf3ee; }
+.port-guide-page .reality-verdict { background: var(--pdg-wash); }
 .port-guide-page :is(.reality-verdict, .subsection-heading, .traveler-takeaways, .overview-facts, .terminal-callout) h3 {
   font: 400 clamp(1.6rem, 2.3vw, 2.05rem)/1.15 var(--pdg-serif);
   letter-spacing: -.035em;
@@ -225,9 +221,9 @@
 }
 .port-guide-page :is(.return-strip p, .traveler-takeaways li, .return-warning, .cozumel-decision-links) { font-size: .95rem; }
 .port-guide-page :is(.transport-choice-grid b, .terminal-callout > strong) { font-size: .85rem; }
-.port-guide-page .traveler-takeaways > div:first-child > span { color: #a2ddd3; }
-.port-guide-page .traveler-takeaways > div:first-child > p { font-size: .85rem; color: #c6dcdf; }
-.port-guide-page .traveler-sources { font-size: .8rem; color: #c6dcdf; }
+.port-guide-page .traveler-takeaways > div:first-child > span { color: #ffd8b2; }
+.port-guide-page .traveler-takeaways > div:first-child > p { font-size: .85rem; color: #d6e2f6; }
+.port-guide-page .traveler-sources { font-size: .8rem; color: #d6e2f6; }
 .port-guide-page .time-plan-grid { gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 415px), 1fr)); }
 .port-guide-page .time-plan-grid > article { padding: clamp(18px, 2vw, 30px); box-shadow: none; }
 .port-guide-page .time-plan-grid > article > div { flex-wrap: wrap; gap: 6px 15px; }
@@ -249,15 +245,15 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--pdg-green);
+  background: var(--pdg-blue);
 }
 .port-guide-page .time-plan-grid li:last-child::before { background: #f58a56; }
-.port-guide-page .time-plan-grid li:not(:last-child)::after { content: ""; position: absolute; inset: 20px auto 0 5px; border-left: 2px dotted #9fc4bb; }
+.port-guide-page .time-plan-grid li:not(:last-child)::after { content: ""; position: absolute; inset: 20px auto 0 5px; border-left: 2px dotted #b1c5e5; }
 .port-guide-page .time-plan-grid time { font-size: .86rem; font-variant-numeric: tabular-nums; }
 .port-guide-page .time-plan-grid h3 { font-size: 1.12rem; font-weight: 640; }
 .port-guide-page .guide-faq { row-gap: 24px; }
 :is(.port-guide-page, .region-page) .faq-list summary { font-size: 1.08rem; color: var(--pdg-ink); font-weight: 600; }
-:is(.port-guide-page, .region-page) .faq-list details[open] summary { color: var(--pdg-green); }
+:is(.port-guide-page, .region-page) .faq-list details[open] summary { color: var(--pdg-blue); }
 
 /* A regional index uses the same hierarchy as a port's related destinations. */
 .region-page .region-hero {
@@ -281,7 +277,7 @@
   align-items: center;
   font-size: .98rem;
 }
-.region-page .region-hero > div b { font: 400 2.25rem/1 var(--pdg-serif); color: var(--pdg-green); }
+.region-page .region-hero > div b { font: 400 2.25rem/1 var(--pdg-serif); color: var(--pdg-blue); }
 .region-page .region-hero ul { grid-area: checks; align-content: start; margin: 0; gap: 0; }
 .region-page .region-hero li { padding: 16px 0 16px 28px; border-top: 1px solid var(--hub-rule); }
 :is(.port-guide-page, .region-page) .related-guide-grid { gap: 32px 22px; }
@@ -295,8 +291,8 @@
   letter-spacing: -.035em;
 }
 :is(.port-guide-page, .region-page) :is(.related-guide-card, .port-topic-cluster a, .directory-intent-grid a) p { font-size: .94rem; color: var(--hub-copy); }
-:is(.port-guide-page, .region-page) :is(.related-guide-card, .port-topic-cluster a, .directory-intent-grid a):hover h3 { color: var(--pdg-green); }
-:is(.port-guide-page, .region-page) :is(.related-guide-card > div, .port-topic-cluster a, .port-topic-card-featured > div, .directory-intent-grid a) > span { font-size: .71rem; color: var(--pdg-green); }
+:is(.port-guide-page, .region-page) :is(.related-guide-card, .port-topic-cluster a, .directory-intent-grid a):hover h3 { color: var(--pdg-blue); }
+:is(.port-guide-page, .region-page) :is(.related-guide-card > div, .port-topic-cluster a, .port-topic-card-featured > div, .directory-intent-grid a) > span { font-size: .71rem; color: var(--pdg-blue); }
 :is(.port-guide-page, .region-page) :is(.port-topic-cluster a, .directory-intent-grid a) b { font-size: .88rem; }
 .port-guide-page .port-topic-cluster > div:last-child a { box-shadow: none; }
 .port-guide-page .port-topic-cluster > div:last-child > a:only-child { grid-column: 1 / -1; max-width: 760px; }

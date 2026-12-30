@@ -21,12 +21,12 @@ export function SymbolIcon({name}: {name: keyof typeof symbols}) {
 function Logo() {
   return <Link href="/" className="pg-logo" aria-label="PortdayGuide home">
     <svg width="45" height="44" viewBox="0 0 48 46" aria-hidden="true">
-      <circle cx="31" cy="13" r="9.6" fill="#f58a56" />
-      <path d="m9 25 4-10h5V9h5v6h5l4 10" fill="white" stroke="#102f3d" strokeWidth="2.6" strokeLinejoin="round"/>
-      <path d="m4 25 17-5 18 5-7 10H10Z" fill="#102f3d" />
+      <circle cx="31" cy="13" r="9.6" fill="var(--pdg-sun)" />
+      <path d="m9 25 4-10h5V9h5v6h5l4 10" fill="white" stroke="var(--pdg-ink)" strokeWidth="2.6" strokeLinejoin="round"/>
+      <path d="m4 25 17-5 18 5-7 10H10Z" fill="var(--pdg-ink)" />
       <path d="M21 22v9" stroke="white" strokeWidth="2" />
       <path d="M3 35q6-6 13-2t13 0 15-2M8 41q5-3 11 0t12-1 10-2" stroke="white" fill="none" strokeWidth="5.8" />
-      <path d="M3 35q6-6 13-2t13 0 15-2M8 41q5-3 11 0t12-1 10-2" stroke="#007f78" fill="none" strokeWidth="3.3" strokeLinecap="round"/>
+      <path d="M3 35q6-6 13-2t13 0 15-2M8 41q5-3 11 0t12-1 10-2" stroke="var(--pdg-blue)" fill="none" strokeWidth="3.3" strokeLinecap="round"/>
     </svg>
     <span>Portday<b>Guide</b></span>
   </Link>;
