@@ -38,8 +38,7 @@
 .legend dt { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--copy); }
 .legend dt span { width: 8px; height: 8px; border-radius: 50%; }
 .legend dd { margin: 4px 0 0 14px; font-size: 1.03rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-.note, .disclosure { color: var(--copy); font-size: .82rem; line-height: 1.55; }
-.note { margin: 24px 0 0; }
+.disclosure { color: var(--copy); font-size: .82rem; line-height: 1.55; }
 .card {
   background: #fff;
   border-radius: 20px;
@@ -99,7 +98,6 @@
   .timeline { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .lead { margin: 12px 0 16px; }
   .bar { margin: 18px 0 9px; }
-  .note { margin-top: 16px; }
 }
 @media (max-width: 540px) {
   .card { padding: 18px 15px; }

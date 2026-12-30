@@ -178,27 +178,31 @@ function transportChoices(profile: PortProfile): TransportChoice[] {
   return [
     {
       icon: tender ? "≈" : "↟",
-      label: tender ? "Tender + nearby route" : distant ? "Port shuttle / local area" : "Walk / port shuttle",
+      label: tender ? "Tender and local walk" : distant ? "Stay near port" : "Walk or take a shuttle",
       bestFor: "A terminal-area route with confirmed pedestrian access",
       reality: tender
-        ? "Wait until you are ashore before trusting the day's start time; keep the first booking flexible."
+        ? "Allow for tender queues and keep your first booking flexible."
         : distant
-          ? "Use this when the full transfer to the headline destination would consume too much of the call."
-          : "Check the actual walking route and any shuttle destination first. A named highlight is not necessarily within walking distance of your berth.",
+          ? "Choose a local walk or port shuttle if the city round trip would take too long."
+          : "Check the pedestrian exit and where the port shuttle stops.",
       risk: "Lowest friction",
     },
     {
       icon: "↗",
-      label: "Taxi / private transfer",
+      label: "Taxi or private transfer",
       bestFor: `${primary} with control over the return`,
-      reality: `${profile.transport} Save the vehicle details and return meeting point before moving on.`,
+      reality: profile.slug === "barcelona"
+        ? "Give the driver your exact terminal for the ride back from the city."
+        : ["st-thomas", "roatan", "costa-maya"].includes(profile.slug)
+          ? profile.transport
+          : "Agree on the fare, return time and pickup point before you leave.",
       risk: "Moderate friction",
     },
     {
       icon: "◎",
       label: "Prebooked shore excursion",
       bestFor: `A fixed-time ${primary} experience`,
-      reality: `Use a listing that states the meeting point, total duration, cancellation terms, and complete return plan. “Port pickup” does not automatically mean pickup at every berth.`,
+      reality: `Check that pickup covers your berth and that the tour ends in time for your return.`,
       risk: "Highest commitment",
     },
   ];

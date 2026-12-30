@@ -9,7 +9,6 @@ import osakaStyles from "./OsakaPlanning.module.css";
 type EditorialPick = {
   name: string;
   note: string;
-  priority: string;
 };
 
 function normalize(value: string) {
@@ -31,14 +30,13 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
       <div className={osakaStyles.sources}><a href="https://www.mlit.go.jp/kankocho/cruise/detail/029/index.html" target="_blank" rel="noopener noreferrer">Official Osaka port access ↗</a><a href="https://subway.osakametro.co.jp/en/guide/routemap.php" target="_blank" rel="noopener noreferrer">Osaka Metro route map ↗</a><a href="https://subway.osakametro.co.jp/en/station_guide/C/c11/index.php" target="_blank" rel="noopener noreferrer">Osakako station and access ↗</a></div>
     </aside>}
     <div className="activity-excursion-grid">
-      {items.map((item, index) => {
+      {items.map(item => {
         const match = recommendationMap.get(normalize(item.name));
         const product = match?.product;
         const independent = isOsaka ? osakaIndependentPlans[item.name] : undefined;
         const timing = isOsaka && product ? osakaExcursionTiming(item.name, product.duration) : undefined;
         return <article className="activity-excursion-card" data-activity-excursion-card key={item.name}>
           <div className="activity-editorial">
-            <div className="activity-kicker"><span>0{index + 1}</span><small>{independent?.priority ?? item.priority}</small></div>
             <h3>{item.name}</h3>
             <p>{independent?.note ?? item.note}</p>
             {independent && <>
@@ -53,10 +51,10 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
             <a className="activity-match-image" href={product.productUrl} target="_blank" rel="sponsored nofollow noopener" aria-label={`${product.title}, opens on Viator`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={product.imageUrl} alt={product.imageAlt} loading="lazy" />
-              <span>{timing?.label ?? "Recommended excursion"}</span>
+              <span>{timing?.label ?? "Viator Ad"}</span>
             </a>
             <div className="activity-match-copy">
-              <small>{timing ? `Check the ${item.name} meeting point` : `A close match for ${item.name}`}</small>
+              {timing && <small>Check the {item.name} meeting point</small>}
               <a href={product.productUrl} target="_blank" rel="sponsored nofollow noopener"><h4>{product.title}</h4></a>
               <div className="activity-match-facts">
                 <span>◷ {product.duration}</span>
@@ -72,6 +70,9 @@ export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: s
       })}
     </div>
 
-    {data?.destinationUrl && <div className="combined-excursion-footer"><p>Before booking, check the meeting point, duration, accessibility, cancellation terms, and allow enough time to return to your ship.</p><a href={data.destinationUrl} data-affiliate-placement="activity-directory" target="_blank" rel="sponsored nofollow noopener">View more {portName} shore excursions on Viator ↗</a></div>}
+    {data?.destinationUrl && <div className="combined-excursion-footer"><details className="guide-note">
+      <summary>Booking checklist</summary>
+      <p>Before booking, check the meeting point, duration, accessibility, cancellation terms and return time.</p>
+    </details><a href={data.destinationUrl} data-affiliate-placement="activity-directory" target="_blank" rel="sponsored nofollow noopener">View more {portName} shore excursions on Viator ↗</a></div>}
   </>;
 }

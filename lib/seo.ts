@@ -100,8 +100,18 @@ export function portGuideDescription(profile: PortProfile) {
 }
 
 export function portQuickAnswer(profile: PortProfile) {
-  if (profile.slug === "osaka") return `Confirm whether your ship uses Tempozan, then choose Osaka Castle, Dotonbori or Shinsekai as your main city area. Each is a city journey, and moving between them takes additional time. The examples reserve ${profile.transfer} minutes each way as an editorial city-transfer allowance and at least ${profile.buffer} minutes ship-side; verify the actual route, and use a separate intercity plan for Kyoto.`;
-  return `Confirm your berth or landing within ${profile.pier} before choosing a route. Compare ${profile.highlights[0]} with ${profile.highlights[1]} as alternative main experiences. The examples reserve ${profile.transfer} minutes each way as an editorial transfer allowance plus at least ${profile.buffer} minutes ship-side before official all-aboard. Check the actual journey, pickup and waiting time, and increase these allowances when your route needs more time.`;
+  switch (profile.slug) {
+    case "barcelona": return "From Moll Adossat, check the shuttle drop-off or arrange a taxi before choosing your entry time. Confirm your terminal with the ship.";
+    case "osaka": return "From Tempozan, use Osakako station for the city. Check your berth before following that route.";
+    case "amber-cove": return "Choose Puerto Plata or a nature outing. For Mount Isabel de Torres, verify how you’ll reach the summit before booking.";
+    case "puerto-plata": return "Explore Fortaleza San Felipe and the Malecón, or plan a separate trip to Damajagua. Check the cable car’s operating status before relying on it.";
+    case "roatan": return "Confirm Coxen Hole or Mahogany Bay with your driver. Save the return pickup location before heading to the beach.";
+    case "st-thomas": return "Check for Havensight, Crown Bay or a tender landing. Factor Charlotte Amalie traffic into the return trip.";
+    case "costa-maya": return "Mahahual is a taxi ride from the port. For Chacchoben or Bacalar, arrange a round trip in advance.";
+  }
+  if (/tender/i.test(profile.pier)) return "Check the last tender time and allow for boarding queues. Choose a flexible pickup after you reach shore.";
+  if (profile.transfer >= 60) return `Allow about ${profile.transfer} minutes each way in this example. If you leave the ship late, stay near the port instead of rushing the round trip.`;
+  return `Use your assigned berth for directions to ${profile.highlights[0]}. Check the pickup point and the return journey before adding a second stop.`;
 }
 
 export function portFaq(profile: PortProfile) {

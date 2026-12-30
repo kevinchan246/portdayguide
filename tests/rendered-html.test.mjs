@@ -283,7 +283,16 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.equal((html.match(/data-activity-excursion-card="true"/gi) || []).length, 4, `${slug}: expected four editorial activity cards`);
     assert.equal((html.match(/href="#overview"/gi) || []).length, 1, `${slug}: only the guide navigation should link back to the overview`);
     assert.equal((html.match(/id="itineraries"/g) || []).length, 1, slug);
+    assert.match(html, /<details class="guide-note estimates-note"><summary>Time and budget estimates<\/summary>/, slug);
+    assert.match(html, /<details class="guide-note guide-about"><summary>About this guide<\/summary>/, slug);
+    assert.doesNotMatch(html, /class="(?:guide-meta-bar|overview-facts|activity-kicker)"|offers several very different shore-day directions/, slug);
     if (!["nassau", "grand-cayman", "cozumel", "juneau"].includes(slug)) {
+      const breakdown = html.match(/class="return-breakdown"[^>]*>(.*?)<\/div><\/div>/s)?.[1];
+      assert.ok(breakdown, `${slug}: missing return calculation`);
+      const minutes = [...breakdown.matchAll(/<b>(\d+)(?:<!-- -->)? min<\/b>/g)].map(match => Number(match[1]));
+      assert.equal(minutes.length, 3, slug);
+      assert.equal(minutes[0] + minutes[1], minutes[2], slug);
+      if (slug === "barcelona") assert.deepEqual(minutes, [40, 120, 160]);
       assert.equal((html.match(/id="port-schedule"/g) || []).length, 1, slug);
       assert.equal((html.match(/aria-controls="port-schedule"/g) || []).length, 2, slug);
       assert.equal((html.match(/data-stop="ship"/g) || []).length, 1, slug);
