@@ -10,14 +10,59 @@ import { viatorPriceUnitLabel } from "../lib/viator.ts";
 
 const origin = process.env.TEST_BASE_URL || "http://127.0.0.1:4173";
 
-test("scoped cards preserve attributed destinations and distinguish missing, person and group price units", async () => {
-  const source = await readFile(new URL("../components/IntentViatorCards.tsx", import.meta.url), "utf8");
-  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+async function compilePrice(react, fetch) {
   const priceSource = await readFile(new URL("../components/ViatorPrice.tsx", import.meta.url), "utf8");
   const priceExports = {};
   runInNewContext(ts.transpileModule(priceSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText, {
-    exports: priceExports, require: name => ({ react: React, "react/jsx-runtime": jsx, "@/lib/viator": { viatorPriceUnitLabel } })[name],
+    exports: priceExports, fetch, AbortSignal, require: name => ({ react, "react/jsx-runtime": jsx, "@/lib/viator": { viatorPriceUnitLabel } })[name],
   });
+  return priceExports;
+}
+
+test("a mounted price resolves automatically, shares lookups and rejects mismatched or unavailable units", async () => {
+  const calls = [];
+  const effects = [];
+  let state = null;
+  const { ViatorPrice } = await compilePrice({
+    useEffect: effect => effects.push(effect),
+    useState: () => [state, result => { state = result; }],
+  }, async url => {
+    calls.push(url);
+    if (url.endsWith("failed")) throw new Error("unavailable");
+    return Response.json({
+      productCode: url.endsWith("wrong") ? "OTHER" : "123P1",
+      pricingPackageType: url.endsWith("person") ? "PER_PERSON" : "UNIT",
+    });
+  });
+  const product = { productCode: "123P1", unitSelection: "issued.group", pricingPackageType: null, price: 72, currency: "USD" };
+  const render = () => {
+    effects.length = 0;
+    return renderToStaticMarkup(React.createElement(ViatorPrice, { product }));
+  };
+  assert.match(render(), /aria-busy="true"/);
+  const cleanup = effects[0]();
+  cleanup();
+  effects[0]();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(calls, ["/api/viator/products?selection=issued.group"]);
+  assert.match(render(), /\$72.*per group/);
+  for (const [selection, expected] of [["person", /\$72.*per person/], ["wrong", /Pricing unit unavailable/], ["failed", /Pricing unit unavailable/]]) {
+    product.unitSelection = selection;
+    assert.doesNotMatch(render(), /per group|per person|<button|\$72/);
+    effects[0]();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.match(render(), expected);
+  }
+  product.pricingPackageType = "PER_PERSON";
+  assert.match(render(), /\$72.*per person/);
+  effects[0]();
+  assert.equal(calls.length, 4);
+});
+
+test("scoped cards preserve attributed destinations and distinguish missing, person and group price units", async () => {
+  const source = await readFile(new URL("../components/IntentViatorCards.tsx", import.meta.url), "utf8");
+  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+  const priceExports = await compilePrice(React);
   const product = { productCode: "test", productUrl: "https://www.viator.com/tours/Cozumel/Driver/d632-test?pid=P00311056&campaign=pdg-cozumel-taxi-rates", title: "Driver", duration: "5 hrs", price: 100, currency: "USD", imageUrl: "/test.jpg", imageAlt: "Test", rating: null, reviewCount: 0 };
   const render = (pricingPackageType, portSlug = "cozumel", topic = "taxi-rates", status = "available") => {
     let state = 0;
@@ -27,24 +72,24 @@ test("scoped cards preserve attributed destinations and distinguish missing, per
     return renderToStaticMarkup(exports.IntentViatorCards({ portSlug, topic, portName: "Test", heading: "Options" }));
   };
   const unknown = render(null);
-  assert.match(unknown, /Confirm per-person or group pricing/);
+  assert.match(unknown, /Pricing unit unavailable/);
   assert.match(unknown, /From <strong>\$100/);
   const selectable = renderToStaticMarkup(React.createElement(priceExports.ViatorPrice, { product: { ...product, unitSelection: "issued" } }));
-  assert.match(selectable, /<button .*Per person or group\?/);
-  assert.doesNotMatch(selectable, /href=|per adult/);
+  assert.match(selectable, /aria-busy="true"/);
+  assert.doesNotMatch(selectable, /<button|href=|per adult|Per person or group|From |\$100/);
   assert.match(unknown, /data-affiliate-placement="cozumel-driver-options"/);
   assert.match(unknown, /pid=P00311056&amp;campaign=pdg-cozumel-taxi-rates/);
   assert.match(unknown, /rel="sponsored nofollow noopener"/);
-  assert.doesNotMatch(render("UNIT"), /Confirm per-person or group pricing/);
+  assert.doesNotMatch(render("UNIT"), /Pricing unit unavailable/);
   assert.match(render("UNIT"), /per group/);
   assert.match(render("PER_PERSON"), /per person/);
-  assert.match(render(null, "yokohama-tokyo", "tokyo-to-yokohama-cruise-terminal"), /Confirm per-person or group pricing/);
+  assert.match(render(null, "yokohama-tokyo", "tokyo-to-yokohama-cruise-terminal"), /Pricing unit unavailable/);
   for (const [slug, topic, campaign, code] of [
     ["cozumel", "taxi-rates", "pdg-cozumel-taxi-rates", "22191P1"],
     ["george-town-grand-cayman", "tender-guide", "pdg-grand-cayman-tender-guide", "10309P20"],
     ["george-town-grand-cayman", "seven-mile-beach-from-port", "pdg-grand-cayman-seven-mile-beach", "5697779P5"],
   ]) {
-    assert.match(render(null, slug, topic), /Confirm per-person or group pricing/);
+    assert.match(render(null, slug, topic), /Pricing unit unavailable/);
     const failed = render(null, slug, topic, "failed");
     assert.match(failed, /data-inventory="request-failed"/);
     assert.ok(failed.includes(`campaign=${campaign}&amp;pid=P00311056`));
@@ -54,7 +99,7 @@ test("scoped cards preserve attributed destinations and distinguish missing, per
     assert.doesNotMatch(failed, /From |\$|viator-card-skeleton/);
     assert.equal(render(null, slug, topic, "empty"), "");
   }
-  assert.match(render(null, "roatan", "mahogany-bay-vs-coxen-hole"), /Confirm per-person or group pricing/);
+  assert.match(render(null, "roatan", "mahogany-bay-vs-coxen-hole"), /Pricing unit unavailable/);
 });
 
 test("decision links resolve to visible sections and preserve the two Yokohama travel directions", async () => {

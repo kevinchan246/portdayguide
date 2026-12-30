@@ -345,8 +345,8 @@ function chooseHighlightRecommendations(highlights: string[], searched: ViatorPr
   return recommendations.sort((a, b) => highlights.indexOf(a.highlight) - highlights.indexOf(b.highlight));
 }
 
-// Viator search summaries may omit the unit. Only request a full product
-// after a reader chooses that listing. Never enumerate the catalogue.
+// A rendered card can resolve an omitted unit using its signed selection.
+// Keep catalogue searches and unrendered candidates free of detail lookups.
 const loadUnitOnce = singleFlight<ViatorPricingPackageType | null>();
 async function selectedUnit(apiRoot: string, apiKey: string, selection: string) {
   const code = selectedCode(apiKey, selection);

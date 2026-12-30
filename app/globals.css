@@ -723,12 +723,11 @@ footer > small { grid-column: 1/3; margin-top: 25px; padding-top: 20px; border-t
 .tour-listing .tour-price strong, .activity-match-action .tour-price strong {
   color: var(--ink); font-size: 1rem; margin: 0; padding: 0;
 }
-.tour-price button {
-  position: relative; z-index: 2; background: none; cursor: pointer; padding: 5px 0;
-  min-height: 36px; border: none; text-align: left; text-decoration: underline;
-  text-underline-offset: 3px; color: var(--pdg-blue); font-size: .8rem; font-weight: 650;
+.tour-price[aria-busy="true"]::before {
+  display: block; content: ""; width: 9.5rem; max-width: 100%; height: 1.4rem;
+  background: var(--pdg-wash); border-radius: 5px;
 }
-.tour-price button:disabled { cursor: progress; }
+.tour-price .tour-price-unit { white-space: nowrap; color: inherit; font: inherit; }
 .tour-price small { display: block; font-size: .8rem; }
 .activity-match-action { flex-wrap: wrap; }
 .intent-viator-card b { margin-top: 8px; color: var(--teal); font-size: .64rem; }
