@@ -67,7 +67,7 @@ function PageDock({ path }: { path: string }) {
       if (dirty) {
         dirty = false;
         suggestion = readSuggestion(main);
-        sections = Array.from(main.querySelectorAll(".intent-booking,.activity-excursion-grid,.viator-product-grid,.native-placement,footer"));
+        sections = Array.from(main.querySelectorAll(".intent-booking,.activity-excursion-grid,.viator-product-grid,.native-placement,[data-itinerary-offer],footer"));
         controls = Array.from(main.querySelectorAll("input,select,textarea,button,summary,[role=button],a[href],table,[role=table]"));
       }
       const focus = document.activeElement;

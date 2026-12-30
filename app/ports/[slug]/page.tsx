@@ -8,6 +8,8 @@ import { PortEditorialPhotos } from "@/components/PortEditorialPhotos";
 import { PortScenicPhoto } from "@/components/PortScenicPhoto";
 import { PlanningArticlePhoto } from "@/components/PlanningArticlePhoto";
 import { PortTravelerPulse } from "@/components/PortTravelerPulse";
+import { PortExcursions } from "@/components/PortExcursions";
+import { PortTimeline } from "@/components/PortTimeline";
 import { TopThingsExcursions } from "@/components/TopThingsExcursions";
 import { ViatorDestinationLink } from "@/components/ViatorDestinationLink";
 import { alaskaCruisePortsPath, alaskaCruisePortsPost } from "@/lib/alaska-blog";
@@ -23,12 +25,6 @@ const slugs = Object.keys(profilesBySlug) as PortSlug[];
 
 function visibleGuideHeading(profile: (typeof profilesBySlug)[PortSlug]) {
   return profile.slug === "cozumel" ? "Cozumel Cruise Port Guide: Terminals, Transport, Map & Top Excursions" : `${profile.name} Cruise Port Guide`;
-}
-
-function formatOffset(minutes: number) {
-  const hours = Math.floor(minutes / 60);
-  const mins = minutes % 60;
-  return `${hours}h${mins ? ` ${mins}m` : ""}`;
 }
 
 function mapEmbedUrl(slug: string) {
@@ -61,28 +57,6 @@ function marketFit(region: PortRegion) {
     case "Caribbean & Bahamas":
     case "Mexican Pacific": return { label: "Americas port-day fit", items: ["Snorkel or water experience", "Private driver or island tour", "All-inclusive beach day"], transportCta: "Compare port transfers", experienceCta: "Browse water & beach experiences", transportQuery: "cruise port private transfer", experienceQuery: "snorkeling all inclusive beach shore excursion" };
   }
-}
-
-function itinerary(profile: (typeof profilesBySlug)[PortSlug], hours: 6 | 8) {
-  const total = hours * 60;
-  const returnLead = Math.max(120, profile.buffer + profile.transfer);
-  const leaveFinalStop = total - returnLead;
-  const backAtTerminal = leaveFinalStop + profile.transfer;
-  const shipSideMargin = total - backAtTerminal;
-  const mainStart = profile.transfer;
-  if (leaveFinalStop - mainStart < 90) return [
-    { time: "0:00", title: "Confirm the correct terminal", text: `This short window cannot absorb the example’s ${profile.transfer}-minute transfer allowance in each direction plus the protected return lead.` },
-    { time: `0:30–${formatOffset(Math.max(30, backAtTerminal))}`, title: "Terminal-area plan only", text: "Use a flexible nearby meal, waterfront walk, or terminal facility. Do not commit to the distant headline sights." },
-    { time: formatOffset(backAtTerminal), title: "Back at the terminal", text: `Be ship-side with ${shipSideMargin} minutes still protected before all-aboard.` },
-  ];
-  const mainEnd = Math.max(mainStart + 60, leaveFinalStop - (hours === 8 ? 90 : 60));
-  return [
-    { time: `0:00–${formatOffset(mainStart)}`, title: "Outbound transfer", text: `The example reserves ${profile.transfer} minutes from the confirmed terminal to your chosen area. Check the actual route before using this schedule.` },
-    { time: `${formatOffset(mainStart)}–${formatOffset(mainEnd)}`, title: profile.slug === "osaka" ? "One city area: castle or food district" : profile.highlights[0], text: profile.slug === "osaka" ? "Choose Osaka Castle, Dotonbori or Shinsekai. Another district requires another journey; Kyoto is excluded from this plan." : hours === 6 ? "Keep this as the one main experience." : `Add ${profile.highlights[1]} only when it is genuinely nearby and transport is running comfortably.` },
-    { time: `${formatOffset(mainEnd)}–${formatOffset(leaveFinalStop)}`, title: profile.slug === "osaka" ? "Flexible time in the same area" : "Flexible final stop on the return route", text: profile.slug === "osaka" ? "Continue the same visit, eat nearby or return early. Another district needs a revised transport plan." : "Use a short food or waterfront stop only when it does not require a detour." },
-    { time: `${formatOffset(leaveFinalStop)}–${formatOffset(backAtTerminal)}`, title: "Return transfer", text: `The example reserves ${profile.transfer} minutes for the return. Leave earlier when the confirmed journey or ship instructions require it.` },
-    { time: formatOffset(backAtTerminal), title: "Back at the terminal", text: `Arrive ship-side with ${shipSideMargin} minutes still protected before all-aboard.` },
-  ];
 }
 
 function localHacks(region: string) {
@@ -168,7 +142,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
     mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
   };
 
-  return <main className="port-guide-page">
+  return <PortExcursions key={profile.slug} slug={profile.slug}><main className="port-guide-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -177,7 +151,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
     <section className="port-guide-hero"><PortHeroImage slug={profile.slug} name={profile.name} /><div className="port-guide-hero-copy"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/ports">Port guides</Link><span>/</span><Link href={regionPath(profile.region)}>{profile.region}</Link><span>/</span><span aria-current="page">{profile.name}</span></nav><p className="eyebrow"><span /> {profile.country} cruise-port guide</p><h1>{heading}</h1><h2>{profile.headline}</h2><p>{profile.intro}</p><div className="guide-facts"><span>{isCozumel ? <><b>120 min</b> return-to-ship buffer</> : <><b>{shipSideMinutes} min</b> example ship-side allowance</>}</span><span><b>{profile.cost["$$"]}</b> illustrative USD budget</span><span><b>{profile.pier}</b> possible berth</span></div></div></section>
 
     <div className="guide-meta-bar"><span>Content revised {contentUpdate.label}</span><span>{edition?.readMinutes ?? guideReadMinutes(profile)} min read</span><span>By <Link href="/about">PortdayGuide</Link></span></div>
-    <nav className="guide-contents" aria-label="Guide sections"><a href="#overview">Overview</a>{isCozumel && <a href="#terminals">Cruise terminals</a>}{isCayman && <a href="#itineraries">Return timeline</a>}<a href="#transport">Transport</a><a href="#top-things">Things to do & excursions</a>{!isCayman && <a href="#itineraries">{edition ? "Choose your day" : "6 & 8 hour plans"}</a>}<a href="#local-tips">Local tips</a><a href="#faq">FAQ</a></nav>
+    <nav className="guide-contents" aria-label="Guide sections"><a href="#overview">Overview</a>{isCozumel && <a href="#terminals">Cruise terminals</a>}{isCayman && <a href="#itineraries">Return timeline</a>}<a href="#transport">Transport</a><a href="#top-things">Things to do & excursions</a>{!isCayman && <a href="#itineraries">{edition ? "Choose your day" : "Port day timeline"}</a>}<a href="#local-tips">Local tips</a><a href="#faq">FAQ</a></nav>
 
     <section className="section port-overview" id="overview">
       {edition ? <LocalOverview slug={profile.slug} /> : <>      <div className="overview-copy"><p className="eyebrow"><span /> Port overview</p><h2>{profile.name} cruise port overview</h2>
@@ -237,7 +211,9 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
 
     <section className="section top-things" id="top-things"><div className="section-heading"><p className="eyebrow"><span /> Editorial picks + live options</p><h2>Top Things to Do & Shore Excursions in {profile.name}</h2><p>{isCozumel ? "Treat Chankanaab, San Miguel, Punta Sur, and San Gervasio as alternatives rather than a checklist. Chankanaab is the strongest first-time anchor; San Miguel is a flexible add-on; Punta Sur is route-dependent; and San Gervasio is the heritage alternative." : profile.slug === "osaka" ? "Choose one city area, then check whether the activity duration, meeting point and return plan fit your call. Kyoto is a separate-city option." : "Choose one main stop. Before booking an excursion, check where it goes, what admission includes, where to meet and how long the full trip takes."}</p></div>{!edition && <PortEditorialPhotos slug={profile.slug} />}<TopThingsExcursions portSlug={profile.slug} portName={profile.name} items={profile.highlights.map((highlight, index) => ({ name: highlight, note: highlightPlanningNote(profile, index), priority: index === 0 ? "Main option to compare" : index === 1 ? "Another direction" : index === 2 ? "Plan the full route" : "Alternative plan" }))} /></section>
 
-    {edition ? !isCayman && <LocalItineraries slug={profile.slug} /> : <>    <section className="section time-plans" id="itineraries"><div className="section-heading"><p className="eyebrow"><span /> Time-stitched itineraries</p><h2>{isCozumel ? "Cozumel port-day itineraries: 6 hours vs. 8 hours" : `${profile.name} itinerary for a 6- or 8-hour port call`}</h2><p>A 6- or 8-hour window starts when you can leave the terminal and ends at official all-aboard—not ship departure. Each version separately reserves an editorial transfer allowance and a ship-side allowance. Confirm actual journey times before using the example. These are planning structures, not promises about live traffic, attraction opening, or the time your ship will clear.</p></div><div className="time-plan-grid">{([6, 8] as const).map((hours) => <article key={hours}><div><span>{hours}-HOUR PORT DAY</span><b>{profile.transfer} min return · {Math.max(profile.buffer, 120 - profile.transfer)} min ship-side</b></div><ol>{itinerary(profile, hours).map((step) => <li key={`${hours}-${step.time}`}><time>{step.time}</time><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol></article>)}</div><p className="return-warning"><strong>Return rule: begin the return journey at least two hours before official all-aboard, or earlier when this port’s transfer and ship-side margin require it. Add more time for tenders, traffic, weather, mobility needs, or distant pickups.</strong></p></section></>}
+    {edition ? !isCayman && <LocalItineraries slug={profile.slug} /> :
+      <PortTimeline portSlug={profile.slug} name={profile.name} sight={profile.highlights[0]}
+        transfer={profile.transfer} buffer={profile.buffer} />}
 
     {edition ? <LocalTips slug={profile.slug} /> : <>    <section className="section local-hacks" id="local-tips"><div className="section-heading compact"><p className="eyebrow"><span /> Practical tips</p><h2>{profile.name} cruise port tips before you go</h2><p>Small preparation steps matter more on a port call because there is no spare evening to recover from a wrong terminal, failed connection, poor exchange rate, or missed pickup.</p></div><div className="hack-grid">{(isCozumel ? ["Confirm Punta Langosta, International Pier, or Puerta Maya before booking transport or an excursion.", "Use a bank ATM or pay by card in local currency; decline dynamic currency conversion.", "Download tickets, confirmations, pickup details, and the terminal name before relying on port Wi-Fi.", "Confirm the fare before departure and photograph the posted taxi board when one is available."] : localHacks(profile.region)).map((hack, index) => <article key={hack}><span>{String(index + 1).padStart(2, "0")}</span><p>{hack}</p></article>)}</div></section></>}
 
@@ -254,5 +230,5 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
     <section className="section guide-faq" id="faq"><div className="section-heading compact"><p className="eyebrow"><span /> Common questions</p><h2>{profile.name} cruise port FAQ</h2></div><div className="faq-list">{faq.map((item, index) => <details open={index === 0} key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div><aside className="editorial-method"><strong>Plan with current sailing details</strong><p>Terminal assignments, local transport, weather, opening hours, and excursion availability can change. Confirm your ship&apos;s current instructions and every booking detail before travel. <Link href="/about">About PortdayGuide.</Link></p></aside></section>
 
     <footer><Link className="brand" href="/">PortdayGuide<span>.</span></Link><div><Link href="/planner">Planner</Link><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><small>© 2026 PortdayGuide. Verify current ship times and booking details.</small></footer>
-  </main>;
+  </main></PortExcursions>;
 }

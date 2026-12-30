@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { profilesBySlug } from "@/lib/shorepath";
+import { ItineraryOffer } from "@/components/ItineraryOffer";
 import { PortEditorialPhotos } from "./PortEditorialPhotos";
 import { PortTravelerPulse } from "./PortTravelerPulse";
 import styles from "./PortLocalEditorial.module.css";
-import { DestinationOverview, DestinationTransport, DestinationItineraries, DestinationTips } from "./PortDestinationEditorial";
+import { DestinationOverview, DestinationTransport, DestinationItineraries, DestinationTips, ItineraryDisclosure } from "./PortDestinationEditorial";
 
 export function LocalOverview({ slug }: { slug: string }) {
   if (slug === "cozumel" || slug === "juneau") return <DestinationOverview slug={slug} />;
@@ -71,8 +73,12 @@ export function LocalItineraries({ slug }: { slug: string }) {
   if (slug === "nassau") return <section id="itineraries" className={`section ${styles.copy}`} data-local-itinerary="nassau-options">
     <h2>A Nassau day you can shorten without losing the main stop</h2>
     <p>Choose the version that fits your interests, then work backward from all-aboard. A six-hour or eight-hour advertised call includes time you may spend getting off and back onto the ship. The examples below describe priorities, not guaranteed attraction or transfer durations.</p>
+    <ItineraryDisclosure />
     <h3>For a shorter call: history and a downtown finish</h3>
-    <p>Make the Queen’s Staircase the main sight, with a shaded break and lunch toward downtown. Keep the waterfront browse optional. Once the group has completed the history stop, the day has already delivered its main purpose; an early return does not mean a failed itinerary.</p>
+    <p className={styles.stop}>
+      <ItineraryOffer portSlug={slug} highlight="Queen’s Staircase" minutes={profilesBySlug.nassau.activities["Culture + history"][0].duration} />
+      Make the Queen’s Staircase the main sight, with a shaded break and lunch toward downtown. Keep the waterfront browse optional. After the history stop, you can head back early if needed.
+    </p>
     <h3>For a beach-focused call: choose the beach first</h3>
     <p>Go to your chosen beach with the return plan settled. Leave room to change, eat and arrange transport. If Arawak Cay is the food priority, plan around that stop rather than adding a hurried meal after a long swim. A boat excursion should replace this independent plan rather than sit between its activities.</p>
     <h3>For a longer call: extend one outing</h3>
@@ -82,10 +88,16 @@ export function LocalItineraries({ slug }: { slug: string }) {
   return <section id="itineraries" className={`section ${styles.copy}`} data-local-itinerary="cayman-countback">
     <h2>Build the Grand Cayman day backward from the last tender</h2>
     <p>The most useful time on this call is the one your ship gives for the last tender. Record it before going ashore. A six-hour or eight-hour port call cannot be treated as the same number of hours at a beach: landing, road travel, the return queue and boarding all use part of it.</p>
+    <ItineraryDisclosure />
     <ol className={styles.sequence}>
       <li><strong>Set the landing-area return target.</strong> Allow a queue and boarding margin before the ship’s last tender. Ask the onboard team what applies to your sailing and mobility needs; do not assume arriving at the waterfront at the deadline is enough.</li>
       <li><strong>Subtract the trip from your final stop.</strong> Confirm the return pickup and route before going to Seven Mile Beach or Camana Bay. The planner’s typical transfer estimate is a starting assumption, not a promise for every beach access point.</li>
-      <li><strong>Fit one main activity into the remainder.</strong> A beach visit can usually be shortened more easily than a scheduled boat outing. Book Stingray City only when its complete pickup-to-drop-off window fits after realistic tender arrival.</li>
+      <li>
+        <div className={styles.stop}>
+          <ItineraryOffer portSlug={slug} highlight="Stingray City" />
+          <strong>Fit one main activity into the remainder.</strong> Book Stingray City only when its complete pickup-to-drop-off window fits after realistic tender arrival. A beach visit can usually be shortened more easily than a scheduled boat outing.
+        </div>
+      </li>
       <li><strong>Cut the optional stop first.</strong> If getting ashore takes longer, remove lunch away from the return route or the extra shopping stop. Avoid relying on a faster taxi or an empty tender queue to recover lost time.</li>
     </ol>
     <p><strong>Conservative baseline:</strong> This guide’s planning model reserves a 30-minute typical land transfer plus a 120-minute return margin. Actual conditions and an earlier last-tender deadline can require leaving sooner. Never substitute the ship’s departure time for the last tender.</p>

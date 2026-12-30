@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { loadViatorProducts } from "@/lib/viator-client";
+import { useMemo } from "react";
+import { usePortExcursions } from "./PortExcursions";
 import { ViatorPrice } from "./ViatorPrice";
-import { type ViatorProductsPayload } from "@/lib/viator";
 import { osakaExcursionTiming, osakaIndependentPlans } from "@/lib/osaka-planning";
 import osakaStyles from "./OsakaPlanning.module.css";
 
@@ -18,15 +17,8 @@ function normalize(value: string) {
 }
 
 export function TopThingsExcursions({ portSlug, portName, items }: { portSlug: string; portName: string; items: EditorialPick[] }) {
-  const [data, setData] = useState<ViatorProductsPayload | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { data, failed } = usePortExcursions(portSlug);
   const isOsaka = portSlug === "osaka";
-
-  useEffect(() => {
-    loadViatorProducts(portSlug)
-      .then(setData)
-      .catch(() => setFailed(true));
-  }, [portSlug]);
 
   const recommendationMap = useMemo(() => new Map((data?.recommendations || []).map((recommendation) => [normalize(recommendation.highlight), recommendation])), [data]);
 

@@ -255,7 +255,8 @@ test("renders the expanded 64-port directory with Alaska and Asia guides", async
   assert.match(rome, /Europe port-day fit/i);
   assert.doesNotMatch(rome, /Colosseum water or coastal experience|Americas port-day fit/i);
   const laemChabang = await render("/ports/laem-chabang-bangkok");
-  assert.match(laemChabang, /Terminal-area plan only/i);
+  assert.match(laemChabang, /Stay near the terminal/i);
+  assert.doesNotMatch(laemChabang, /data-stop="sight"/);
 });
 
 test("all 64 port articles include a detailed editorial guide, map, and credited imagery", async () => {
@@ -281,6 +282,13 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.match(html, /Top Things to Do &amp; Shore Excursions in/i, `${slug}: missing combined activities and excursions section`);
     assert.equal((html.match(/data-activity-excursion-card="true"/gi) || []).length, 4, `${slug}: expected four editorial activity cards`);
     assert.equal((html.match(/href="#overview"/gi) || []).length, 1, `${slug}: only the guide navigation should link back to the overview`);
+    assert.equal((html.match(/id="itineraries"/g) || []).length, 1, slug);
+    if (!["nassau", "grand-cayman", "cozumel", "juneau"].includes(slug)) {
+      assert.equal((html.match(/id="port-schedule"/g) || []).length, 1, slug);
+      assert.equal((html.match(/aria-controls="port-schedule"/g) || []).length, 2, slug);
+      assert.equal((html.match(/data-stop="ship"/g) || []).length, 1, slug);
+      assert.doesNotMatch(html, /time-plan-grid/);
+    }
     assert.match(html, /Loading matched Viator excursion for/i, `${slug}: missing live excursion matching`);
     assert.doesNotMatch(html, /href="#excursions"/i, `${slug}: contains the removed duplicate excursions anchor`);
     assert.match(html, /(?:Traveler|Planning) takeaways/i, `${slug}: missing planning takeaways`);
@@ -614,6 +622,33 @@ test("weather endpoint avoids false precision outside the forecast window", asyn
   const data = await response.json();
   assert.equal(data.available, false);
   assert.match(data.reason, /within nine days/i);
+});
+
+test("both port windows keep one continuous schedule with a protected return", async () => {
+  const { profilesBySlug } = await import("../lib/shorepath.ts");
+  const { portTimeline } = await import("../lib/port-timeline.ts");
+  for (const { slug, transfer, buffer } of Object.values(profilesBySlug)) {
+    for (const hours of [6, 8]) {
+      const { steps, shipSide, travel, explore, localOnly, returnStart } = portTimeline(hours, transfer, buffer);
+      const label = slug + " " + hours;
+      assert.equal(explore + travel + shipSide, hours * 60, label);
+      assert.ok(shipSide >= buffer, label);
+      assert.ok(hours * 60 - returnStart >= 120, label);
+      assert.equal(steps[0].start, 0, label);
+      assert.equal(steps.at(-1).start + shipSide, hours * 60, label);
+      assert.equal(steps.at(-2).end - steps.at(-2).start, transfer, label);
+      assert.equal(localOnly, returnStart - transfer < 90, label);
+      assert.deepEqual(steps.map(step => step.phase), localOnly
+        ? ["nearby", "return", "ship"] : ["start", "sight", "pause", "return", "ship"], label);
+      for (const [i, step] of steps.slice(0, -1).entries()) {
+        assert.ok(step.end > step.start, label);
+        assert.equal(step.end, steps[i + 1].start, label);
+      }
+    }
+  }
+  const sight = hours => portTimeline(hours, 40, 120).steps.find(step => step.phase === "sight");
+  assert.deepEqual(sight(6), { phase: "sight", start: 40, end: 140 });
+  assert.deepEqual(sight(8), { phase: "sight", start: 40, end: 230 });
 });
 
 test("all 64 planner routes reserve return travel without timeline overlaps", async () => {

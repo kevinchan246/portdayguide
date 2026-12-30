@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ItineraryOffer } from "@/components/ItineraryOffer";
 import { PortEditorialPhotos } from "./PortEditorialPhotos";
 import { PortTravelerPulse } from "./PortTravelerPulse";
 import styles from "./PortLocalEditorial.module.css";
@@ -51,23 +52,50 @@ export function DestinationTransport({ slug }: Destination) {
   </section>;
 }
 
+export function ItineraryDisclosure() {
+  return <p className={styles.offerNotice}>We may earn a commission if you book through Viator, at no extra cost to you.</p>;
+}
+
 export function DestinationItineraries({ slug }: Destination) {
   return <section id="itineraries" className={`section ${styles.copy}`} data-destination-plan={slug === "cozumel" ? "area-routes" : "weather-branches"}>
     {slug === "cozumel" ? <>
       <h2>Choose an island route, not a four-attraction checklist</h2>
+      <ItineraryDisclosure />
       <h3>Town route: San Miguel with an unhurried finish</h3>
-      <p>Keep the main outing downtown, with lunch and shopping as flexible stops. This is particularly straightforward from Punta Langosta. If your ship uses a southern terminal, the ride back remains part of the itinerary even when the day feels like a walking tour. Finish browsing before the transport margin begins.</p>
-      <h3>Water route: one park or beach, then back</h3>
-      <p>Use Chankanaab or your chosen beach venue as the main commitment. Check the package before buying: equipment, food and particular activities may be separate. Leave time to change, collect belongings and reach the pickup point. Do not use the return allowance for one last swim.</p>
+      <p className={styles.stop}>
+        <ItineraryOffer portSlug={slug} highlight="San Miguel" />
+        Keep the main outing downtown, with lunch and shopping as flexible stops. This is particularly straightforward from Punta Langosta. If your ship uses a southern terminal, the ride back remains part of the itinerary even when the day feels like a walking tour. Finish browsing before the transport margin begins.
+      </p>
+      <h3>Water route: a day at Chankanaab</h3>
+      <p className={styles.stop}>
+        <ItineraryOffer portSlug={slug} highlight="Chankanaab" />
+        Make Chankanaab your main stop. Check whether equipment, food and activities are included in the package. Leave time to change, collect belongings and reach the pickup point. If you choose a different beach instead, keep the same return margin.
+      </p>
       <h3>Heritage route: San Gervasio without the island sweep</h3>
-      <p>Make the ruins the reason for the outing and arrange the ride around that visit. Bring water and choose footwear for outdoor paths. An extended island circuit is a separate decision, not an automatic upgrade; add stops only when their driving and visiting time fit comfortably.</p>
+      <p className={styles.stop}>
+        <ItineraryOffer portSlug={slug} highlight="San Gervasio" />
+        Make the ruins the reason for the outing and arrange the ride around that visit. Bring water and choose footwear for outdoor paths. An extended island circuit is a separate decision, not an automatic upgrade; add stops only when their driving and visiting time fit comfortably.
+      </p>
       <PortEditorialPhotos slug={slug} photoSlug="san-gervasio-casa-grande" />
       <p><strong>Return transfer:</strong> Begin returning at least two hours before official all-aboard, earlier for distant stops, traffic or additional assistance. The guide’s typical 25-minute transfer is a planning estimate, not a journey time for every attraction. Follow the ship’s deadline and time zone.</p>
     </> : <>
       <h2>A Juneau plan that can change with the conditions</h2>
+      <ItineraryDisclosure />
       <dl className={styles.decisions}>
-        <div><dt>If the glacier is your priority</dt><dd>Reserve a workable round trip first, then choose walks that fit the time at the visitor area. Check access notices before leaving. Keep lunch downtown optional rather than booking it immediately after a tight shuttle return.</dd></div>
-        <div><dt>If whales are your priority</dt><dd>Build the day around the operator’s full pickup-to-drop-off schedule. Ask about vessel facilities, boarding and cancellation terms. Wildlife is not a timetable: do not promise your group a particular sighting or behaviour.</dd></div>
+        <div>
+          <dt>If Mendenhall Glacier is your priority</dt>
+          <dd className={styles.stop}>
+            <ItineraryOffer portSlug={slug} highlight="Mendenhall Glacier" />
+            Reserve a workable round trip first, then choose walks that fit the time at the visitor area. Check access notices before leaving. Keep lunch downtown optional rather than booking it immediately after a tight shuttle return.
+          </dd>
+        </div>
+        <div>
+          <dt>If whales are your priority</dt>
+          <dd className={styles.stop}>
+            <ItineraryOffer portSlug={slug} highlight="Whale watching" />
+            Build the day around the operator’s full pickup-to-drop-off schedule. Ask about vessel facilities, boarding and cancellation terms. Wildlife is not a timetable: do not promise your group a particular sighting or behaviour.
+          </dd>
+        </div>
         <div><dt>If you want both</dt><dd>Compare a coordinated combination outing with two separate bookings. Check actual glacier visiting time and the final drop-off. A longer port call helps, but does not remove the need to verify every connection.</dd></div>
         <div><dt>If the outing is cancelled or arrival is late</dt><dd>Recheck the time left before replacing it. Choose a downtown meal, browsing or a short walk with a known route to your berth. Do not assume a cancelled flight means boats or other activities are also cancelled; ask each operator.</dd></div>
       </dl>

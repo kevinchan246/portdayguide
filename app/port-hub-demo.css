@@ -213,44 +213,17 @@
   font: 400 clamp(1.6rem, 2.3vw, 2.05rem)/1.15 var(--pdg-serif);
   letter-spacing: -.035em;
 }
-.port-guide-page :is(.terminal-callout, .reality-verdict, .reality-decisions, .transport-choice-grid, .time-plan-grid, .hack-grid, .cozumel-terminal-grid, .cozumel-transport-primer) p,
+.port-guide-page :is(.terminal-callout, .reality-verdict, .reality-decisions, .transport-choice-grid, .hack-grid, .cozumel-terminal-grid, .cozumel-transport-primer) p,
 :is(.port-guide-page, .region-page) :is(.editorial-method, .region-playbook-grid, .faq-list) p {
   font-size: .96rem;
   line-height: 1.63;
   color: var(--hub-copy);
 }
-.port-guide-page :is(.return-strip p, .traveler-takeaways li, .return-warning, .cozumel-decision-links) { font-size: .95rem; }
+.port-guide-page :is(.return-strip p, .traveler-takeaways li, .cozumel-decision-links) { font-size: .95rem; }
 .port-guide-page :is(.transport-choice-grid b, .terminal-callout > strong) { font-size: .85rem; }
 .port-guide-page .traveler-takeaways > div:first-child > span { color: #ffd8b2; }
 .port-guide-page .traveler-takeaways > div:first-child > p { font-size: .85rem; color: #d6e2f6; }
 .port-guide-page .traveler-sources { font-size: .8rem; color: #d6e2f6; }
-.port-guide-page .time-plan-grid { gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 415px), 1fr)); }
-.port-guide-page .time-plan-grid > article { padding: clamp(18px, 2vw, 30px); box-shadow: none; }
-.port-guide-page .time-plan-grid > article > div { flex-wrap: wrap; gap: 6px 15px; }
-.port-guide-page .time-plan-grid > article > div :is(span,b) { font-size: .84rem; }
-.port-guide-page .time-plan-grid ol { padding-top: 24px; }
-.port-guide-page .time-plan-grid li {
-  position: relative;
-  padding: 0 0 26px 26px;
-  border: 0;
-  grid-template-columns: 1fr;
-  gap: 5px;
-}
-.port-guide-page .time-plan-grid li:last-child { padding-bottom: 0; }
-.port-guide-page .time-plan-grid li::before {
-  content: "";
-  position: absolute;
-  top: .3rem;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--pdg-blue);
-}
-.port-guide-page .time-plan-grid li:last-child::before { background: #f58a56; }
-.port-guide-page .time-plan-grid li:not(:last-child)::after { content: ""; position: absolute; inset: 20px auto 0 5px; border-left: 2px dotted #b1c5e5; }
-.port-guide-page .time-plan-grid time { font-size: .86rem; font-variant-numeric: tabular-nums; }
-.port-guide-page .time-plan-grid h3 { font-size: 1.12rem; font-weight: 640; }
 .port-guide-page .guide-faq { row-gap: 24px; }
 :is(.port-guide-page, .region-page) .faq-list summary { font-size: 1.08rem; color: var(--pdg-ink); font-weight: 600; }
 :is(.port-guide-page, .region-page) .faq-list details[open] summary { color: var(--pdg-blue); }
