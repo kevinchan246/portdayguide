@@ -2,6 +2,12 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2026-12-30 — Photography in the redesigned guides
+
+- Pair practical advice in all 64 port guides, 12 planning articles and seven blog posts with credited location photos. The Tokyo Station comparison follows the exit diagram. The terminal design article shows an actual waiting hall at Kai Tak.
+- Keep the seven existing Yokohama attraction credits and serve those images locally. Remove the repeated beach cover from the Seven Mile Beach article body.
+- Extend the sitemap-driven article tests to verify inline photos separately from covers and booking cards. Add relevance and licensing checks to the editorial and weekly review process.
+
 ## 2026-12-29 — Illustrated transfers and station exits
 
 - All 12 production checks passed at `3edacd6`. Keep the travel estimates, fare calculator, pickup example, page address and hotel transfer product in place.

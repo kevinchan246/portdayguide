@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IllustratedCopy } from "@/components/StoryPhoto";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -148,7 +149,7 @@ export default async function McoToPortCanaveralPage({
     <div className="blog-article-layout">
       <aside className="blog-toc" aria-label="Article contents"><span>In this article</span><ol>{mcoToPortCanaveralPost.toc.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></aside>
       <article className="blog-article-body">
-        <div dangerouslySetInnerHTML={{ __html: mcoToPortCanaveralHtml }} />
+        <div><IllustratedCopy html={mcoToPortCanaveralHtml} /></div>
         <aside className="blog-editorial-note">
           <strong>Transportation planning note</strong>
           <p>Road time is an estimate, and transfer fares require a current quote for your party and travel date. Confirm the current pickup point, total price, toll treatment, terminal, luggage capacity, accessibility, cancellation policy, and flight-delay terms with the provider before travel.</p>

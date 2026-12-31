@@ -1,3 +1,4 @@
+import { StoryPhoto } from "./StoryPhoto";
 import Link from "next/link";
 import type { PortIntentGuide } from "@/lib/port-intent-guides";
 import { PARTNER_ID } from "@/lib/viator-links.mjs";
@@ -85,6 +86,10 @@ function HotelArrival() {
       <a href="https://www.jreast.co.jp/en/e/stations/e1039.html" target="_blank" rel="noopener noreferrer">Open JR station map</a>
     </div>
     <TokyoExitMap />
+    <div className={styles.exitPhotos}>
+      <StoryPhoto id="tokyo-marunouchi" />
+      <StoryPhoto id="tokyo-yaesu" />
+    </div>
     <p>Both sides have north, central and south exits. Save the full exit name from your hotel’s directions. “Central” alone could leave you across the station with your bags.</p>
     <p><strong>Staying near Shinjuku Station?</strong> At Yokohama, look for a northbound JR Shonan-Shinjuku Line train calling at Shinjuku. You can skip Tokyo Station.</p>
   </section>;

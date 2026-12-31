@@ -482,7 +482,9 @@ test("publishes a crawlable blog hub and SEO article with same-origin images", a
   assert.match(article, /Plan the journey around the terminal/i);
   assert.match(article, /MCO to Port Canaveral transportation options/i);
   assert.equal((article.match(/data-blog-child-card="true"/gi) || []).length, 1);
-  assert.match(article, /src="\/media\/blog\/cruise-terminal-interior\.jpg"/i);
+  assert.doesNotMatch(article, /cruise-terminal-interior[.]jpg|concept illustration/i);
+  assert.match(article, /data-article-photo="kai-tak-waiting-hall"/);
+  assert.match(article, /data-article-photo="oslo-shore-power"/);
   assert.match(article, /src="\/media\/blog\/victoria-cruise-terminal\.jpg"/i);
   assert.doesNotMatch(article, /<img[^>]+src="https:\/\/(?:static\.semrush\.com|images\.unsplash\.com)/i);
   assert.doesNotMatch(article, /\/_vinext\/image/i);
@@ -832,7 +834,8 @@ test("gives the beach transfer guides distinct bodies and one contextual booking
   }
   const beach = await render(cases[1][0]);
   assert.match(beach, /<caption>Turn the beach plan into a specific destination<\/caption>/);
-  assert.equal((beach.match(/data-editorial-photo="seven-mile-beach-north"/g) || []).length, 1);
+  assert.doesNotMatch(beach, /data-editorial-photo="seven-mile-beach-north"/);
+  assert.equal((beach.match(/data-article-photo="seven-mile-beach-resorts"/g) || []).length, 1);
   assert.match(beach, /Coolcaesar/);
   const standard = await render("/ports/costa-maya/to-mahahual");
   assert.match(standard, /A beach package is not a taxi fare/);

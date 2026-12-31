@@ -1,4 +1,5 @@
 import articleCovers from "./article-covers.json" with { type: "json" };
+import type { StoryPhotoId } from "@/components/StoryPhoto";
 
 export type PortIntentGuide = {
   sourcePortSlug: string;
@@ -27,6 +28,7 @@ export type PortIntentGuide = {
   sections: Array<{
     heading: string;
     paragraphs: string[];
+    photo?: { id: StoryPhotoId; afterIntro?: boolean };
     bullets?: string[];
     links?: Array<{ href: string; label: string; context: string }>;
   }>;
@@ -126,6 +128,7 @@ const guides: PortIntentGuide[] = [
     sections: [
       {
         heading: "Where the trip actually starts",
+        photo: { id: "mahahual-walk" },
         paragraphs: [
           "The ship does not place you on the road beside Mahahual. First comes the pier, then the Costa Maya visitor complex, and finally the signed exit and transport area. That first-mile sequence matters for anyone with limited walking tolerance or a fixed beach-club check-in.",
           "Use the cruise line's all-aboard time—not departure time—as the hard deadline. Photograph the port entrance or save a map pin before leaving so the return driver receives the exact destination rather than only “Costa Maya.”",
@@ -221,6 +224,7 @@ const guides: PortIntentGuide[] = [
     sections: [
       {
         heading: "What staying inside Costa Maya port is really like",
+        photo: { id: "costa-maya-port-pool", afterIntro: true },
         paragraphs: [
           "The port complex is designed to keep the day self-contained. Shops, restaurants, bars, pools, photo stops, and excursion dispatch sit beyond the pier. You avoid a road transfer and can start the return walk whenever conditions change.",
           "That convenience is also the compromise. On multi-ship days the complex can feel crowded and highly curated. Prices and atmosphere reflect a captive cruise market, and the pool or lounger you imagined may not be as calm as it looked before several ships unloaded.",
@@ -315,6 +319,7 @@ const guides: PortIntentGuide[] = [
       },
       {
         heading: "What can you do near the Coxen Hole terminal?",
+        photo: { id: "coxen-hole-port" },
         paragraphs: [
           "The Port of Roatán opens into Coxen Hole, the island’s capital. Stay near the waterfront for local shops and a meal. If you want to swim at West Bay or catch a boat in West End, arrange a ride from the terminal.",
           "Ask the driver to confirm the name of the beach club or boat dock. West End and West Bay are separate destinations, and a booking that says only “west side” leaves the drop-off unclear.",
@@ -487,6 +492,7 @@ const guides: PortIntentGuide[] = [
       },
       {
         heading: "International Pier and Puerta Maya: south of town",
+        photo: { id: "cozumel-puerta-maya", afterIntro: true },
         paragraphs: [
           "International Pier, often labeled SSA, and Puerta Maya sit in the southern cruise corridor. Local Cozumel guidance places both about a short taxi ride from the main square. They are near each other but are still separate terminals with different gates and meeting landmarks.",
           "Puerta Maya is a large cruise complex with shops, dining, and current port schedules on its official site. International Pier has its own shopping and taxi area. For independent excursions, “meet outside the port” may mean crossing the full terminal area and gate before seeing the operator's sign.",
@@ -650,6 +656,7 @@ const guides: PortIntentGuide[] = [
     sections: [
       {
         heading: "What tendering changes in the morning",
+        photo: { id: "george-town-from-ship" },
         paragraphs: [
           "A published 8:00 a.m. arrival means the ship is scheduled to reach the anchorage. It does not promise that every passenger will stand in George Town at 8:00. The ship must clear, tenders must load, and cruise-line excursions or priority groups may disembark first.",
           "Independent operators familiar with Grand Cayman usually write pickup rules around the actual tender. Prefer instructions such as “meet after you come ashore” with a named landmark and contact method over a rigid time that assumes immediate disembarkation.",

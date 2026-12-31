@@ -148,6 +148,7 @@ export const alaskaCruisePortsHtml = String.raw`
 <h2 id="glacier-bay">Glacier Bay National Park: Majestic Glaciers and Wildlife</h2>
 <p>Glacier Bay National Park stands as a crown jewel on many Alaska cruise itineraries. This UNESCO World Heritage Site is a paradise for nature lovers and adventurers alike.</p>
 <p><strong>For passengers on large cruise ships, Glacier Bay is a scenic cruising day, not a normal stop for going ashore.</strong> The <a href="https://www.nps.gov/glba/planyourvisit/cruising.htm" target="_blank" rel="noopener noreferrer">National Park Service explains that passengers remain aboard while park naturalists join the ship</a>. Small tour vessels and independent park visits have different arrangements; do not book a land activity assuming your large ship will dock here.</p>
+<!-- photo:glacier-bay-mar -->
 <p>Cruise passengers are often greeted by towering glaciers that create a breathtaking seascape. The park&apos;s vast ice fields are a stunning reminder of Earth&apos;s natural beauty.</p>
 <p>Wildlife enthusiasts will relish the sight of humpback whales breaching the bay&apos;s waters. In addition, sightings of sea lions and bears along the shore add to the experience.</p>
 <p>The park provides an unforgettable backdrop for anyone seeking adventure in raw, untouched nature. A day at Glacier Bay is a serene yet thrilling experience.</p>

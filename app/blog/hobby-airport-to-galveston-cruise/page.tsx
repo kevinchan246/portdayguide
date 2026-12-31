@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
 import { LocalPhotoImage } from "@/components/LocalPhotoImage";
 import { galvestonTransferPath, galvestonTransferPost as post } from "@/lib/galveston-transfer";
@@ -61,6 +62,7 @@ export default function GalvestonTransferPage() {
 
       <h2>Work backward from the flight home</h2>
       <p>Do not choose a flight by adding one hour to the ship’s scheduled arrival. Add the time to leave the ship, collect bags, meet transport, travel to HOU and meet your airline’s check-in/security requirements, with room for delay. Ask your cruise line and transfer operator whether the specific flight works; use the stricter instruction.</p>
+      <StoryPhoto id="hou-wait" />
       <p>For its own Galveston transfer, <a href={carnival} target="_blank" rel="noopener noreferrer">Carnival currently requires return flights no earlier than 1:30 p.m.</a> This is a condition of that service, not a universal guarantee that a 1:30 p.m. flight is suitable for every ship or independent transfer. Recheck your sailing before buying air tickets.</p>
       <div className={styles.returnTransfer}>
         <div className="intent-viator-grid">

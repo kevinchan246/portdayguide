@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PortIntentGuide } from "@/lib/port-intent-guides";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import { CozumelTransportBudget } from "./CozumelTransportBudget";
 import { IntentViatorCards } from "./IntentViatorCards";
 import styles from "./CozumelTaxiArticle.module.css";
@@ -31,6 +32,7 @@ export function CozumelTaxiArticle({ guide }: { guide: PortIntentGuide }) {
       <p>Do not apply that four-person reference to a party of five, assume a van has the same fare, or automatically double the outward price. Ask for the return quote separately. A beach admission or resort day pass is a separate purchase unless expressly included.</p>
     </section>
     <Copy section={guide.sections[0]} />
+    <StoryPhoto id="cozumel-taxi" />
     <section className="intent-copy-section">
       <h2>Which arrangement fits the day you actually want?</h2>
       <div className={styles.choices}>

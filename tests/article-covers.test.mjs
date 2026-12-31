@@ -208,31 +208,42 @@ test("article discovery image links show the target page's own cover throughout 
   t.diagnostic(`Checked ${directoryPaths.length} directory articles and ${checked} discovery image links across ${pages.length} sitemap pages.`);
 });
 
-test("port tips use unique, credited, lazy-loaded photos with dimensions and clear alternatives", async (t) => {
+test("every article has distinct, credited, lazy-loaded photography beyond its cover", async (t) => {
   const { content } = await contentInventory();
   const credits = await documentAt("/photo-credits");
   const seen = new Set(content.map(page => page.source));
   const photos = [];
+  const hashes = new Set(await mapConcurrent(content.map(page => page.cover.src), imageHash));
   for (const { document, path, cover } of content) {
     if (cover.kind === "port") {
       assert.ok(document.querySelector("#local-tips figure[data-guide-photo]"), path);
     }
-    for (const figure of document.querySelectorAll("figure[data-guide-photo]")) {
+    const figures = [...document.querySelectorAll("figure[data-guide-photo]"), ...document.querySelectorAll("figure[data-article-photo]")];
+    assert.ok(figures.length, path + " needs an in-article location photo");
+    for (const figure of figures) {
       const image = figure.querySelector("img");
       const src = image?.getAttribute("src");
-      assert.equal(src, "/media/tips/" + figure.getAttribute("data-guide-photo") + ".webp", path);
+      const tip = figure.getAttribute("data-guide-photo");
+      const story = figure.getAttribute("data-article-photo");
+      const folder = tip ? "tips" : story === "kaiyukan-whale-shark" ? "editorial" : "stories";
+      assert.equal(src, `/media/${folder}/${tip || story}.webp`, path);
       assert.ok(image.getAttribute("alt")?.trim(), src);
       assert.equal(image.getAttribute("loading"), "lazy", src);
       assert.ok(+image.getAttribute("width") > 0 && +image.getAttribute("height") > 0, src);
-      const href = figure.querySelector("a[href]")?.getAttribute("href");
-      assert.equal(href, "/photo-credits#tip-" + figure.getAttribute("data-guide-photo"), path);
+      const href = figure.querySelector(tip ? "a[href]" : "figcaption a[href]")?.getAttribute("href");
+      assert.ok(href, path + " needs a visible credit link");
+      if (tip) assert.equal(href, "/photo-credits#tip-" + tip, path);
+      else if (figure.getAttribute("data-photo-source") === "Unsplash") assert.ok(href.startsWith("https://unsplash.com/photos/"), path);
+      else if (folder === "stories") assert.equal(href, "/photo-credits#story-" + story, path);
       const original = creditSource(href, credits, path);
-      assert.ok(!seen.has(original), "Photo already used as a cover or tip: " + original);
+      assert.ok(!seen.has(original), "Photo already used as a cover or in another article: " + original);
       seen.add(original);
       photos.push(src);
     }
   }
-  const hashes = await mapConcurrent(photos, imageHash);
-  assert.equal(new Set(hashes).size, photos.length);
+  for (const hash of await mapConcurrent(photos, imageHash)) {
+    assert.ok(!hashes.has(hash), "Duplicate photograph " + hash);
+    hashes.add(hash);
+  }
   t.diagnostic("Checked " + photos.length + " in-article photographs.");
 });

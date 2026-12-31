@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IllustratedCopy } from "@/components/StoryPhoto";
 import Link from "next/link";
 import {
   alaskaCruisePortGuides,
@@ -148,13 +149,13 @@ export default function AlaskaCruisePortsPage() {
     <div className="blog-article-layout">
       <aside className="blog-toc" aria-label="Article contents"><span>In this article</span><ol>{alaskaCruisePortsPost.toc.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></aside>
       <article className="blog-article-body">
-        <div dangerouslySetInnerHTML={{ __html: articleBeforeRouteGuide }} />
+        <div><IllustratedCopy html={articleBeforeRouteGuide} /></div>
         <aside id="alaska-route-comparison" className={styles.routeGuide} aria-label="Compare one-way and round-trip Alaska cruises">
           <PlanningArticleCards articles={[routeDecisionArticle]} linkedCredits />
         </aside>
-        {articleAfterRouteGuide && <div dangerouslySetInnerHTML={{ __html: articleAfterRouteGuide }} />}
+        {articleAfterRouteGuide && <div><IllustratedCopy html={articleAfterRouteGuide} /></div>}
         <AlaskaViatorPicks />
-        {articleAfterViator && <div dangerouslySetInnerHTML={{ __html: articleAfterViator }} />}
+        {articleAfterViator && <div><IllustratedCopy html={articleAfterViator} /></div>}
         <h2 id="faq">Alaska cruise port questions</h2>
         <div className="faq-list">
           {alaskaCruisePortsFaq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}

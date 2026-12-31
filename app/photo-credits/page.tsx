@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import storyPhotos from "@/lib/story-photos.json";
 import scenicCredits from "@/lib/scenic-photo-credits.json";
 import articleCredits from "@/lib/article-photo-credits.json";
 import supplementalCredits from "@/lib/supplemental-photo-credits.json";
@@ -34,8 +35,9 @@ const editorialCredits: [string, Credit][] = Object.values(editorialPhotos).flat
   licenseUrl: photo.licenseUrl,
   changes: "Resized, cropped to a 3:2 display frame and compressed as WebP. The photographed scene is unchanged.",
 }]);
+const storyCredits = Object.entries(storyPhotos).map(([id, credit]): [string, Credit] => [`story-${id}`, credit]);
 const guideCredits = Object.entries(tipCredits).map(([id, credit]): [string, Credit] => [`tip-${id}`, credit]);
-const credits: [string, Credit][] = [...guideCredits, ...Object.entries(scenicCredits), ...editorialCredits, ...Object.entries(supplementalCredits), ...Object.entries(articleCredits), ...Object.entries(pinterestCredits)];
+const credits: [string, Credit][] = [...storyCredits, ...guideCredits, ...Object.entries(scenicCredits), ...editorialCredits, ...Object.entries(supplementalCredits), ...Object.entries(articleCredits), ...Object.entries(pinterestCredits)];
 
 export default function PhotoCreditsPage() {
   return <main className="legal-page">

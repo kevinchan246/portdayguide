@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IllustratedCopy } from "@/components/StoryPhoto";
 import Link from "next/link";
 import { LocalPhotoImage } from "@/components/LocalPhotoImage";
 import { notFound } from "next/navigation";
@@ -95,7 +96,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <div className="blog-article-layout">
       <aside className="blog-toc" aria-label="Article contents"><span>In this article</span><ol>{blogPost.toc.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></aside>
       <article className="blog-article-body">
-        <div dangerouslySetInnerHTML={{ __html: blogPostHtml }} />
+        <div><IllustratedCopy html={blogPostHtml} /></div>
         <aside className="blog-editorial-note"><strong>PortdayGuide editorial note</strong><p>This article examines industry direction rather than the operating details of one sailing. Terminal assignments, technology, access rules, and shore-power availability can change. Check your cruise line and port authority before travel.</p></aside>
         <section className="blog-child-guides" aria-labelledby="related-guides-title">
           <div className="blog-child-guides-heading">

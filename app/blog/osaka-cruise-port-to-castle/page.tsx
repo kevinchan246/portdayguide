@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
 import { LocalPhotoImage } from "@/components/LocalPhotoImage";
 import { osakaCastlePath, osakaCastlePost as post } from "@/lib/osaka-castle";
@@ -40,6 +41,7 @@ export default function OsakaCastlePage() {
 
       <h2>The park approach can decide the outing before the ticket does</h2>
       <p>The <a href={approach} target="_blank" rel="noopener noreferrer">official port-area PDF</a> places the castle roughly 11 km from the port and about 20 minutes on foot from Tanimachi 4-chome. Treat that as an approach reference for one direction, not a complete shore excursion. Add the ship exit, the walk to C11, ticket gates, waiting and the train. On the return, the park walk still exists even when you have already seen the castle.</p>
+      <StoryPhoto id="osaka-moat" />
       <p>For our <Link href="/ports/osaka">Osaka port guide&apos;s conservative planning model</Link>, retain <strong>{osakaPlanning.transferMinutes} minutes each way plus {osakaPlanning.shipSideMinutes} minutes of ship-side margin</strong>. These are editorial allowances, not measured journey times or an official minimum. Check your actual release, all-aboard and walking needs; increase the allowances when necessary rather than shrinking them to make a ticket fit.</p>
       <div className={styles.table} role="region" aria-label="Illustrative castle visit time" tabIndex={0}><table><caption>What the existing Osaka planning allowances leave—not a sailing guarantee</caption><thead><tr><th scope="col">Scheduled call</th><th scope="col">Calculation in minutes</th><th scope="col">Remaining activity time</th></tr></thead><tbody><tr><th scope="row">6 hours</th><td>360 − 110 − 150</td><td>{osakaActivityMinutes(6)} minutes</td></tr><tr><th scope="row">8 hours</th><td>480 − 110 − 150</td><td>{osakaActivityMinutes(8)} minutes</td></tr></tbody></table></div>
       <p>That remaining time must absorb your chosen visit and any queue, care stops or meal—not another district by default. With only 100 minutes at the attraction, prioritize an exterior look and reassess the museum at the entrance. With 220 minutes, the interior becomes more plausible, but a delayed clearance or long queue can still change the decision. The calendar length of the call is not usable sightseeing time.</p>

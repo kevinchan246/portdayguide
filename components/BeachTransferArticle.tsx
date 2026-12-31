@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { PortIntentGuide } from "@/lib/port-intent-guides";
 import { IntentViatorCards } from "./IntentViatorCards";
-import { PortEditorialPhotos } from "./PortEditorialPhotos";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import { WestBayBookingLink } from "./IntentBookingLinks";
 import styles from "./PortLocalEditorial.module.css";
 import jumpStyles from "./IntentBookingLinks.module.css";
@@ -25,6 +25,7 @@ export function BeachTransferArticle({ guide }: { guide: PortIntentGuide }) {
     </section>
     <Copy section={guide.sections[0]} />
     <Copy section={guide.sections[1]} />
+    <StoryPhoto id="west-bay-infinity-bay" />
     <section className="intent-copy-section" data-booking-checklist="west-bay">
       <h2 id="west-bay-booking-checks" tabIndex={-1} className={jumpStyles.target}>What should be written in a West Bay booking?</h2>
       <p>Compare the complete beach day, not just the transfer price. A low fare can become a different purchase once a chair, facilities and the journey back are added. Before choosing a taxi, retained driver or resort package, get these details in the confirmation:</p>
@@ -58,7 +59,7 @@ export function BeachTransferArticle({ guide }: { guide: PortIntentGuide }) {
       <p>Send the access name to everyone in the group and keep a map pin for the road pickup. Avoid asking a driver simply for the “best part” without explaining your needs. A scenic drop-off and a convenient return pickup are separate things to confirm.</p>
     </section>
     <Copy section={guide.sections[0]} />
-    <PortEditorialPhotos slug="george-town-grand-cayman" photoSlug="seven-mile-beach-north" />
+    <StoryPhoto id="seven-mile-beach-resorts" />
     <Copy section={guide.sections[1]} />
     <section className="intent-copy-section">
       <h2>What does the lower bus fare leave you to arrange?</h2>
