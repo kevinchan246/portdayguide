@@ -100,7 +100,7 @@
 .ports-directory-page .guide-card-image {aspect-ratio:16/9}
 .ports-directory-page .guide-card-meta span:last-child {color:#536381; font-size:.78rem; font-weight:500; letter-spacing:0; text-transform:none}
 .ports-directory-page .directory-grid .guide-card h3 {margin:8px 0; color:inherit; font:normal 2rem/1.1 var(--pdg-serif); letter-spacing:-.04em}
-.ports-directory-page .guide-card-content > p {margin-bottom:20px}
+.ports-directory-page .guide-card-content > p {display:block; overflow-wrap:anywhere; margin-bottom:20px}
 .ports-directory-page .guide-card-footer {padding-top:15px; border-top:1px solid var(--pdg-rule); font-size:.86rem; color:#465774}
 .ports-directory-page .guide-card-footer b {flex:none}
 

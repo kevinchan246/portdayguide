@@ -19,12 +19,15 @@ import { shoreVisits } from "@/lib/shore-visits";
 import { intentGuidePath, intentGuidesForPort } from "@/lib/port-intent-guides";
 import { portInsight } from "@/lib/port-insights";
 import { portPhotos, portPhotoUrl } from "@/lib/port-photos";
-import { canonicalPortSlug, portFaq, portGuideDescription, portGuideTitle, portPath, portQuickAnswer, regionPath, relatedPorts, siteUrl, sourcePortSlug } from "@/lib/seo";
+import { portSnippets } from "@/lib/port-snippets";
+import { portAnswers, portFaq } from "@/lib/port-search";
+import { canonicalPortSlug, portPath, regionPath, relatedPorts, siteUrl, sourcePortSlug } from "@/lib/seo";
 import { portCoordinates, profilesBySlug, type PortRegion, type PortSlug } from "@/lib/shorepath";
 
 const slugs = Object.keys(profilesBySlug) as PortSlug[];
 
 function visibleGuideHeading(profile: (typeof profilesBySlug)[PortSlug]) {
+  if (profile.slug === "george-town-grand-cayman") return "Grand Cayman Cruise Port Guide";
   return profile.slug === "cozumel" ? "Cozumel Cruise Port Guide: Terminals, Transport, Map & Top Excursions" : `${profile.name} Cruise Port Guide`;
 }
 
@@ -36,18 +39,6 @@ function mapEmbedUrl(slug: string) {
     marker: `${lat},${lon}`,
   });
   return `https://www.openstreetmap.org/export/embed.html?${params.toString()}`;
-}
-
-function terminalNote(slug: string) {
-  const notes: Record<string, string> = {
-    "hong-kong": "Kai Tak and Ocean Terminal are on different sides of Victoria Harbour; their first-mile transport plans are not interchangeable.",
-    "yokohama-tokyo": "Osanbashi, Shinko, and Daikoku have different access patterns. Daikoku is not a walk-out city-centre berth.",
-    singapore: "Marina Bay Cruise Centre and Singapore Cruise Centre at HarbourFront use different MRT stations and pickup points.",
-    phuket: "Deep Sea Port calls and Patong tender calls begin in different parts of the island.",
-    fukuoka: "Chuo Wharf Cruise Center is distinct from Hakata Port International Terminal. Hakozaki uses a different wharf; confirm the assigned cruise berth before choosing the bus stop or pickup address.",
-    busan: "North Port and Yeongdo are different cruise terminals. Use the assigned terminal, rather than the international ferry terminal by default, for your first-mile and return route.",
-  };
-  return notes[slug];
 }
 
 function guideLead(profile: (typeof profilesBySlug)[PortSlug]) {
@@ -97,14 +88,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const profile = profilesBySlug[sourcePortSlug(slug) as PortSlug];
   if (!profile) return {};
-  const isCozumel = profile.slug === "cozumel";
+  const { title, description } = portSnippets[profile.slug];
   return {
-    title: isCozumel ? { absolute: portGuideTitle(profile) } : portGuideTitle(profile),
-    description: portGuideDescription(profile),
+    title: { absolute: title },
+    description,
     alternates: { canonical: `${siteUrl}${portPath(profile.slug)}` },
     openGraph: {
-      title: `${portGuideTitle(profile)} | PortdayGuide`,
-      description: portGuideDescription(profile),
+      title: `${title} | PortdayGuide`,
+      description,
       url: `${siteUrl}${portPath(profile.slug)}`,
       type: "article",
       siteName: "PortdayGuide",
@@ -113,7 +104,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       section: `${profile.region} cruise port guides`,
       images: [{ url: portPhotoUrl(profile.slug), alt: portPhotos[profile.slug].alt }],
     },
-    twitter: { card: "summary_large_image", title: portGuideTitle(profile), description: portGuideDescription(profile), images: [portPhotoUrl(profile.slug)] },
+    twitter: { card: "summary_large_image", title, description, images: [portPhotoUrl(profile.slug)] },
   };
 }
 
@@ -131,7 +122,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
   const contentUpdate = portContentUpdate(profile.slug);
   const isCayman = profile.slug === "george-town-grand-cayman";
   const insight = portInsight(profile);
-  const berthAdvice = terminalNote(profile.slug);
+  const reference = portAnswers[profile.slug];
   const faq = portFaq(profile);
   const related = relatedPorts(profile);
   const intentGuides = intentGuidesForPort(profile.slug);
@@ -151,7 +142,9 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
     "@context": "https://schema.org",
     "@type": "Article",
     headline: heading,
-    description: portGuideDescription(profile),
+    description: portSnippets[profile.slug].description,
+    "@id": `${guideUrl}#article`,
+    citation: reference.url,
     datePublished: guideUpdatedIso,
     dateModified: contentUpdate?.modified ?? guideUpdatedIso,
     mainEntityOfPage: guideUrl,
@@ -159,13 +152,14 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
     inLanguage: "en-US",
     isAccessibleForFree: true,
     articleSection: `${profile.region} cruise port guides`,
-    about: [{ "@type": "Place", name: profile.name }, { "@type": "Thing", name: "Cruise shore excursions" }],
+    about: [{ "@type": "Place", name: profile.name, containedInPlace: { "@type": "Country", name: profile.country } }, { "@type": "Thing", name: "Cruise shore excursions" }],
     author: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "PortdayGuide", url: `${siteUrl}/about` },
     publisher: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "PortdayGuide", url: `${siteUrl}/`, logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png` } },
   };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${guideUrl}#faq`,
     mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
   };
 
@@ -195,11 +189,11 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
     <nav className="guide-contents" aria-label="Guide sections"><a href="#overview">Overview</a>{isCozumel && <a href="#terminals">Cruise terminals</a>}{isCayman && <a href="#itineraries">Return timeline</a>}<a href="#transport">Transport</a><a href="#top-things">Things to do & excursions</a>{!isCayman && <a href="#itineraries">{edition ? "Choose your day" : "Port day timeline"}</a>}<a href="#local-tips">Local tips</a><a href="#faq">FAQ</a></nav>
 
     <section className={`section port-overview${edition ? " local-overview" : ""}`} id="overview">
-      {edition ? <LocalOverview slug={profile.slug} /> :
+      {edition ? <LocalOverview slug={profile.slug} answer={reference.answer} /> :
         <div className="overview-copy">
           <h2>{profile.name} cruise port overview</h2>
-          <p className="quick-answer"><strong>Quick answer:</strong> {portQuickAnswer(profile)}</p>
-          {berthAdvice && <p>{berthAdvice}</p>}
+          <p className="quick-answer"><strong>Quick answer:</strong> {reference.answer}</p>
+          {profile.slug === "yokohama-tokyo" && <p>Daikoku is not a walk-out city-centre berth. Confirm the shuttle or vehicle pickup with your ship.</p>}
           <p className="return-summary">When to head back (example)</p>
           <div className="return-breakdown" aria-label="Time to allow before all-aboard">
             <div><b>{profile.transfer} min</b>Transfer</div>
@@ -222,7 +216,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
           {profile.slug === "barcelona" && <div><dt>Finding your terminal</dt><dd>Check the <a href="https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/cruise-forecast" target="_blank" rel="noopener noreferrer">port’s cruise forecast ↗</a> against the latest instructions from your ship. Allow extra time for shuttle queues.</dd></div>}
         </dl>
       </details>
-      {visit && <div className="shore-walk">
+      {visit && <div className="shore-walk" id="walking-route">
         <h3>{visit.area} on foot</h3>
         <ol aria-label={`Suggested walk in ${visit.area}`}>
           {visit.stops.map(stop => <li key={stop}>{stop}</li>)}
@@ -318,13 +312,14 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
     <section className="section related-guides" aria-labelledby="related-guides-title"><div className="section-heading compact"><h2 id="related-guides-title">Related {profile.region} cruise port guides</h2></div><div className="related-guide-grid">{related.map((candidate) => <Link href={portPath(candidate.slug)} key={candidate.slug} className="related-guide-card"><PortScenicPhoto slug={candidate.slug} name={candidate.name} country={candidate.country} /><div><span>{candidate.country}</span><h3>{candidate.name} cruise port guide</h3><p>{candidate.highlights.slice(0, 2).join(" · ")}</p></div></Link>)}</div><p className="region-hub-link"><Link href={regionPath(profile.region)}>Browse all {profile.region} cruise ports →</Link></p></section>
 
     <section className="section guide-faq" id="faq">
-      <div className="section-heading compact"><h2>{profile.name} cruise port FAQ</h2></div>
+      <div className="section-heading compact"><h2>{profile.slug === "george-town-grand-cayman" ? "Grand Cayman" : profile.name} cruise port FAQ</h2></div>
       <div className="faq-list">
         {faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
       </div>
       <details className="guide-note guide-about">
         <summary>About this guide</summary>
         <p>Content revised {contentUpdate.label} by <Link href="/about">PortdayGuide</Link>.</p>
+        <p>Local reference · <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.label} ↗</a></p>
         <p>Plan with current sailing details. Check your berth, all-aboard time and local opening hours before you travel.</p>
       </details>
     </section>

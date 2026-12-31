@@ -140,7 +140,7 @@ export default function AlaskaCruisePortsPage() {
         <p className="eyebrow"><span /> {alaskaCruisePortsPost.category}</p>
         <h1>{alaskaCruisePortsPost.title}</h1>
         <p className="blog-article-deck">{alaskaCruisePortsPost.excerpt}</p>
-        <div className="blog-article-meta"><span>{alaskaCruisePortsPost.publishedLabel}</span><span>{alaskaCruisePortsPost.readTime}</span><span>By {alaskaCruisePortsPost.author}</span></div>
+        <div className="blog-article-meta"><span>Updated {alaskaCruisePortsPost.modifiedLabel}</span><span>{alaskaCruisePortsPost.readTime}</span><span>By {alaskaCruisePortsPost.author}</span></div>
       </div>
       <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={alaskaCruisePortsPost.image} alt={alaskaCruisePortsPost.imageAlt} width={alaskaCruisePortsPost.imageWidth} height={alaskaCruisePortsPost.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={alaskaCruisePortsPost.imageCreditHref}>{alaskaCruisePortsPost.imageAuthor}</Link></figcaption></figure>
     </header>
@@ -155,6 +155,10 @@ export default function AlaskaCruisePortsPage() {
         {articleAfterRouteGuide && <div dangerouslySetInnerHTML={{ __html: articleAfterRouteGuide }} />}
         <AlaskaViatorPicks />
         {articleAfterViator && <div dangerouslySetInnerHTML={{ __html: articleAfterViator }} />}
+        <h2 id="faq">Alaska cruise port questions</h2>
+        <div className="faq-list">
+          {alaskaCruisePortsFaq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+        </div>
         <aside className="blog-editorial-note"><strong>PortdayGuide planning note</strong><p>Cruise routes, ports of call, berth assignments, excursions, access conditions, and wildlife sightings vary by sailing. Confirm the current itinerary and every port-day booking with the cruise line and operator before travel.</p></aside>
 
         <section className="blog-child-guides" aria-labelledby="alaska-port-guides-title">

@@ -6,11 +6,11 @@ import { PortTravelerPulse } from "./PortTravelerPulse";
 import styles from "./PortLocalEditorial.module.css";
 import { DestinationOverview, DestinationTransport, DestinationItineraries, DestinationTips, ItineraryDisclosure } from "./PortDestinationEditorial";
 
-export function LocalOverview({ slug }: { slug: string }) {
-  if (slug === "cozumel" || slug === "juneau") return <DestinationOverview slug={slug} />;
+export function LocalOverview({ slug, answer }: { slug: string; answer: string }) {
+  if (slug === "cozumel" || slug === "juneau") return <DestinationOverview slug={slug} answer={answer} />;
   if (slug === "nassau") return <div className={`overview-copy ${styles.copy}`} data-local-overview="nassau">
     <h2>Nassau cruise port overview</h2>
-    <p className="quick-answer"><strong>Quick answer:</strong> A downtown walk is easiest to shorten. For a beach or boat trip, plan your return first and keep the final stop near Prince George Wharf.</p>
+    <p className="quick-answer"><strong>Quick answer:</strong> {answer}</p>
     <div className={styles.scroll} role="region" aria-label="Nassau route comparison" tabIndex={0}><table><caption>Which Nassau outing fits your group?</caption><thead><tr><th scope="col">Priority</th><th scope="col">Start with</th><th scope="col">Trade-off</th></tr></thead><tbody>
       <tr><th scope="row">History and flexibility</th><td>Queen’s Staircase and downtown</td><td>Steps, uneven surfaces and heat matter more than map distance.</td></tr>
       <tr><th scope="row">A casual swim</th><td>Junkanoo Beach</td><td>Check conditions, facilities and the return route on arrival.</td></tr>
@@ -24,7 +24,7 @@ export function LocalOverview({ slug }: { slug: string }) {
   </div>;
   return <div className={`overview-copy ${styles.copy}`} data-local-overview="grand-cayman">
     <h2>Grand Cayman cruise port overview</h2>
-    <p className="quick-answer"><strong>Quick answer:</strong> A tender boat takes you ashore to George Town. Allow time for queues, boarding and the crossing in both directions. Seven Mile Beach offers more flexibility than a scheduled Stingray City boat trip.</p>
+    <p className="quick-answer"><strong>Quick answer:</strong> {answer}</p>
     <h3>Before joining the queue</h3><ul>
       <li>Confirm the tender process and any ticket or priority arrangements on your ship.</li>
       <li>Write down the last tender time and the time zone used onboard.</li>

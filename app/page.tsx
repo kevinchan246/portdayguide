@@ -9,19 +9,25 @@ import { alaskaCruisePortsPath, alaskaCruisePortsPost } from "@/lib/alaska-blog"
 import { guideReadMinutes } from "@/lib/editorial";
 import { portPath, siteUrl, websiteMetadata } from "@/lib/seo";
 import { portProfiles } from "@/lib/shorepath";
+import { portPhotos, portPhotoUrl } from "@/lib/port-photos";
 import { destinations } from "@/lib/destinations";
 import { DiscoverHero, PortRail } from "@/components/ExplorePorts";
-
-export const metadata: Metadata = {
-  ...websiteMetadata("Cruise Port Guides & Shore Excursions", "Plan your cruise port day with terminal details, transport comparisons, shore activities and practical return-time guidance.", "/"),
-  title: { absolute: "Cruise Port Guides & Shore Excursions | PortdayGuide" },
-};
 
 const latestPorts = ["Roatán", "Barcelona", "Juneau", "Singapore", "Cozumel", "Yokohama (Tokyo)", "Nassau", "Mykonos"];
 const slides = ["Dubrovnik","Cabo San Lucas","Valletta"].map((name,i)=>{
   const {slug,country,region} = portProfiles[name];
   return {name,slug,country,region,photo:<PortScenicPhoto slug={slug} name={name} country={country} variant="hero" priority={i===0}/>};
 });
+
+const description = `Plan a day ashore in ${destinations.length} cruise ports. Compare terminal transfers, three-stop walks and shore excursions, then work out when to head back to the ship.`;
+const home = websiteMetadata("Cruise Port Guides & Shore Excursions", description, "/");
+const cover = { url: portPhotoUrl(slides[0].slug), alt: portPhotos[slides[0].slug].alt };
+export const metadata: Metadata = {
+  ...home,
+  title: { absolute: "Cruise Port Guides & Shore Excursions | PortdayGuide" },
+  openGraph: { ...home.openGraph, images: [cover] },
+  twitter: { card: "summary_large_image", title: "Cruise Port Guides & Shore Excursions", description, images: [cover] },
+};
 
 function ArrowIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" className="icon icon-arrow"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
@@ -31,8 +37,11 @@ export default function Home() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
     name: "PortdayGuide",
     alternateName: "Port Day Guide",
+    description,
+    inLanguage: "en-US",
     url: `${siteUrl}/`,
     publisher: { "@id": `${siteUrl}/#organization` },
   };
@@ -91,7 +100,23 @@ export default function Home() {
         <article><span>03</span><h3>Set a turnaround time</h3><p>Start with the ship’s all-aboard time. Work backward to allow for the return ride, security, tender queues and delays.</p></article>
       </div>
       <div className="directory-link"><Link href="/planner">Plan my port day <ArrowIcon /></Link></div>
-      <div className="home-planning-faq"><div className="section-heading compact"><h2>First-time cruise port questions.</h2></div><div className="faq-list"><details open><summary>Should I use arrival time or all-aboard time to plan?</summary><p>Use both, but treat them differently. Arrival is the scheduled beginning and may be followed by clearance, tender, or terminal-exit time. All-aboard is the hard end of the usable window. Reserve the complete return journey and a ship-side margin before filling the hours between them.</p></details><details><summary>Is a shore excursion automatically safer than going independently?</summary><p>No booking label removes the need to verify details. A relevant excursion may simplify transport or pickup, but the product page still needs to name the meeting point, duration, accessibility, cancellation terms, and return arrangement. For an independent plan, confirm transport both ways and leave extra options in the schedule.</p></details><details><summary>How many attractions fit in one port day?</summary><p>Usually fewer than a city-break itinerary suggests. One main experience plus one nearby, flexible stop is easier to protect than several fixed commitments. Gateway transfers, tenders, traffic, heat, mobility, and port security all use time that does not appear in an attraction list.</p></details></div></div>
+      <div className="home-planning-faq">
+        <div className="section-heading compact"><h2>Planning your first day in port</h2></div>
+        <div className="faq-list">
+          <details open>
+            <summary>How much time do I actually have ashore?</summary>
+            <p>Count from when you can leave the terminal to your ship’s all-aboard time. Subtract travel both ways and a return buffer. In our <Link href="/ports/barcelona#itineraries"><u>six-hour Barcelona example</u></Link>, two 40-minute rides and a two-hour buffer leave 2 hours 40 minutes to explore.</p>
+          </details>
+          <details>
+            <summary>Can I explore a cruise port without a tour?</summary>
+            <p>Yes, if you have a way to reach the area and get back. Check your berth first. In Yokohama, the <Link href="/ports/yokohama-tokyo/things-to-do-near-yokohama-cruise-terminal"><u>waterfront walk from Osanbashi</u></Link> starts by the pier. A ship at Daikoku needs a transfer to that waterfront.</p>
+          </details>
+          <details>
+            <summary>How does a tender port change my excursion pickup?</summary>
+            <p>A tender carries passengers between ship and shore. Allow for the boarding queue and boat ride before a fixed pickup. Check the last tender time with your ship and use the <Link href="/ports/grand-cayman/tender-guide"><u>Grand Cayman tender guide</u></Link> to plan the return.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
     <footer><Link className="brand" href="/">PortdayGuide<span>.</span></Link><div><Link href="/planner">Planner</Link><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><small>© 2026 PortdayGuide. Verify current ship times and booking details.</small></footer>

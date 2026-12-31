@@ -20,7 +20,7 @@ export function BeachTransferArticle({ guide }: { guide: PortIntentGuide }) {
         <div><h3>Coxen Hole: confirm the Town Center pickup</h3><p>Give the driver your ship name and the Coxen Hole terminal, then use the meeting instructions supplied for that booking. The shorter quoted road trip does not include walking off the ship, finding the guide or waiting for other passengers.</p></div>
         <div><h3>Mahogany Bay / Isla Tropicale: check the meeting walk</h3><p>Ask whether your provider meets inside the cruise complex or beyond its exit, and how much walking that involves. If stairs, slopes or vehicle steps are a concern, settle the access arrangements before paying for a beach pass.</p></div>
       </div>
-      <p>Discover Roatán quotes approximately 20 minutes from Coxen Hole and 30 minutes from Mahogany Bay for its West Bay excursion. These are operator estimates for the road leg, not promised ship-to-beach times. Compare the <Link href="/ports/roatan/mahogany-bay-vs-coxen-hole">two cruise terminals</Link> if your documents use an unfamiliar name.</p>
+      <p><a href="https://discoverroatan.net/west-bay-beach-excursion/" target="_blank" rel="noopener noreferrer">Discover Roatán’s driving estimates</a> apply to its own West Bay stop. Confirm your resort entrance and return pickup time. Compare the <Link href="/ports/roatan/mahogany-bay-vs-coxen-hole">two cruise terminals</Link> if your documents use an unfamiliar name.</p>
       <WestBayBookingLink />
     </section>
     <Copy section={guide.sections[0]} />
@@ -62,7 +62,7 @@ export function BeachTransferArticle({ guide }: { guide: PortIntentGuide }) {
     <Copy section={guide.sections[1]} />
     <section className="intent-copy-section">
       <h2>What does the lower bus fare leave you to arrange?</h2>
-      <p>Routes 1 and 2 serve the Seven Mile Beach / West Bay corridor; the tourism department lists fares starting at CI$2.50. That starting fare is not a private transfer quote or a guaranteed price to every stop. Confirm your destination, fare currency and return direction with the driver.</p>
+      <p>At the <a href="https://www.caymantransport.ky/transportation-services/bus-depot" target="_blank" rel="noopener noreferrer">Edward Street depot</a>, confirm the fare to your stop. The <a href="https://www.visitcaymanislands.com/planning/getting-around" target="_blank" rel="noopener noreferrer">tourism department</a> lists public bus fares starting at CI$2.50. You can pay in Cayman Islands or US dollars. Ask which currency the driver is quoting.</p>
       <p>With a taxi, agree on the fare and the pickup method before the outbound trip ends. With a bundled beach transfer, check the facility package and fixed return. Keep funds for an alternative ride whichever option you choose; a budget plan still needs a workable way back to George Town.</p>
     </section>
     {booking}

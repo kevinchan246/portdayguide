@@ -2,10 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { portPath } from "@/lib/seo";
+import { portPath, regionPath } from "@/lib/seo";
 import { PortScenicPhoto } from "@/components/PortScenicPhoto";
 import { guideReadMinutes, guideTitle } from "@/lib/editorial";
-import { regionPath } from "@/lib/seo";
 import { portNames, portProfiles, portRegions, type PortRegion } from "@/lib/shorepath";
 
 type RegionFilter = "All regions" | PortRegion;
@@ -31,7 +30,7 @@ function normalizeSearchText(value: string) {
     .trim();
 }
 
-export function PortDirectory({ initialQuery = "" }: { initialQuery?: string }) {
+export function PortDirectory({ initialQuery = "", routes }: { initialQuery?: string; routes: Record<string, string> }) {
   const [query, setQuery] = useState(initialQuery);
   const [region, setRegion] = useState<RegionFilter>("All regions");
 
@@ -49,6 +48,7 @@ export function PortDirectory({ initialQuery = "" }: { initialQuery?: string }) 
         profile.region,
         profile.country,
         profile.pier,
+        routes[profile.slug],
         profile.focus,
         profile.headline,
         profile.intro,
@@ -58,7 +58,7 @@ export function PortDirectory({ initialQuery = "" }: { initialQuery?: string }) 
       ].join(" "));
       return matchesRegion && queryTerms.every((term) => searchable.includes(term));
     });
-  }, [normalizedQuery, region]);
+  }, [normalizedQuery, region, routes]);
 
   const activeRegions = portRegions.filter((item) => matches.some((name) => portProfiles[name].region === item));
   const reset = () => { setQuery(""); setRegion("All regions"); revealMatches(); };
@@ -87,7 +87,7 @@ export function PortDirectory({ initialQuery = "" }: { initialQuery?: string }) 
             <div className="guide-card-content">
               <div className="guide-card-meta"><span>{profile.region}</span><span>{guideReadMinutes(profile)} min read</span></div>
               <h3>{profile.name}</h3>
-              <p>{profile.intro}</p>
+              <p>{routes[profile.slug]}</p>
               <div className="guide-card-footer"><span>{profile.country}</span><b>Read guide →</b></div>
             </div>
           </Link>; })}

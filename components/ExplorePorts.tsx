@@ -10,9 +10,9 @@ export function DiscoverHero({ports,slides}: {ports:Destination[];slides:(Destin
     <div className="pg-art" key={port.slug}>{port.photo}</div>
     <div className="pg-width pg-cover">
       <div className="pg-copy">
-        <p className="pg-kicker">Cruise port guides &amp; shore excursions</p>
-        <h1>Your day ashore,<br/><em>made simple.</em></h1>
-        <p className="pg-subtitle">Find your way from the pier, choose an excursion and get back to the ship on time.</p>
+        <p className="pg-kicker">{ports.length} destinations worldwide</p>
+        <h1>Cruise port <br/><em>guides &amp; tours.</em></h1>
+        <p className="pg-subtitle">Find your terminal, compare local walks and shore excursions, and plan your return to the ship.</p>
         <PortSearch ports={ports}/>
         <div className="pg-popular"><strong>Popular</strong><Link href="/ports/cozumel">Cozumel</Link><Link href="/ports/nassau">Nassau</Link><Link href="/ports/barcelona">Barcelona</Link><Link href="/ports/yokohama-tokyo">Yokohama</Link></div>
       </div>

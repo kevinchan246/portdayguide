@@ -6,11 +6,11 @@ import styles from "./PortLocalEditorial.module.css";
 
 type Destination = { slug: "cozumel" | "juneau" };
 
-export function DestinationOverview({ slug }: Destination) {
+export function DestinationOverview({ slug, answer }: Destination & { answer: string }) {
   return <div className={`overview-copy ${styles.copy}`} data-destination-overview={slug}>
     {slug === "cozumel" ? <>
       <h2>Cozumel cruise port overview</h2>
-      <p className="quick-answer"><strong>Quick answer:</strong> Walk to downtown San Miguel from Punta Langosta. From International Pier or Puerta Maya, plan a taxi or excursion pickup. Check your pier in the <Link href="/ports/cozumel/which-cruise-terminal">Cozumel terminal comparison</Link>.</p>
+      <p className="quick-answer"><strong>Quick answer:</strong> {answer} Check your pier in the <Link href="/ports/cozumel/which-cruise-terminal">Cozumel terminal comparison</Link>.</p>
       <p>Save the exact terminal name with your booking. Check whether you’ll meet inside the terminal, outside the exit or at a separate marina.</p>
       <p>Pick Chankanaab for a park day or San Gervasio for Mayan ruins. Add Punta Sur only if the extra drive fits your call.</p>
       <details className="guide-note">
@@ -19,7 +19,7 @@ export function DestinationOverview({ slug }: Destination) {
       </details>
     </> : <>
       <h2>Juneau cruise port overview</h2>
-      <p className="quick-answer"><strong>Quick answer:</strong> Choose Mendenhall Glacier for a land-based landscape visit or whale watching for a scheduled boat experience. Combine them only when the complete pickup-to-return window fits your call. Keep downtown Juneau as a separate, flexible option if arrival or conditions change.</p>
+      <p className="quick-answer"><strong>Quick answer:</strong> {answer}</p>
       <p>A visitor-area trip to Mendenhall differs from a helicopter landing on the ice. For whale watching, check how much time you’ll spend on the boat after road transfers.</p>
       <h3>Before you book</h3>
       <ul><li>Which cruise dock or meeting point does the pickup serve?</li><li>Does the advertised duration include every road transfer and the return to your ship area?</li><li>What happens if the ship arrives late or the operator cancels for conditions?</li></ul>

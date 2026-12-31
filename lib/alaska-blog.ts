@@ -5,16 +5,17 @@ const cover = articleCover("/blog/alaska-cruise-ports")!;
 
 export const alaskaCruisePortsPost = {
   slug: "alaska-cruise-ports",
-  title: "Alaska Cruise Ports: Compare Routes and Shore Days",
-  seoTitle: "Alaska Cruise Ports, Routes & Shore Days",
-  description: "Compare Alaska cruise routes and shore days in Juneau, Ketchikan, Skagway and Sitka, with departure-port checks and the difference between port calls and scenic cruising.",
-  excerpt: "Separate port calls, scenic cruising and embarkation endpoints, then compare the Alaska stops and shore activities that fit your sailing.",
+  title: "Alaska Cruise Ports: Things to Do and Routes to Compare",
+  seoTitle: "Alaska Cruise Ports: Things to Do & Routes",
+  description: "Choose a glacier trip in Juneau, a Creek Street walk in Ketchikan or the train in Skagway. Compare five Alaska ports, scenic cruising and departure cities.",
+  excerpt: "Which Alaska stops suit a walk, a train ride or a whale-watching trip? Compare five shore days and see where you’ll stay on board.",
   category: "Alaska Cruises",
   published: "2026-07-27",
   publishedLabel: "July 27, 2026",
-  modified: "2026-10-07",
+  modified: "2026-12-30",
+  modifiedLabel: "Dec 30, 2026",
   author: "PortdayGuide editorial",
-  readTime: "14 min read",
+  readTime: "11 min read",
   image: cover.src,
   imageAlt: cover.alt,
   imageWidth: cover.width,
@@ -31,6 +32,7 @@ export const alaskaCruisePortsPost = {
     "cruise ship stops in Alaska",
   ],
   toc: [
+    { id: "things-to-do", label: "Five ports at a glance" },
     { id: "departure-ports", label: "Major departure ports" },
     { id: "routes", label: "Routes and itineraries" },
     { id: "inside-passage", label: "Inside Passage" },
@@ -77,46 +79,38 @@ export const alaskaCruisePortGuides = [
 
 export const alaskaCruisePortsFaq = [
   {
-    question: "What are the main Alaska cruise routes, and how do they differ?",
-    answer: "Inside Passage sailings visit Southeast Alaska ports such as Juneau, Ketchikan, and Skagway. A round-trip itinerary returns to its departure city; a cross-gulf itinerary continues to Southcentral Alaska, commonly ending in Seward or Whittier, or runs in the reverse direction. Check both endpoints and the airport transfer before comparing fares. Small-ship and Arctic itineraries are separate options with different routes and logistics.",
+    question: "Which Alaska cruise ports can I explore on foot?",
+    answer: "Downtown Ketchikan and Skagway are good choices for a walk. From Ward Cove, take the shuttle into Ketchikan first. In Sitka, check whether you land in town or at the terminal outside it.",
   },
   {
-    question: "Which departure port should I choose: Seattle, Vancouver, or San Francisco?",
-    answer: "Pick based on convenience and the kind of pre-cruise experience you want. Seattle is often the most convenient for many North American travelers and commonly routes through the Inside Passage. Vancouver pairs natural beauty with a multicultural city vibe and is a favored launch point for Inside Passage sailings. San Francisco adds historic charm and typically connects to longer Alaska routes.",
+    question: "Can I go ashore in Glacier Bay?",
+    answer: "On a large cruise ship, plan to watch the glaciers from the ship. For time on land near a glacier, look for a Juneau call with a suitable transfer to Mendenhall.",
   },
   {
-    question: "What are the can't-miss Alaska cruise ports for a first-time visitor?",
-    answer: "For a classic introduction, prioritize Juneau, Ketchikan, Skagway, and, if included, Glacier Bay National Park. Juneau offers access to Mendenhall Glacier and whale watching. Ketchikan pairs Native heritage and totem poles with rainforest. Skagway focuses on Gold Rush history and the White Pass railway. Glacier Bay offers towering glaciers and abundant marine wildlife.",
+    question: "How do I choose between Juneau and Icy Strait Point for whale watching?",
+    answer: "Compare the meeting point and full tour length at both stops. If Mendenhall Glacier is a priority, keep Juneau for the glacier and look for a boat trip at Icy Strait Point. Wildlife sightings vary.",
   },
   {
-    question: "How do maps help me plan the best Alaska cruise itinerary?",
-    answer: "Maps let you visualize routes, ports, and timing so you can match stops to your interests. An Inside Passage cruise map highlights narrow channels and viewpoints, while a broader Alaska cruise map helps compare itineraries across regions, including Gulf of Alaska routes and connections.",
-  },
-  {
-    question: "What Alaska excursions fit adventure, culture, or wildlife interests?",
-    answer: "Adventure options include glacier helicopter tours, Misty Fjords flightseeing, Kenai Fjords boat tours, and Prince William Sound kayaking. The full Harding Icefield hike near Seward takes at least six to eight hours before road transfers and is better considered with a dedicated pre- or post-cruise day. Cultural choices include totem parks, Gold Rush sites, Russian heritage, and local museums. Wildlife options include whale watching, eagle viewing, and marine-life centers; large-ship Glacier Bay visits are scenic cruising rather than a shore excursion.",
+    question: "How does a one-way Alaska cruise change my travel plans?",
+    answer: "A round trip brings you back to your departure city. On a one-way cruise ending in Seward or Whittier, price the transfer to Anchorage and check the flight time before you compare fares.",
   },
 ] as const;
 
 export const alaskaCruisePortsHtml = String.raw`
-<p><strong>Compare the actual days on each Alaska itinerary before comparing the headline fare.</strong> A Juneau or Ketchikan port call lets you arrange time ashore; a large-ship day in Glacier Bay is scenic cruising; Seward or Whittier may be the start or end of a one-way sailing, with a separate airport journey.</p>
-<p>Start with both cruise endpoints, then choose the stops that match your priorities: glaciers, wildlife, Native heritage, Gold Rush history or a flexible town day. The port guides linked below turn that route comparison into the pickup, transport and return decisions for each call.</p>
-<p><em>Route and park-access references checked October 7, 2026. Confirm the actual sailing itinerary; a port call, an embarkation endpoint, and a scenic cruising day leave different opportunities to go ashore.</em></p>
-
-<h2 id="departure-ports">Where Do Alaskan Cruises Leave From? Major Departure Ports</h2>
-<p>Alaska cruises typically embark from well-known ports in North America. If you&apos;re wondering &quot;where do Alaskan cruises leave from,&quot; the primary gateways make it easy to reach Alaska&apos;s coastlines.</p>
-<p><strong>Seattle</strong>, <strong>Vancouver</strong>, and <strong>San Francisco</strong> are among the primary departure points. Each city provides its unique pre-cruise adventures, ensuring a memorable start.</p>
+<h2 id="things-to-do">Things to do in five Alaska cruise ports</h2>
+<p>For a walk from the ship, look for a downtown berth in Ketchikan or Skagway. For a glacier visit on land, check the time in Juneau. A Glacier Bay listing on a large-ship itinerary means a day of viewing from the ship.</p>
 <ul>
-  <li>Seattle: A gateway with vibrant markets and iconic sights. Many itineraries feature Alaska cruise routes from Seattle via the Inside Passage.</li>
-  <li>Vancouver: Known for its natural beauty and multicultural flair, and a favored launch point for Inside Passage sailings.</li>
-  <li>San Francisco: Offers a blend of historic charm and modern attractions, connecting to longer Alaska cruise routes.</li>
+  <li><strong><a href="/ports/juneau">Juneau</a></strong> · Visit Mendenhall Glacier or take a whale-watching boat from Auke Bay.</li>
+  <li><strong><a href="/ports/ketchikan">Ketchikan</a></strong> · Follow the boardwalk along Creek Street. From Ward Cove, take the town shuttle first.</li>
+  <li><strong><a href="/ports/skagway">Skagway</a></strong> · Ride the White Pass train for mountain views or walk Broadway for Gold Rush history.</li>
+  <li><strong><a href="/ports/sitka">Sitka</a></strong> · Follow Lincoln Street toward the forest and carved poles at Sitka National Historical Park.</li>
+  <li><strong><a href="/ports/icy-strait-point">Icy Strait Point</a></strong> · Pair a cannery visit with a shoreline walk or reserve a whale-watching trip.</li>
 </ul>
-<p>Choosing a departure port often depends on your travel preferences and logistics. Seattle is often preferred for its proximity and convenience for many North American travelers.</p>
-<p>Each of these cities offers excellent facilities and services for cruise passengers. You can explore local attractions before setting sail, enhancing your trip experience.</p>
-<p>As you plan your Alaska cruise, consider how these departure ports can add to your journey. They are the first step in a memorable adventure across many Alaska cruise routes.</p>
+<h2 id="departure-ports">Where do Alaska cruises leave from?</h2>
+<p>Start with the first and last city on the itinerary. Seattle works well for a round trip with flights in and out of the same airport. From Vancouver, compare round trips with one-way voyages to or from Alaska. San Francisco sailings can save a flight for Bay Area travelers, but check how many days you’ll spend at sea.</p>
+<p>If your itinerary lists Anchorage, find the actual embarkation port. A ship departing from Seward or Whittier requires a ground transfer from Anchorage. Check the connection before choosing a flight.</p>
 
-<h2 id="routes">Understanding Alaska Cruise Routes and Itineraries</h2>
-<p>Alaska cruise routes offer diverse experiences for travelers. Understanding these routes helps in planning a memorable trip.</p>
+<h2 id="routes">How do Alaska cruise routes differ?</h2>
 <p><a href="https://www.travelalaska.com/explore-alaska/articles/types-cruises-alaska" target="_blank" rel="noopener noreferrer">Travel Alaska distinguishes Inside Passage and cross-gulf sailings</a>, alongside small-ship and Arctic options. The important booking question is whether your itinerary returns to its starting city or finishes at a different endpoint.</p>
 <ul>
   <li><strong>Round-trip Inside Passage:</strong> Southeast Alaska ports followed by a return to the departure city.</li>
@@ -129,69 +123,26 @@ export const alaskaCruisePortsHtml = String.raw`
 
 <h2 id="inside-passage">Inside Passage: The Heart of Alaska Cruise Destinations</h2>
 <p>The Inside Passage is a coastal corridor of islands, channels, and mountain scenery. A route map helps show the ports on your sailing; it does not guarantee calm conditions or that every ship uses the same channels.</p>
-<p>Travelers often marvel at the pristine landscapes, spotting wildlife like eagles and seals. The route is a gateway to both natural wonders and unique cultural experiences.</p>
-<p>Cruises along the Inside Passage cover several noteworthy ports. Each stop offers its own blend of history and nature.</p>
-<ul>
-  <li><strong><a href="/ports/juneau">Juneau</a></strong>: Known for Mendenhall Glacier and vibrant local culture.</li>
-  <li><strong><a href="/ports/ketchikan">Ketchikan</a></strong>: Famous for totem poles and lush rainforests.</li>
-  <li><strong><a href="/ports/skagway">Skagway</a></strong>: Offers insight into the Gold Rush era with historic sites.</li>
-</ul>
-<p>Exploring the Inside Passage allows you to uncover diverse attractions. These destinations are often tucked away in awe-inspiring environments.</p>
-<p>Each port brings its own charm and adventures. You can immerse yourself in the pristine beauty of Alaska here.</p>
+<p>Two ships can follow similar routes but offer very different days in town. When comparing sailings, circle the port where you want a timed excursion. Check its departure against the time you can actually reach the meeting point. A morning at a remote berth can leave less usable time than a shorter stop downtown.</p>
 
 <h2 id="juneau">Juneau: Alaska&apos;s Capital and Glacier Gateway</h2>
-<p>Juneau serves as the vibrant heart of Alaska and a significant cruise stop. It uniquely blends modern amenities with rugged wilderness and is among the most-visited Alaska ports.</p>
-<p>The city is famous for offering close access to the stunning Mendenhall Glacier. A visit here provides unforgettable views of ice fields and waterfalls.</p>
-<p>In addition to natural wonders, Juneau is rich in history. It has a past deeply rooted in the Gold Rush era.</p>
-<p>Visitors can explore various local museums and cultural sites. These venues provide insight into the area&apos;s dynamic heritage.</p>
-<p>Outdoor enthusiasts will find plenty to do in Juneau. The city offers hiking, whale watching, and other adventurous pursuits.</p>
-<ul>
-  <li><strong>Mendenhall Glacier</strong>: Easily accessible and mesmerizing.</li>
-  <li><strong>Downtown Juneau</strong>: Known for shops, dining, and cultural sites.</li>
-  <li><strong>Whale Watching</strong>: Best spots nearby for sighting majestic humpbacks.</li>
-</ul>
-<p>A trip to Juneau promises a mix of thrill and tranquility. Whether you&apos;re a nature lover or a history buff, it has something for everyone.</p>
+<p>For Mendenhall Glacier, check where your ride ends. <a href="https://juneaucapitaltransit.org/glacier/">Juneau Capital Transit</a> puts its nearest bus stop about 1.5 miles from the visitor center. That adds roughly three miles of walking for a round trip, before you set foot on a trail. A glacier shuttle can save that walk.</p>
+<p>For whale watching, check whether the trip includes the ride to Auke Bay. If the glacier matters just as much, compare a combined tour with separate tickets. On a short afternoon call, a waterfront walk leaves more flexibility.</p>
 <figure><img src="${portPhotoPath("juneau")}" alt="${portPhotos.juneau.alt}" loading="lazy" width="1600" height="1067"><figcaption><a href="/photo-credits#juneau">Ifly6</a></figcaption></figure>
 
 <h2 id="ketchikan">Ketchikan: Totem Poles and Rainforest Adventures</h2>
-<p>Ketchikan is famed for its rich Native American heritage. Known as the &quot;Salmon Capital of the World,&quot; this port bursts with culture and history and is a favorite among Alaska cruise ports.</p>
-<p>One of the town&apos;s standout features is its impressive collection of totem poles. These artistic creations narrate stories from the indigenous cultures.</p>
-<p>This port offers more than just cultural attractions. The lush rainforest surrounding Ketchikan invites adventurers for thrilling outdoor activities.</p>
-<p>Exploring the Tongass National Forest is a must. Trails meander through dense woods, revealing abundant wildlife and serene natural scenes.</p>
-<p>For something unique, consider a scenic flightseeing tour. Soaring over Misty Fjords National Monument offers breathtaking vistas you won&apos;t want to miss.</p>
-<ul>
-  <li><strong>Totem Bight State Park</strong>: Home to iconic totem poles.</li>
-  <li><strong>Creek Street</strong>: Historical district on wooden boardwalks.</li>
-  <li><strong>Tongass National Forest</strong>: Largest national forest in the United States.</li>
-</ul>
-<p>Ketchikan combines history, culture, and stunning natural beauty, making it a favorite stop for many travelers.</p>
+<p>Start with your dock. From a downtown berth, walk toward the Welcome Arch and turn inland for the wooden boardwalk on Creek Street. Follow the bend of the creek to see how the buildings sit on pilings above the water.</p>
+<p>From Ward Cove, check the <a href="https://wardcoveak.com/schedules/">shuttle schedule</a> and locate the return stop in town. For a visit to Totem Bight State Historical Park, arrange the ride in both directions before adding the downtown walk.</p>
 <figure><img src="${portPhotoPath("ketchikan")}" alt="${portPhotos.ketchikan.alt}" loading="lazy" width="1600" height="1067"><figcaption><a href="/photo-credits#ketchikan">ThomsonM</a></figcaption></figure>
 
 <h2 id="skagway">Skagway: Gold Rush History and Scenic Railways</h2>
-<p>Skagway transports you to the colorful days of the Gold Rush. This Alaska port is a living history lesson with its charming, well-preserved buildings and remains one of the enduring Alaska cruise destinations.</p>
-<p>Once a bustling gateway to the Klondike goldfields, Skagway offers a glimpse into the past. Stroll down Broadway Street to admire vintage architecture and historical artifacts.</p>
-<p>A highlight of Skagway is the White Pass &amp; Yukon Route Railroad. This historic railway climbs into the mountains, offering stunning panoramic views.</p>
-<p>Besides history, Skagway boasts thrilling outdoor adventures. Hiking trails abound in the surrounding wilderness, perfect for both casual walkers and dedicated adventurers.</p>
-<p>Local tours often feature scenic drives or guided treks to nearby waterfalls and valleys. Such excursions showcase Skagway&apos;s breathtaking landscapes, unparalleled in beauty.</p>
-<ul>
-  <li><strong>White Pass &amp; Yukon Route</strong>: Scenic train journeys through mountains.</li>
-  <li><strong>Klondike Gold Rush National Historical Park</strong>: Preserves the area&apos;s rich history.</li>
-  <li><strong>Broadway Street</strong>: Central hub with historic charm.</li>
-</ul>
-<p>Skagway is a captivating blend of history, adventure, and breathtaking landscapes.</p>
+<p>For the White Pass &amp; Yukon Route, check the boarding point printed on your ticket. Some trains board near the ship. Others use the depot. The railway’s <a href="https://wpyr.com/excursions/company-info/dock-info/">dock guide</a> shows where to meet.</p>
+<p>On foot, start by the depot and follow Broadway through the historic district. Turn toward the Moore Homestead to see how the settlement looked before the gold rush. This walk also works after a train ride if you have time left.</p>
 <figure><img src="${portPhotoPath("skagway")}" alt="${portPhotos.skagway.alt}" loading="lazy" width="1280" height="870"><figcaption><a href="/photo-credits#skagway">Christopher Michel</a></figcaption></figure>
 
 <h2 id="sitka">Sitka: Russian Heritage and Natural Beauty</h2>
-<p>Sitka offers a fascinating mix of cultures and natural wonders. Known for its Russian history, the town displays a unique architectural style not found elsewhere in Alaska, and it remains a captivating addition to many Alaska cruise routes.</p>
-<p>At the heart of Sitka is the Sitka National Historical Park. Visitors can explore trails adorned with Tlingit totem poles while enjoying the lush surroundings.</p>
-<p>On the cultural side, the iconic St. Michael&apos;s Cathedral is a must-visit. This structure highlights the Russian influence deeply embedded in Sitka&apos;s past.</p>
-<p>Nature enthusiasts will delight in Sitka&apos;s outdoor offerings. With the tranquil backdrop of mountains and sea, the region provides unparalleled hiking and wildlife viewing.</p>
-<p>Sitka is both a cultural and natural gem. This port promises a diverse and enriching experience for all who visit, and it&apos;s one of the memorable cruise ship stops in Alaska.</p>
-<ul>
-  <li><strong>Sitka National Historical Park</strong>: Walk among totem poles.</li>
-  <li><strong>St. Michael&apos;s Cathedral</strong>: Explore Russian roots.</li>
-  <li><strong>Trails and Wildlife Viewing</strong>: Connect with nature.</li>
-</ul>
+<p>From Sitka Sound Cruise Terminal, take the <a href="https://visitsitka.org/learn/faqs">shuttle into town</a> and find the return line near Harrigan Centennial Hall. If you arrive by tender, confirm your landing before starting the walk.</p>
+<p>Walk along Lincoln Street to Sitka National Historical Park for the Totem Trail. Look for the carved figures in the forest and the openings onto the water. For a shorter outing, stay downtown around St. Michael’s Cathedral.</p>
 <figure><img src="${portPhotoPath("sitka")}" alt="${portPhotos.sitka.alt}" loading="lazy" width="1600" height="1071"><figcaption><a href="/photo-credits#sitka">Gillfoto</a></figcaption></figure>
 
 <h2 id="glacier-bay">Glacier Bay National Park: Majestic Glaciers and Wildlife</h2>
@@ -272,19 +223,4 @@ export const alaskaCruisePortsHtml = String.raw`
 <h2 id="conclusion">Choose the route, then plan the individual shore days</h2>
 <p>Before paying a deposit, compare the complete trip from your arrival airport to your return flight. Once the sailing is chosen, use the individual port guides for berth-specific transport, excursion pickup and your return deadline. Keep scenic cruising and a separate pre- or post-cruise stay distinct from the hours available during a port call.</p>
 
-<h2 id="faq">Q&amp;A</h2>
-<h3>What are the main Alaska cruise routes, and how do they differ?</h3>
-<p>Inside Passage sailings visit Southeast Alaska ports such as Juneau, Ketchikan, and Skagway. A round-trip itinerary returns to its departure city; a cross-gulf itinerary continues to Southcentral Alaska, commonly ending in Seward or Whittier, or runs in the reverse direction. Check both endpoints and the airport transfer before comparing fares. Small-ship and Arctic itineraries are separate options with different routes and logistics.</p>
-<h3>Which departure port should I choose: Seattle, Vancouver, or San Francisco?</h3>
-<p>Pick based on convenience and the kind of pre-cruise experience you want. Seattle is often the most convenient for many North American travelers and commonly routes through the Inside Passage. Vancouver pairs natural beauty with a multicultural city vibe and is a favored launch point for Inside Passage sailings. San Francisco adds historic charm and typically connects to longer Alaska routes. All three offer strong passenger facilities and worthwhile pre-cruise sightseeing.</p>
-<h3>I&apos;m a first-time visitor—what are the “can&apos;t-miss” Alaska cruise ports?</h3>
-<p>For a classic introduction, prioritize Juneau, Ketchikan, Skagway, and, if included, Glacier Bay National Park. Juneau delivers easy access to Mendenhall Glacier and top-tier whale watching. Ketchikan pairs Native heritage and totem poles with lush rainforest and the Tongass National Forest. Skagway immerses you in Gold Rush history with the White Pass &amp; Yukon Route railroad. Glacier Bay National Park, a UNESCO site, offers towering glaciers and abundant marine wildlife for an unforgettable scenic day.</p>
-<h3>How do maps help me plan the best Alaska cruise itinerary?</h3>
-<p>Maps let you visualize routes, ports, and timing so you can match stops to your interests. An Inside Passage cruise map highlights narrow channels, scenic narrows, and viewpoints along the corridor. A broader Alaska cruise map helps compare itineraries across regions, including Gulf of Alaska routes and connections. Using both together clarifies where you&apos;ll sail, which ports you&apos;ll visit, and how to sequence excursions for a smoother, more intentional trip.</p>
-<h3>What excursions fit different interests (adventure, culture, wildlife), and where can I find them?</h3>
-<ul>
-  <li>Adventure: Helicopter tours over glaciers (various ports), Misty Fjords flightseeing (Ketchikan), Kenai Fjords boat tours (Seward), kayaking in Prince William Sound (Whittier). The full Harding Icefield hike needs at least six to eight hours before road transfers, so consider a dedicated pre- or post-cruise day.</li>
-  <li>Culture and history: Totem Bight State Park and Creek Street (Ketchikan), Klondike Gold Rush sites and Broadway Street (Skagway), Sitka National Historical Park and St. Michael&apos;s Cathedral (Sitka), museums in Juneau and the Sheldon Museum in Haines.</li>
-  <li>Wildlife: Whale watching excursions in Juneau and Icy Strait Point, wildlife viewing from the ship in Glacier Bay, eagles at the Chilkat Bald Eagle Preserve (Haines), and marine life at the Alaska SeaLife Center (Seward). Sightings vary.<br>Match ports to your priorities to build a balanced mix of activities across your route.</li>
-</ul>
 `;

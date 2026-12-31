@@ -23,7 +23,8 @@ export function TokyoYokohamaTransferArticle({ guide, hub }: { guide: PortIntent
   return <div className={styles.guide} data-transfer-guide="tokyo-to-yokohama-embarkation">
     <section className={styles.answer} aria-labelledby="tokyo-transfer-answer">
       <h2 id="tokyo-transfer-answer">{guide.quickAnswerHeading}</h2>
-      <YokohamaRouteMap directions={guide.quickAnswer} />
+      <p>{guide.quickAnswer}</p>
+      <YokohamaRouteMap directions="Take a local train toward Motomachi-Chukagai. Get off at the stop for your pier." />
       <p className={styles.sourceNote}>Selected stops only. Times are approximate and exclude waiting and transfers. <a href="https://www.mm21railway.co.jp/global/english/info/pdf/map.pdf" target="_blank" rel="noopener noreferrer">Rail map</a> · <a href="https://www.city.yokohama.lg.jp/kanko-bunka/minato/kyakusen/terminal.html" target="_blank" rel="noopener noreferrer">Pier exits</a> · <a href={accessUrl} target="_blank" rel="noopener noreferrer">Train times</a></p>
       <div className={styles.quickLinks}>
         <a href="#tokyo-starting-station"><TravelIcon name="train" />Other Tokyo stations</a>
