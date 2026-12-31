@@ -83,7 +83,7 @@ async function boundedText(response) {
 async function get(url, accept) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const response = await fetch(url, { method: "GET", credentials: "omit", redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { Accept: accept } });
+      const response = await fetch(url, { method: "GET", credentials: "omit", redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { "X-PDG-Test": "1", "User-Agent": "PDG-QA/1.0", Accept: accept } });
       if (attempt === 1 && [429, 502, 503, 504].includes(response.status)) { await response.body?.cancel(); continue; }
       const body = response.status === 200 ? await boundedText(response) : "";
       if (response.status !== 200) await response.body?.cancel();

@@ -18,7 +18,7 @@ const event = { type: "click", page: "/ports/roatan/west-bay-beach-from-cruise-p
 const context = { deploy: { context: "production" } };
 const endpoint = "https://portdayguide.com/.netlify/functions/affiliate-click";
 function request(body = event, headers = {}, url = endpoint) {
-  return new Request(url, { method: "POST", headers: { origin: "https://portdayguide.com", "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+  return new Request(url, { method: "POST", headers: { origin: "https://portdayguide.com", "content-type": "application/json", "user-agent": "Mozilla/5.0", ...headers }, body: JSON.stringify(body) });
 }
 
 test("recognizes attributed product/destination links without rewriting their tracking", () => {

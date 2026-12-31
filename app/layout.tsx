@@ -1,3 +1,4 @@
+import { guardSource } from "@/lib/pdg/guard.mjs";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { siteUrl } from "@/lib/seo";
@@ -67,6 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en-US">
       <head>
+        <script id="pdg-internal-guard" dangerouslySetInnerHTML={{ __html: guardSource }} />
         <meta name="p:domain_verify" content="e7dc439bf37e11511c191ae223dc97e8" />
         <link rel="dns-prefetch" href="https://www.openstreetmap.org" />
       </head>
