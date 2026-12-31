@@ -56,7 +56,7 @@ async function inspect(target, config) {
       const response = await fetch(url, {
         method: "GET", credentials: "omit", redirect: "manual",
         signal: AbortSignal.timeout(TIMEOUT_MS),
-        headers: { Accept: target.kind === "products" ? "application/json" : target.kind === "page" ? "text/html" : "*/*" },
+        headers: { "X-PDG-Test": "1", "User-Agent": "PDG-QA/1.0", Accept: target.kind === "products" ? "application/json" : target.kind === "page" ? "text/html" : "*/*" },
       });
       if (attempt === 1 && [429, 502, 503, 504].includes(response.status)) {
         const retry = response.headers.get("retry-after");

@@ -49,7 +49,7 @@ test("arrival/completion deduplicate across rerenders, route revisits and source
   assert.equal(send(completion), false);
   assert.equal(requests.length, 4);
   assert.equal(JSON.parse(requests[1].body).source, "pinterest");
-  assert.ok(requests.every(request => !request.body.includes("private") && request.credentials === "omit" && request.referrerPolicy === "origin"));
+  assert.ok(requests.every(request => !request.body.includes("private") && request.credentials === "same-origin" && request.redirect === "error" && request.referrerPolicy === "origin"));
   // A new document is a new observation, never a unique person/session.
   assert.equal(browser().send(arrival), true);
 });
@@ -99,7 +99,7 @@ test("the existing production handler stores only validated planning dimensions 
   const records = new Map();
   const handler = createHandler(() => ({ async setJSON(key, value) { records.set(key, value); } }));
   const request = (event, headers = {}, host = "portdayguide.com") => new Request(`https://${host}/.netlify/functions/affiliate-click`, {
-    method: "POST", headers: { origin: "https://portdayguide.com", "content-type": "application/json", ...headers }, body: JSON.stringify(event),
+    method: "POST", headers: { origin: "https://portdayguide.com", "content-type": "application/json", "user-agent": "Mozilla/5.0", ...headers }, body: JSON.stringify(event),
   });
   for (const event of [arrival, completion]) {
     assert.equal((await handler(request({ ...event, ship: "private", amount: 100 }), context)).status, 204);

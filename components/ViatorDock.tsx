@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { readAffiliateHref } from "@/lib/pdg/exclude.mjs";
 import { parsePartnerUrl, PARTNER_ID } from "@/lib/viator-links.mjs";
 import styles from "./ViatorDock.module.css";
 
@@ -19,7 +20,8 @@ function readSuggestion(main: HTMLElement): Suggestion | null {
   for (const card of main.querySelectorAll<HTMLElement>(listings)) {
     const link = card.querySelector<HTMLAnchorElement>('a[rel~="sponsored"][href]');
     const code = card.dataset.affiliateProduct || link?.dataset.affiliateProduct;
-    const url = parsePartnerUrl(link?.href);
+    const resolvedHref = readAffiliateHref(link);
+    const url = parsePartnerUrl(resolvedHref);
     const title = card.querySelector("h3,h4")?.textContent.trim();
     const image = card.querySelector("img")?.src;
     if (!link || !title || !image || !code || !url || url.searchParams.get("pid") !== PARTNER_ID ||
@@ -28,7 +30,7 @@ function readSuggestion(main: HTMLElement): Suggestion | null {
     const note = card.querySelector("[data-status]")?.textContent.trim() ||
       (code === "60559P97" ? "Confirm your pier, hotel and luggage capacity." :
         "Check the meeting point and timing for your sailing.");
-    return { title, href: link.href, code, image, note };
+    return { title, href: resolvedHref, code, image, note };
   }
   if (main.querySelector("#deals .viator-card-skeleton")) return { anchor: "#deals" };
   if (main.querySelector("#top-things .activity-match-skeleton")) return { anchor: "#top-things" };

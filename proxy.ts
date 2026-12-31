@@ -1,3 +1,4 @@
+import { REVIEW, reviewRequest } from "@/lib/pdg/exclude.mjs";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
@@ -28,7 +29,15 @@ export function proxy(request: NextRequest) {
     canonical.port = "";
     return secure(NextResponse.redirect(canonical, 308));
   }
-  return secure(NextResponse.next());
+  const response = NextResponse.next();
+  // A tagged document request must also suppress later client-side events
+  // and partner navigation, even when its custom headers are not forwarded.
+  if (hostname === "portdayguide.com" && request.method === "GET" &&
+      request.headers.get("accept")?.includes("text/html") && reviewRequest(request.headers)) {
+    response.cookies.set(REVIEW, "1", { path: "/", secure: true, sameSite: "lax" });
+    response.headers.set("Cache-Control", "private, no-store");
+  }
+  return secure(response);
 }
 
 export const config = {

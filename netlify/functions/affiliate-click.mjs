@@ -1,3 +1,4 @@
+import { excludedRequest, flaggedEvent } from "../../lib/pdg/exclude.mjs";
 import { getStore } from "@netlify/blobs";
 import { AFFILIATE_STORE } from "../../lib/affiliate-events.mjs";
 import { validateMeasurementEvent } from "../../lib/planning-events.mjs";
@@ -9,9 +10,10 @@ const response = status => new Response(null, { status, headers });
 export function createHandler(openStore = getStore) {
   return async (request, context) => {
     if (request.method !== "POST") return response(405);
-    if (context?.deploy?.context !== "production") return response(204);
-    if (new URL(request.url).hostname !== "portdayguide.com" || request.headers.get("origin") !== "https://portdayguide.com") return response(403);
-    if (request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1") return response(204);
+    if (context?.deploy?.context !== "production" || context.deploy.published === false) return response(204);
+    if (new URL(request.url).origin !== "https://portdayguide.com" || request.headers.get("origin") !== "https://portdayguide.com" ||
+        (request.headers.has("sec-fetch-site") && request.headers.get("sec-fetch-site") !== "same-origin")) return response(403);
+    if (!request.headers.get("user-agent") || excludedRequest(request.headers, request.url)) return response(204);
     if (!request.headers.get("content-type")?.startsWith("application/json")) return response(415);
     if (Number(request.headers.get("content-length")) > 2048) return response(413);
     let payload;
@@ -27,7 +29,9 @@ export function createHandler(openStore = getStore) {
         if (length > 2048) { await reader.cancel(); return response(413); }
         chunks.push(value);
       }
-      payload = validateMeasurementEvent(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+      const event = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+      if (flaggedEvent(event)) return response(204);
+      payload = validateMeasurementEvent(event);
     } catch { return response(400); }
     if (!payload) return response(400);
     try {

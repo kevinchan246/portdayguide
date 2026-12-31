@@ -1,5 +1,10 @@
 # PortdayGuide operating instructions
 
+## Operator and automated traffic
+
+Use an isolated browser in review mode before visiting production. Start at `/.netlify/functions/pdg-control`, enable review and verify the badge. For an automated first entry attach `#pdg-qa` before navigation, or bootstrap the browser with the first-party review flag. Send `X-PDG-Test: 1` and `User-Agent: PDG-QA/1.0` on programmatic site checks. Do not follow, fetch, or click through to paid or sponsored destinations. Use the local link inspector. If the guard is missing, stop browser checks and use offline fixtures. Only real audience links should be shared. Never share marked test URLs. Do not classify users by a ChatGPT referrer or UTM tag.
+
+
 ## Current operating plan — December 30, 2026
 
 The owner authorized ongoing site improvements, verified production releases and recurring Pinterest publication without item-by-item approval. This section supersedes the earlier trial dates, cadence, publication limits, screenshot holds and read-only reporting instructions. Retain the source, privacy, testing and account safeguards below.
