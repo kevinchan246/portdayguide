@@ -1,3 +1,4 @@
+import { GuidePhotoTip } from "./GuidePhotoTips";
 import Link from "next/link";
 import type { PortIntentGuide } from "@/lib/port-intent-guides";
 import { IntentViatorCards } from "./IntentViatorCards";
@@ -33,6 +34,8 @@ export function TokyoYokohamaTransferArticle({ guide, hub }: { guide: PortIntent
       </div>
       <p className={styles.scope}>Ending your cruise here? See <Link href="/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo">Yokohama cruise port to Tokyo hotels</Link>. Already arriving by ship for a shore visit? See the <Link href={nearbyGuide}>near-terminal Yokohama walking guide</Link>. For Haneda or Narita departures, use an airport route instead.</p>
     </section>
+
+    <GuidePhotoTip id="shinko-sign" />
 
     <aside className={styles.daikoku} aria-labelledby="daikoku-arrival">
       <TravelIcon name="taxi" />

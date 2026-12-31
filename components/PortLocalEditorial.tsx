@@ -4,7 +4,7 @@ import { ItineraryOffer } from "@/components/ItineraryOffer";
 import { PortEditorialPhotos } from "./PortEditorialPhotos";
 import { PortTravelerPulse } from "./PortTravelerPulse";
 import styles from "./PortLocalEditorial.module.css";
-import { DestinationOverview, DestinationTransport, DestinationItineraries, DestinationTips, ItineraryDisclosure } from "./PortDestinationEditorial";
+import { DestinationOverview, DestinationTransport, DestinationItineraries, ItineraryDisclosure } from "./PortDestinationEditorial";
 
 export function LocalOverview({ slug, answer }: { slug: string; answer: string }) {
   if (slug === "cozumel" || slug === "juneau") return <DestinationOverview slug={slug} answer={answer} />;
@@ -105,13 +105,5 @@ export function LocalItineraries({ slug }: { slug: string }) {
     <p><strong>Example return window</strong> · 30 minutes for the ride plus a 120-minute return margin. Leave earlier if conditions or your ship’s last tender deadline require it. Use the last tender time, even when the ship departs later.</p>
     <p>For the beach route, use the <Link href="/ports/grand-cayman/seven-mile-beach-from-port">Seven Mile Beach from the cruise port guide</Link> to choose a specific destination before arranging transport.</p>
     <PortEditorialPhotos slug={slug} photoSlug="seven-mile-beach-north" />
-  </section>;
-}
-
-export function LocalTips({ slug }: { slug: string }) {
-  if (slug === "cozumel" || slug === "juneau") return <DestinationTips slug={slug} />;
-  return <section id="local-tips" className={`section ${styles.copy}`}>
-    <h2>{slug === "nassau" ? "Pack for a walk, even if you plan to swim" : "Keep the return details with you ashore"}</h2>
-    {slug === "nassau" ? <p>Bring walking shoes for uneven downtown surfaces, water and sun protection. Keep valuables dry if you choose the beach, and save a map of the port entrance offline. Ask about admission and any requested service fee before accepting a tour or service. Check current opening hours before using an indoor stop as your rain plan.</p> : <p>Save the tender-terminal name, ship time, last-tender time and operator contact details on your phone, with a backup accessible if the battery runs out. Check the fare currency before paying. For a water outing, confirm boarding assistance, swimming expectations and conditions with the operator. A beach photograph illustrates the setting; it cannot verify today’s sand access, sea state or facilities.</p>}
   </section>;
 }

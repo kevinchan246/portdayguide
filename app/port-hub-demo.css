@@ -487,3 +487,20 @@
   .port-guide-page .activity-editorial { padding: 18px; }
   .port-guide-page .combined-excursion-footer { gap: 6px; padding: 10px 18px 18px; }
 }
+
+/* Keep the street view alongside the route and its numbered stops. */
+.port-guide-page .shore-walk:has([data-guide-photo]) {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "title landmark" "stops landmark" "copy landmark";
+  gap: 20px clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.port-guide-page .shore-walk:has([data-guide-photo]) > h3 { align-self: end; }
+.port-guide-page .shore-walk:has([data-guide-photo]) > p { align-self: start; }
+@media (max-width: 800px) {
+  .port-guide-page .shore-walk:has([data-guide-photo]) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "stops" "landmark" "copy";
+    gap: 16px;
+  }
+}

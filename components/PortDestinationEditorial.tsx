@@ -111,10 +111,3 @@ export function DestinationItineraries({ slug }: Destination) {
     </>}
   </section>;
 }
-
-export function DestinationTips({ slug }: Destination) {
-  return <section id="local-tips" className={`section ${styles.copy}`}>
-    <h2>{slug === "cozumel" ? "Cozumel cruise port tips before you go" : "Juneau: carry a weather-ready day bag"}</h2>
-    {slug === "cozumel" ? <p>Save the terminal name, return entrance, tickets and pickup instructions offline. Confirm the fare currency before paying; when using a card or bank ATM, understand the conversion offered before accepting it. Pack sun protection, water and dry storage for a beach outing. Check current admission and opening hours rather than treating old photographs or reviews as a current price list.</p> : <p>Bring a waterproof outer layer, warm layers and footwear suitable for wet paths. Keep the operator’s contact, pickup details and ship time accessible without mobile service. Check boat facilities and boarding assistance before booking. For a downtown backup, verify opening hours on the day; do not rely on an indoor attraction being open simply because ships are in port.</p>}
-  </section>;
-}

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { localGuideEdition, portContentUpdate } from "@/lib/local-guide-editions";
-import { LocalOverview, LocalTransport, LocalItineraries, LocalTips } from "@/components/PortLocalEditorial";
+import { GuideTips, GuidePhotoTip } from "@/components/GuidePhotoTips";
+import { LocalOverview, LocalTransport, LocalItineraries } from "@/components/PortLocalEditorial";
 import { PortHeroImage } from "@/components/PortHeroImage";
 import { PortEditorialPhotos } from "@/components/PortEditorialPhotos";
 import { PortScenicPhoto } from "@/components/PortScenicPhoto";
@@ -68,16 +69,6 @@ function marketFit(region: PortRegion) {
     case "Caribbean & Bahamas":
     case "Mexican Pacific": return { label: "Americas port-day fit", items: ["Snorkel or water experience", "Private driver or island tour", "All-inclusive beach day"], transportCta: "Compare port transfers", experienceCta: "Browse water & beach experiences", transportQuery: "cruise port private transfer", experienceQuery: "snorkeling all inclusive beach shore excursion" };
   }
-}
-
-function localHacks(region: string, slug: string) {
-  if (slug === "barcelona") return [
-    "For a sweet break near the cathedral, turn onto Carrer de Petritxol. Order a suís, thick hot chocolate topped with whipped cream.",
-    "Near the basilica, walk along Avinguda de Gaudí for lunch. Look back down the avenue for a view of the spires.",
-    "Photograph the Cruise Bus return stop when you get off. Keep your terminal letter handy for the ride back along Moll Adossat.",
-  ];
-  if (region === "Asia") return ["Save the terminal name and address in the local language before leaving Wi-Fi.", "Choose local currency when paying by card or using an ATM.", "For taxis or ride-hailing, match the plate and use the terminal’s official pickup zone."];
-  return ["Confirm the fare at the taxi stand before setting off.", "Choose local currency when paying by card or using an ATM.", "Save tickets and your terminal address offline."];
 }
 
 export function generateStaticParams() {
@@ -222,6 +213,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
           {visit.stops.map(stop => <li key={stop}>{stop}</li>)}
         </ol>
         <p>{visit.walk}</p>
+        {profile.slug === "barcelona" && <GuidePhotoTip id="gothic-bridge" />}
       </div>}
     </section>
 
@@ -294,12 +286,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
       <PortTimeline portSlug={profile.slug} name={profile.name} sight={profile.highlights[0]}
         transfer={profile.transfer} buffer={profile.buffer} />}
 
-    {edition ? <LocalTips slug={profile.slug} /> : <section className="section local-hacks" id="local-tips">
-      <div className="section-heading compact"><h2>{profile.name} cruise port tips</h2></div>
-      <div className="hack-grid">{localHacks(profile.region, profile.slug).map((hack, index) =>
-        <article key={hack}><span>{String(index + 1).padStart(2, "0")}</span><p>{hack}</p></article>)}
-      </div>
-    </section>}
+    <GuideTips profile={profile} />
 
     {profile.region === "Alaska & Pacific Northwest" && <section className="section region-pillar-promo" aria-labelledby="alaska-pillar-title">
       <div className="section-heading compact"><h2 id="alaska-pillar-title">Compare this stop with the top Alaska cruise ports.</h2><p>See the main routes, departure cities, and port-by-port highlights before choosing how this day fits the wider itinerary.</p></div>

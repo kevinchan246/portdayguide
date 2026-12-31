@@ -207,3 +207,32 @@ test("article discovery image links show the target page's own cover throughout 
   assert.ok(checked, "Rendered content discovery must include image links");
   t.diagnostic(`Checked ${directoryPaths.length} directory articles and ${checked} discovery image links across ${pages.length} sitemap pages.`);
 });
+
+test("port tips use unique, credited, lazy-loaded photos with dimensions and clear alternatives", async (t) => {
+  const { content } = await contentInventory();
+  const credits = await documentAt("/photo-credits");
+  const seen = new Set(content.map(page => page.source));
+  const photos = [];
+  for (const { document, path, cover } of content) {
+    if (cover.kind === "port") {
+      assert.ok(document.querySelector("#local-tips figure[data-guide-photo]"), path);
+    }
+    for (const figure of document.querySelectorAll("figure[data-guide-photo]")) {
+      const image = figure.querySelector("img");
+      const src = image?.getAttribute("src");
+      assert.equal(src, "/media/tips/" + figure.getAttribute("data-guide-photo") + ".webp", path);
+      assert.ok(image.getAttribute("alt")?.trim(), src);
+      assert.equal(image.getAttribute("loading"), "lazy", src);
+      assert.ok(+image.getAttribute("width") > 0 && +image.getAttribute("height") > 0, src);
+      const href = figure.querySelector("a[href]")?.getAttribute("href");
+      assert.equal(href, "/photo-credits#tip-" + figure.getAttribute("data-guide-photo"), path);
+      const original = creditSource(href, credits, path);
+      assert.ok(!seen.has(original), "Photo already used as a cover or tip: " + original);
+      seen.add(original);
+      photos.push(src);
+    }
+  }
+  const hashes = await mapConcurrent(photos, imageHash);
+  assert.equal(new Set(hashes).size, photos.length);
+  t.diagnostic("Checked " + photos.length + " in-article photographs.");
+});
