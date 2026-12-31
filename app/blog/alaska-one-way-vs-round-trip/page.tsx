@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
 import { LocalPhotoImage } from "@/components/LocalPhotoImage";
 import { PlanningArticleCards } from "@/components/PlanningArticleCards";
@@ -55,6 +56,7 @@ export default function AlaskaRouteDecisionPage() {
 
       <h2>Test the last day before buying the return flight</h2>
       <p><a href="https://www.anchorage.net/plan-your-trip/transportation/cruise-transfers/how-do-i-get-between-anchorage-and-my-cruise-ship/" target="_blank" rel="noopener noreferrer">Visit Anchorage</a> places Whittier roughly 60 miles and 1½ hours by road from Anchorage, versus about 120 miles and three hours for Seward. These are approximate road references. They exclude the time to leave the ship, collect bags, locate the vehicle and complete airport procedures.</p>
+      <StoryPhoto id="whittier-tunnel" />
       <p>Ask your cruise line for its earliest recommended flight for that sailing, then ask the transfer operator whether its specific departure and airport drop-off support that flight. Use the more restrictive requirement and leave room for disruption. A morning ship arrival is not a promise that you will be in a vehicle at that time. If the only workable flight requires an overnight stay, include the room, meals, baggage storage and another transfer now.</p>
       <h3>The evening-train trap</h3>
       <p>The <a href={rail} target="_blank" rel="noopener noreferrer">Alaska Railroad&apos;s published schedule</a>, checked October 8, lists Glacier Discovery leaving Whittier at 6:45 p.m. and reaching Anchorage at 9 p.m.; Coastal Classic leaves Seward at 6 p.m. and reaches Anchorage at 10:15 p.m. These are Anchorage station arrivals, not airport drop-offs. Neither timetable supports an afternoon flight on the same day.</p>

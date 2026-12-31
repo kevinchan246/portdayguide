@@ -34,14 +34,13 @@ export function guideReadMinutes(profile: PortProfile) {
   return profile.transfer >= 65 ? 10 : profile.transfer >= 45 ? 9 : 8;
 }
 
-export function highlightPlanningNote(profile: PortProfile, index: number) {
-  const notes = [
-    `Treat ${profile.highlights[index]} as the main experience rather than the first item in a long checklist. Confirm current admission, meeting-point, and transport details before the port day.`,
-    `${profile.highlights[index]} can be a second anchor only when it sits on a practical route from your confirmed terminal. Drop it if the outbound trip runs late.`,
-    `Compare a guided option with an independent visit to ${profile.highlights[index]}. The right choice depends on the live schedule, pickup point, walking demands, and cancellation terms.`,
-    `Keep ${profile.highlights[index]} as an alternative, not an automatic extra stop. It should replace another block if reaching it would weaken the return plan.`,
-  ];
-  return notes[index] || notes[3];
+export function highlightPlanningNote(index: number) {
+  return [
+    "Check entry times and the meeting point before you book.",
+    "Leave this stop flexible if your ship arrives late.",
+    "Check the walking distance and the full return route.",
+    "Swap this into your day if your first choice falls through.",
+  ][index];
 }
 
 export const mapCredit = {

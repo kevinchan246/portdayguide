@@ -677,3 +677,57 @@ test("cold workers share one deploy-scoped refresh, respect cooldowns and recove
   assert.equal(requests, 3);
   assert.ok((await transport.sharedDirectory("production", read, () => { throw Error("offline"); })).items.cozumel);
 });
+
+test("timed stops reuse direct matches, skip conflicting locations and keep each original partner URL", async () => {
+  const profilesBySlug = {
+    cozumel: { name: "Cozumel", country: "Mexico", highlights: ["San Miguel"] },
+    "george-town-grand-cayman": { name: "Grand Cayman", country: "Cayman Islands", highlights: ["Seven Mile Beach"] },
+  };
+  const imports = {
+    "@/lib/viator-transport": { ...transport, sharedDirectory: (_, load) => load() },
+    "@/lib/viator-links.mjs": links, "@/lib/shorepath": { profilesBySlug },
+    "@/lib/port-intent-guides": { portIntentGuides: [] },
+    "@/lib/roatan-products": {}, "@/lib/cozumel-transport": {}, "@/lib/tokyo-yokohama-transfer": {},
+  };
+  const exports = {};
+  let searches = 0;
+  const source = await readFile(new URL("../app/api/viator/products/route.ts", import.meta.url), "utf8");
+  runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
+    exports, require: name => imports[name], URL, Response, console,
+    process: { env: { VIATOR_API_KEY: "test-only", VIATOR_API_ROOT: "https://api.sandbox.viator.com/partner" } },
+    fetch: async value => {
+      const url = new URL(value);
+      if (url.pathname.endsWith("/destinations")) return Response.json({ destinations: [
+        { destinationId: 1, name: "Cozumel" }, { destinationId: 2, name: "Grand Cayman" },
+      ] });
+      if (url.pathname.endsWith("/products/search")) return Response.json({ products: [] });
+      assert.ok(url.pathname.endsWith("/search/freetext"));
+      searches++;
+      const campaign = url.searchParams.get("campaign-value");
+      const card = (code, title, minutes) => ({
+        productCode: code, title, pricingPackageType: "UNIT", duration: { fixedDurationInMinutes: minutes },
+        images: [{ variants: [{ width: 720, height: 480, url: "https://example.com/tour.jpg" }] }],
+        productUrl: `https://www.viator.com/tours/Test/Walk/d1-${code}?pid=P00311056&campaign=${campaign}`,
+        pricing: { currency: "USD", summary: { fromPrice: 50 } },
+      });
+      return Response.json({ products: { results: campaign.endsWith("cozumel") ? [
+        card("1P1", "San Miguel glass bottom boat", 90), card("1P2", "San Miguel food walk", 210),
+        card("1P3", "San Miguel downtown walk", 80), card("1P4", "San Miguel market walk", 80),
+      ] : [card("2P1", "Seven Mile Beach from Negril", 120), card("2P2", "Seven Mile Beach Grand Cayman", 150)] } });
+    },
+  });
+  const get = async slug => {
+    const response = await exports.GET(new Request(`https://example.com/api/viator/products?port=${slug}`));
+    assert.equal(response.status, 200);
+    return (await response.json()).recommendations[0];
+  };
+  const town = await get("cozumel");
+  assert.equal(town.product.productCode, "1P2");
+  assert.equal(town.itineraryAlternatives.length, 1);
+  assert.equal(town.itineraryAlternatives[0].duration, "1 hr 20 min");
+  assert.equal(town.itineraryAlternatives[0].productUrl, "https://www.viator.com/tours/Test/Walk/d1-1P3?pid=P00311056&campaign=portdayguide-cozumel");
+  const beach = await get("george-town-grand-cayman");
+  assert.equal(beach.product.productCode, "2P2");
+  assert.equal(beach.itineraryAlternatives, undefined);
+  assert.equal(searches, 2);
+});

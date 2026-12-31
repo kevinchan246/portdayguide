@@ -4,8 +4,8 @@
   "description": "Cruise port guides, return-time guidance, and live shore excursions.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fffdf8",
-  "theme_color": "#082d4c",
+  "background_color": "#fcfaf5",
+  "theme_color": "#14294c",
   "icons": [
     {
       "src": "/icon-192.png",

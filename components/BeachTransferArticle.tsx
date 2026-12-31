@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { PortIntentGuide } from "@/lib/port-intent-guides";
 import { IntentViatorCards } from "./IntentViatorCards";
-import { PortEditorialPhotos } from "./PortEditorialPhotos";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import { WestBayBookingLink } from "./IntentBookingLinks";
 import styles from "./PortLocalEditorial.module.css";
 import jumpStyles from "./IntentBookingLinks.module.css";
@@ -20,11 +20,12 @@ export function BeachTransferArticle({ guide }: { guide: PortIntentGuide }) {
         <div><h3>Coxen Hole: confirm the Town Center pickup</h3><p>Give the driver your ship name and the Coxen Hole terminal, then use the meeting instructions supplied for that booking. The shorter quoted road trip does not include walking off the ship, finding the guide or waiting for other passengers.</p></div>
         <div><h3>Mahogany Bay / Isla Tropicale: check the meeting walk</h3><p>Ask whether your provider meets inside the cruise complex or beyond its exit, and how much walking that involves. If stairs, slopes or vehicle steps are a concern, settle the access arrangements before paying for a beach pass.</p></div>
       </div>
-      <p>Discover Roatán quotes approximately 20 minutes from Coxen Hole and 30 minutes from Mahogany Bay for its West Bay excursion. These are operator estimates for the road leg, not promised ship-to-beach times. Compare the <Link href="/ports/roatan/mahogany-bay-vs-coxen-hole">two cruise terminals</Link> if your documents use an unfamiliar name.</p>
+      <p><a href="https://discoverroatan.net/west-bay-beach-excursion/" target="_blank" rel="noopener noreferrer">Discover Roatán’s driving estimates</a> apply to its own West Bay stop. Confirm your resort entrance and return pickup time. Compare the <Link href="/ports/roatan/mahogany-bay-vs-coxen-hole">two cruise terminals</Link> if your documents use an unfamiliar name.</p>
       <WestBayBookingLink />
     </section>
     <Copy section={guide.sections[0]} />
     <Copy section={guide.sections[1]} />
+    <StoryPhoto id="west-bay-infinity-bay" />
     <section className="intent-copy-section" data-booking-checklist="west-bay">
       <h2 id="west-bay-booking-checks" tabIndex={-1} className={jumpStyles.target}>What should be written in a West Bay booking?</h2>
       <p>Compare the complete beach day, not just the transfer price. A low fare can become a different purchase once a chair, facilities and the journey back are added. Before choosing a taxi, retained driver or resort package, get these details in the confirmation:</p>
@@ -58,11 +59,11 @@ export function BeachTransferArticle({ guide }: { guide: PortIntentGuide }) {
       <p>Send the access name to everyone in the group and keep a map pin for the road pickup. Avoid asking a driver simply for the “best part” without explaining your needs. A scenic drop-off and a convenient return pickup are separate things to confirm.</p>
     </section>
     <Copy section={guide.sections[0]} />
-    <PortEditorialPhotos slug="george-town-grand-cayman" photoSlug="seven-mile-beach-north" />
+    <StoryPhoto id="seven-mile-beach-resorts" />
     <Copy section={guide.sections[1]} />
     <section className="intent-copy-section">
       <h2>What does the lower bus fare leave you to arrange?</h2>
-      <p>Routes 1 and 2 serve the Seven Mile Beach / West Bay corridor; the tourism department lists fares starting at CI$2.50. That starting fare is not a private transfer quote or a guaranteed price to every stop. Confirm your destination, fare currency and return direction with the driver.</p>
+      <p>At the <a href="https://www.caymantransport.ky/transportation-services/bus-depot" target="_blank" rel="noopener noreferrer">Edward Street depot</a>, confirm the fare to your stop. The <a href="https://www.visitcaymanislands.com/planning/getting-around" target="_blank" rel="noopener noreferrer">tourism department</a> lists public bus fares starting at CI$2.50. You can pay in Cayman Islands or US dollars. Ask which currency the driver is quoting.</p>
       <p>With a taxi, agree on the fare and the pickup method before the outbound trip ends. With a bundled beach transfer, check the facility package and fixed return. Keep funds for an alternative ride whichever option you choose; a budget plan still needs a workable way back to George Town.</p>
     </section>
     {booking}

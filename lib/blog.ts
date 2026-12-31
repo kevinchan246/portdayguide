@@ -239,6 +239,7 @@ export const mcoToPortCanaveralHtml = String.raw`
 
 <h2 id="cruise-line-transfer">Option 5: Cruise Line Transfers</h2>
 <p>Many cruise lines sell airport-to-port transportation for eligible passengers. The main benefit is simplicity: the transfer is tied to the cruise line's operating process instead of being a separate ground booking.</p>
+<!-- photo:canaveral-terminal -->
 <h3>Advantages</h3>
 <ul>
   <li>One familiar company for cruise and transfer instructions.</li>
@@ -316,10 +317,7 @@ export const blogPostHtml = String.raw`
 <p>Check-in, security, luggage handoff, and waiting areas must work together. <a href="https://www.miamidade.gov/portmiami/cruise-terminals.page" target="_blank" rel="noopener noreferrer">PortMiami's description of Terminal A</a>, for example, identifies separate luggage drop-off, waiting space, and an expedited security check-in area for international guests. A facility description does not promise a particular processing time on a busy departure day.</p>
 <p>Amenities play a crucial role in passenger terminals. Dining options, retail spaces, and entertainment areas are increasingly common. They cater to various tastes and preferences, offering something for every traveler during their transit.</p>
 <p>Environmental design varies by facility. PortMiami lists different LEED certifications for individual terminals, while shore power requires a compatible ship and berth connection. A modern building alone does not establish that a ship will use shore power during your visit.</p>
-<figure>
-  ${bodyPhotoHtml("/media/blog/cruise-terminal-interior.jpg", "Concept illustration of passenger check-in inside a cruise terminal", 1024, 1024)}
-  <figcaption>Concept illustration of terminal check-in.</figcaption>
-</figure>
+<!-- photo:kai-tak-waiting-hall -->
 <p>Key features of modern terminals include:</p>
 <ul>
   <li><strong>Advanced Technology:</strong> Streamlined check-in and boarding procedures.</li>
@@ -352,6 +350,7 @@ export const blogPostHtml = String.raw`
 <h2 id="sustainability">Sustainability and Environmental Initiatives</h2>
 <p>Sustainability is becoming a central focus at cruise ship terminals. Port authorities are implementing eco-friendly practices to minimize their environmental impact. This shift is essential for the future viability of maritime tourism.</p>
 <p>Shore power lets a compatible ship use electricity from shore instead of running its onboard diesel generators for hotel services at berth. <a href="https://www.canada.ca/en/news/archive/2009/08/shore-power-cruise-ships-canada-place-canadian-first.html" target="_blank" rel="noopener noreferrer">Transport Canada's August 2009 announcement</a> documented the Canada Place cruise-terminal installation in Vancouver. This is an established project example, not a claim that shore power is available to every ship or berth.</p>
+<!-- photo:oslo-shore-power -->
 <p>Green building standards are guiding new terminal constructions. These standards ensure energy efficiency and lower carbon footprints. They also emphasize the use of sustainable materials and waste reduction strategies.</p>
 <p>Key sustainability initiatives at cruise ship terminals include:</p>
 <ul>

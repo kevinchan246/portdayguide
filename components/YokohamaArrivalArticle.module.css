@@ -11,7 +11,7 @@
 .guide > section { margin: 36px 0 0; }
 .guide .heading { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; margin: 0 0 16px; }
 .guide .heading h2 { margin: 0; font-size: clamp(22px, 2.3vw, 29px); }
-.guide :is(.heading, .related, .extra) a, .guide .timing > a { color: #006b64; font-size: 15px; font-weight: 650; }
+.guide :is(.heading, .related, .extra) a, .guide .timing > a { color: var(--pdg-blue); font-size: 15px; font-weight: 650; }
 .heading a { display: inline-flex; gap: 8px; align-items: center; }
 .heading a svg { width: 20px; height: 20px; }
 .routes, .timeline { background: white; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; break-inside: avoid; }
@@ -159,7 +159,7 @@
 .fareBox { background: white; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
 .fareControls { align-items: center; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; background: #0d3552; padding: 11px var(--inset); color: #fff; font-size: 16px; }
 .fareControls select { cursor: pointer; border: 1px solid #bdd5e0; border-radius: 8px; background-color: white; color: var(--navy); font-size: 16px; padding: 7px 8px; min-height: 40px; }
-.fareControls select:focus-visible { outline: 3px solid #5be0ce; outline-offset: 2px; }
+.fareControls select:focus-visible { outline: 3px solid #ffdbb6; outline-offset: 2px; }
 .fareBox table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .fareBox :is(td,th) { padding: 12px 5px; text-align: right; border-bottom: 1px solid #dfeaec; color: var(--navy); }
 .fareBox th:first-child { padding-left: var(--inset); text-align: left; }
@@ -210,7 +210,7 @@
 .cutaway li:not(:first-child)::after { top: 50%; }
 .cutaway li:not(:last-child) .step::after { content: ""; position: absolute; width: 9px; height: 9px; border-top: 2px solid #416779; border-left: 2px solid #416779; transform: rotate(45deg); top: 1px; }
 .cutaway figcaption, .exitMap figcaption { grid-column: 1 / -1; padding: 11px 15px; color: var(--fine); background: #f2f7f8; font-size: 14px; line-height: 1.5; text-align: center; border-top: 1px solid var(--rule); }
-.guide .cutaway a { color: #006b64; font-weight: 650; }
+.guide .cutaway a { color: var(--pdg-blue); font-weight: 650; }
 .bags dl > div { position: relative; padding-left: 124px; min-height: 86px; }
 .bags dl > div + div { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 14px; }
 .bags dt { font-size: 16px; font-weight: 700; color: var(--navy); }
@@ -289,4 +289,15 @@
   .pair { float: left; position: static; margin: 0 12px 6px 0; width: 96px; }
   .cutaway li { height: 87px; padding-inline: 7px 4px; gap: 6px; }
   .cutaway strong { font-size: 13px; }
+}
+
+.exitPhotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.guide .exitPhotos figure[data-article-photo] { margin: 0; align-content: start; }
+@media (max-width: 580px) {
+  .exitPhotos { grid-template-columns: 1fr; }
 }

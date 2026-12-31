@@ -172,33 +172,52 @@ function travelerThemes(profile: PortProfile) {
 }
 
 function transportChoices(profile: PortProfile): TransportChoice[] {
+  if (profile.slug === "barcelona") return [
+    {
+      icon: "↟", label: "Cruise Bus and metro", bestFor: "The old town or a metro connection",
+      reality: "From Moll Adossat, ride the Cruise Bus into town. Walk toward La Rambla for the old city or head to Drassanes for the metro.",
+      risk: "Moderate friction",
+    },
+    {
+      icon: "↗", label: "Taxi to the basilica", bestFor: "Timed admission",
+      reality: "For an individual ticket, ask for the Carrer de la Marina side of Sagrada Família. A guided tour may meet on a different street.",
+      risk: "Moderate friction",
+    },
+    {
+      icon: "◎", label: "Guided excursion", bestFor: "A pickup at the pier",
+      reality: "Look for pickup at your cruise terminal. A tour starting at the basilica leaves you to arrange the trip into Barcelona and back.",
+      risk: "Highest commitment",
+    },
+  ];
   const [primary] = profile.highlights;
   const tender = /tender/i.test(profile.pier);
   const distant = profile.transfer >= 60;
   return [
     {
       icon: tender ? "≈" : "↟",
-      label: tender ? "Tender + nearby route" : distant ? "Port shuttle / local area" : "Walk / port shuttle",
+      label: tender ? "Tender and local walk" : distant ? "Stay near port" : "Walk or take a shuttle",
       bestFor: "A terminal-area route with confirmed pedestrian access",
       reality: tender
-        ? "Wait until you are ashore before trusting the day's start time; keep the first booking flexible."
+        ? "Allow for tender queues and keep your first booking flexible."
         : distant
-          ? "Use this when the full transfer to the headline destination would consume too much of the call."
-          : "Check the actual walking route and any shuttle destination first. A named highlight is not necessarily within walking distance of your berth.",
+          ? "Choose a local walk or port shuttle if the city round trip would take too long."
+          : "Check the pedestrian exit and where the port shuttle stops.",
       risk: "Lowest friction",
     },
     {
       icon: "↗",
-      label: "Taxi / private transfer",
+      label: "Taxi or private transfer",
       bestFor: `${primary} with control over the return`,
-      reality: `${profile.transport} Save the vehicle details and return meeting point before moving on.`,
+      reality: ["st-thomas", "roatan", "costa-maya"].includes(profile.slug)
+        ? profile.transport
+        : "Agree on the fare, return time and pickup point before you leave.",
       risk: "Moderate friction",
     },
     {
       icon: "◎",
       label: "Prebooked shore excursion",
       bestFor: `A fixed-time ${primary} experience`,
-      reality: `Use a listing that states the meeting point, total duration, cancellation terms, and complete return plan. “Port pickup” does not automatically mean pickup at every berth.`,
+      reality: `Check that pickup covers your berth and that the tour ends in time for your return.`,
       risk: "Highest commitment",
     },
   ];

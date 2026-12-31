@@ -1,0 +1,55 @@
+figure.photo[data-article-photo] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  margin: 26px auto;
+}
+figure.photo[data-article-photo] img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 470px;
+  justify-self: center;
+  object-fit: contain;
+  border-radius: 16px;
+}
+figure.photo[data-article-photo] figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  color: #364c67;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+.photo figcaption span { flex: 1 1 300px; }
+figure.photo[data-article-photo] figcaption a {
+  margin-left: auto;
+  color: #405978;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+figure.photo[data-orientation="portrait"] {
+  grid-template-columns: minmax(0, 218px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  max-width: 540px;
+}
+.photo[data-orientation="portrait"] figcaption a { margin-left: 0; }
+.copy > p {
+  margin: 0 0 24px;
+  font: 400 1.06rem/1.77 var(--font-geist-sans), sans-serif;
+  color: #334f60;
+}
+@media (max-width: 560px) {
+  figure.photo[data-orientation="portrait"] { grid-template-columns: 1fr; gap: 12px; }
+  figure.photo[data-orientation="portrait"] img { max-height: 344px; }
+  .photo[data-orientation="portrait"] figcaption a { margin-left: auto; }
+}

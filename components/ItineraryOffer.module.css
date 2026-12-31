@@ -1,0 +1,39 @@
+a.link[data-itinerary-offer] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 26px;
+  flex: none;
+  width: 114px;
+  height: 90px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--pdg-booking);
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 2px 5px #14294c14;
+}
+.link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform .2s;
+}
+.link > span {
+  display: flex;
+  position: relative;
+  background: inherit;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: 680 .8rem/1 var(--font-geist-sans), sans-serif;
+  color: inherit;
+}
+.link b { font-size: .66rem; font-weight: 550; }
+a.link[data-itinerary-offer]:hover { background: var(--pdg-booking-dark); }
+a.link[data-itinerary-offer]:focus-visible { outline: 3px solid var(--pdg-blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .link:hover img { transform: scale(1.045); } }
+@media (max-width: 650px) {
+  a.link[data-itinerary-offer] { width: 90px; height: 82px; }
+  .link > span { font-size: .75rem; gap: 4px; }
+}

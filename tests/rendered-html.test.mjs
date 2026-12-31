@@ -130,8 +130,8 @@ test("gives Nassau and Grand Cayman distinct editorial structures with preserved
       assert.equal((html.match(new RegExp(`id="${id}"`, "g")) || []).length, 1);
     }
     assert.doesNotMatch(html, /Three realistic ways to move through/);
-    assert.match(html, /"dateModified":"2026-10-07"/);
-    assert.match(renderedText(html), /Content revised Oct 7, 2026/);
+    assert.match(html, /"dateModified":"2026-12-30"/);
+    assert.match(renderedText(html), /Content revised Dec 30, 2026/);
     assert.match(html, /Loading current review data/);
   }
 });
@@ -143,7 +143,7 @@ test("differentiates Cozumel area routes from Juneau weather decisions", async (
   ]) {
     const html = await render(`/ports/${slug}`);
     assert.ok(html.includes(`data-destination-plan="${marker}"`));
-    assert.match(html, /"dateModified":"2026-10-07"/);
+    assert.match(html, /"dateModified":"2026-12-30"/);
     for (const id of ["overview", "transport", "top-things", "itineraries", "local-tips", "faq"]) {
       assert.equal((html.match(new RegExp(`id="${id}"`, "g")) || []).length, 1);
     }
@@ -255,7 +255,24 @@ test("renders the expanded 64-port directory with Alaska and Asia guides", async
   assert.match(rome, /Europe port-day fit/i);
   assert.doesNotMatch(rome, /Colosseum water or coastal experience|Americas port-day fit/i);
   const laemChabang = await render("/ports/laem-chabang-bangkok");
-  assert.match(laemChabang, /Terminal-area plan only/i);
+  assert.match(laemChabang, /Stay near the terminal/i);
+  assert.doesNotMatch(laemChabang, /data-stop="sight"/);
+});
+
+test("the unfiltered port directory describes exactly the guides visitors can reach", async () => {
+  const html = await render("/ports");
+  const collection = schemasFrom(html).find(schema => schema["@type"] === "CollectionPage");
+  const list = collection.mainEntity;
+  assert.equal(list["@type"], "ItemList");
+  assert.equal(list.numberOfItems, 64);
+  assert.equal(new Set(list.itemListElement.map(item => item.url)).size, list.numberOfItems);
+  for (const item of list.itemListElement) {
+    const url = new URL(item.url);
+    assert.equal(url.origin, "https://portdayguide.com");
+    assert.ok(html.includes('href="' + url.pathname + '"'), item.url);
+  }
+  const filtered = await render("/ports?q=Pla%C3%A7a%20Reial");
+  assert.ok(!schemasFrom(filtered).some(schema => schema["@type"] === "CollectionPage"));
 });
 
 test("all 64 port articles include a detailed editorial guide, map, and credited imagery", async () => {
@@ -264,6 +281,8 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
   const uniqueSlugs = [...new Set(slugs)].filter((slug) => !slug.includes("/"));
   assert.equal(uniqueSlugs.length, 64);
   const titles = new Set();
+  const walks = new Set();
+  const advice = new Set();
   for (const slug of uniqueSlugs) {
     const html = await render(`/ports/${slug}`);
     const title = html.match(/<title>(.*?)<\/title>/i)?.[1];
@@ -280,6 +299,42 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.doesNotMatch(html, /port-hero-map/i, `${slug}: hero must not fall back to a map`);
     assert.match(html, /Top Things to Do &amp; Shore Excursions in/i, `${slug}: missing combined activities and excursions section`);
     assert.equal((html.match(/data-activity-excursion-card="true"/gi) || []).length, 4, `${slug}: expected four editorial activity cards`);
+    const route = html.match(/<div class="shore-walk" id="walking-route">([\s\S]+?)<\/div>/)?.[1] ?? "";
+    assert.match(route, /<h3>.+? on foot<\/h3>/, slug);
+    const stops = Array.from(route.matchAll(/<li>(.+?)<\/li>/g), m => renderedText(m[1]));
+    assert.equal(stops.length, 3, slug);
+    assert.equal(new Set(stops).size, 3, slug);
+    walks.add(stops.join("|"));
+    const cards = [...html.matchAll(/<div class="activity-editorial"><h3>.+?<\/h3><p>(.+?)<\/p>/g)];
+    assert.equal(cards.length, 4, slug);
+    for (const [, text] of cards) {
+      const tip = renderedText(text);
+      assert.ok(tip.split(/\s+/).length >= 15, `${slug}: missing local details`);
+      advice.add(tip);
+    }
+    if (slug === "barcelona") {
+      assert.deepEqual(stops, ["Barcelona Cathedral", "Plaça de Sant Jaume", "Plaça Reial"]);
+      assert.match(html, /Drassanes[\s\S]{0,125}Paral·lel[\s\S]{0,95}Sagrada Família/);
+      assert.match(html, /Carrer de la Marina/);
+      assert.match(html, /sagradafamilia\.org\/en\/schedules-how-to-get/);
+    }
+    assert.equal((html.match(/href="#overview"/gi) || []).length, 1, `${slug}: only the guide navigation should link back to the overview`);
+    assert.equal((html.match(/id="itineraries"/g) || []).length, 1, slug);
+    assert.match(html, /<details class="guide-note estimates-note"><summary>Time and budget estimates<\/summary>/, slug);
+    assert.match(html, /<details class="guide-note guide-about"><summary>About this guide<\/summary>/, slug);
+    assert.doesNotMatch(html, /class="(?:guide-meta-bar|overview-facts|activity-kicker)"|offers several very different shore-day directions/, slug);
+    if (!["nassau", "grand-cayman", "cozumel", "juneau"].includes(slug)) {
+      const breakdown = html.match(/class="return-breakdown"[^>]*>(.*?)<\/div><\/div>/s)?.[1];
+      assert.ok(breakdown, `${slug}: missing return calculation`);
+      const minutes = [...breakdown.matchAll(/<b>(\d+)(?:<!-- -->)? min<\/b>/g)].map(match => Number(match[1]));
+      assert.equal(minutes.length, 3, slug);
+      assert.equal(minutes[0] + minutes[1], minutes[2], slug);
+      if (slug === "barcelona") assert.deepEqual(minutes, [40, 120, 160]);
+      assert.equal((html.match(/id="port-schedule"/g) || []).length, 1, slug);
+      assert.equal((html.match(/aria-controls="port-schedule"/g) || []).length, 2, slug);
+      assert.equal((html.match(/data-stop="ship"/g) || []).length, 1, slug);
+      assert.doesNotMatch(html, /time-plan-grid/);
+    }
     assert.match(html, /Loading matched Viator excursion for/i, `${slug}: missing live excursion matching`);
     assert.doesNotMatch(html, /href="#excursions"/i, `${slug}: contains the removed duplicate excursions anchor`);
     assert.match(html, /(?:Traveler|Planning) takeaways/i, `${slug}: missing planning takeaways`);
@@ -290,14 +345,26 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.match(html, /Illustrative mid-range budget \(USD\)/i, `${slug}: budget must identify its currency and editorial scope`);
     assert.match(html, /Related [\s\S]{0,80} cruise port guides/i, `${slug}: missing contextual internal links`);
     assert.match(html, /Plan with current sailing details/i, `${slug}: missing current-detail reminder`);
-    assert.match(renderedText(html), /Content revised Oct 7, 2026/, `${slug}: missing actual content revision date`);
+    assert.match(renderedText(html), /Content revised Dec 30, 2026/, `${slug}: missing actual content revision date`);
     assert.match(html, /href="\/photo-credits#/i, `${slug}: missing photographer attribution link`);
     const article = schemasFrom(html).find((schema) => schema["@type"] === "Article");
     assert.ok(article, `${slug}: missing article schema`);
+    assert.equal(new URL(article.citation).protocol, "https:", slug);
+    assert.ok(html.includes('href="' + article.citation.replaceAll("&", "&amp;") + '"'), slug);
+    const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
+    assert.equal(article.description, renderedText(description), slug);
+    const faq = schemasFrom(html).find(schema => schema["@type"] === "FAQPage");
+    const section = html.match(/<section class="section guide-faq"[^>]*>.*?<div class="faq-list">(.*?)<\/div>/s)?.[1] ?? "";
+    const visible = [...section.matchAll(/<summary>(.*?)<\/summary><p>(.*?)<\/p>/gs)]
+      .map(([, question, answer]) => [renderedText(question), renderedText(answer)]);
+    assert.ok(visible.length >= 2, slug);
+    assert.deepEqual(visible, faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]), slug);
     assert.equal(article.headline, renderedText(html.match(/<h1\b[^>]*>(.*?)<\/h1>/is)?.[1] ?? ""), `${slug}: schema headline must match the visible title`);
-    assert.equal(article.dateModified, "2026-10-07", `${slug}: content revision date must match the schema`);
+    assert.equal(article.dateModified, "2026-12-30", `${slug}: content revision date must match the schema`);
     assert.equal(article.publisher.logo.url, "https://portdayguide.com/icon-512.png", `${slug}: missing publisher logo`);
   }
+  assert.equal(walks.size, uniqueSlugs.length, "each port should have a distinct walking route");
+  assert.equal(advice.size, uniqueSlugs.length * 4, "each sight should have its own local advice");
 });
 
 test("presents About as a visitor-facing cruise planning introduction", async () => {
@@ -345,7 +412,7 @@ test("publishes a crawlable blog hub and SEO article with same-origin images", a
   assert.match(blog, /href="\/blog\/future-of-cruise-ship-terminals"/i);
   assert.match(blog, /href="\/blog\/future-of-cruise-ship-terminals\/mco-to-port-canaveral"/i);
   assert.match(blog, /href="\/blog\/alaska-cruise-ports"/i);
-  assert.match(blog, /Alaska Cruise Ports: Compare Routes and Shore Days/i);
+  assert.match(blog, /Alaska Cruise Ports: Things to Do and Routes to Compare/i);
   assert.match(blog, /Traveling from MCO to Port Canaveral \(Best Transportation Options\)/i);
   assert.match(blog, /"@type":"CollectionPage"/i);
   assert.match(blog, /"@type":"ItemList"/i);
@@ -360,15 +427,22 @@ test("publishes a crawlable blog hub and SEO article with same-origin images", a
   assert.doesNotMatch(blog, /\/_vinext\/image/i);
 
   const alaska = await render("/blog/alaska-cruise-ports");
-  assert.match(alaska, /<title>Alaska Cruise Ports, Routes &amp; Shore Days \| PortdayGuide<\/title>/i);
-  assert.match(alaska, /<h1[^>]*>Alaska Cruise Ports: Compare Routes and Shore Days<\/h1>/i);
+  assert.match(alaska, /<title>Alaska Cruise Ports: Things to Do &amp; Routes \| PortdayGuide<\/title>/i);
+  assert.match(alaska, /<h1[^>]*>Alaska Cruise Ports: Things to Do and Routes to Compare<\/h1>/i);
   assert.equal((alaska.match(/<h1\b/gi) || []).length, 1);
   assert.match(alaska, /large cruise ships, Glacier Bay is a scenic cruising day/i);
   assert.match(alaska, /six to eight hours/i);
-  assert.match(alaska, /"dateModified":"2026-10-07"/i);
+  assert.match(alaska, /"dateModified":"2026-12-30"/i);
+  assert.match(alaska, /<h2 id="things-to-do">Things to do in five Alaska cruise ports/);
+  const alaskaFaq = schemasFrom(alaska).find(item => item["@type"] === "FAQPage");
+  const visibleAlaska = renderedText(alaska.replace(/<script.*?<\/script>/gs, ""));
+  for (const item of alaskaFaq.mainEntity) {
+    assert.ok(visibleAlaska.includes(item.name));
+    assert.ok(visibleAlaska.includes(item.acceptedAnswer.text));
+  }
   assert.doesNotMatch(alaska, /Northern Pass/i);
-  assert.match(alaska, /Where Do Alaskan Cruises Leave From\?/i);
-  assert.match(alaska, /Understanding Alaska Cruise Routes and Itineraries/i);
+  assert.match(alaska, /Where do Alaska cruises leave from\?/i);
+  assert.match(alaska, /How do Alaska cruise routes differ\?/i);
   assert.match(alaska, /Inside Passage: The Heart of Alaska Cruise Destinations/i);
   assert.match(alaska, /Glacier Bay National Park: Majestic Glaciers and Wildlife/i);
   assert.match(alaska, /Compare excursions at Alaska(?:&#x27;|')s featured cruise ports/i);
@@ -408,7 +482,9 @@ test("publishes a crawlable blog hub and SEO article with same-origin images", a
   assert.match(article, /Plan the journey around the terminal/i);
   assert.match(article, /MCO to Port Canaveral transportation options/i);
   assert.equal((article.match(/data-blog-child-card="true"/gi) || []).length, 1);
-  assert.match(article, /src="\/media\/blog\/cruise-terminal-interior\.jpg"/i);
+  assert.doesNotMatch(article, /cruise-terminal-interior[.]jpg|concept illustration/i);
+  assert.match(article, /data-article-photo="kai-tak-waiting-hall"/);
+  assert.match(article, /data-article-photo="oslo-shore-power"/);
   assert.match(article, /src="\/media\/blog\/victoria-cruise-terminal\.jpg"/i);
   assert.doesNotMatch(article, /<img[^>]+src="https:\/\/(?:static\.semrush\.com|images\.unsplash\.com)/i);
   assert.doesNotMatch(article, /\/_vinext\/image/i);
@@ -464,7 +540,7 @@ test("publishes only canonical apex URLs in the sitemap", async () => {
   assert.match(xml, /<image:loc>https:\/\/portdayguide\.com\/media\/editorial\/kaiyukan-exterior\.webp<\/image:loc>/i);
   for (const entry of [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1])) {
     if (/<loc>https:\/\/portdayguide\.com\/ports\/[^/<]+<\/loc>/.test(entry)) {
-      assert.match(entry, /<lastmod>2026-10-07(?:T[^<]+)?<\/lastmod>/, "hub sitemap dates must reflect the actual revision");
+      assert.match(entry, /<lastmod>2026-12-30(?:T[^<]+)?<\/lastmod>/, "hub sitemap dates must reflect the actual revision");
     }
   }
 });
@@ -615,6 +691,33 @@ test("weather endpoint avoids false precision outside the forecast window", asyn
   assert.match(data.reason, /within nine days/i);
 });
 
+test("both port windows keep one continuous schedule with a protected return", async () => {
+  const { profilesBySlug } = await import("../lib/shorepath.ts");
+  const { portTimeline } = await import("../lib/port-timeline.ts");
+  for (const { slug, transfer, buffer } of Object.values(profilesBySlug)) {
+    for (const hours of [6, 8]) {
+      const { steps, shipSide, travel, explore, localOnly, returnStart } = portTimeline(hours, transfer, buffer);
+      const label = slug + " " + hours;
+      assert.equal(explore + travel + shipSide, hours * 60, label);
+      assert.ok(shipSide >= buffer, label);
+      assert.ok(hours * 60 - returnStart >= 120, label);
+      assert.equal(steps[0].start, 0, label);
+      assert.equal(steps.at(-1).start + shipSide, hours * 60, label);
+      assert.equal(steps.at(-2).end - steps.at(-2).start, transfer, label);
+      assert.equal(localOnly, returnStart - transfer < 90, label);
+      assert.deepEqual(steps.map(step => step.phase), localOnly
+        ? ["nearby", "return", "ship"] : ["start", "sight", "pause", "return", "ship"], label);
+      for (const [i, step] of steps.slice(0, -1).entries()) {
+        assert.ok(step.end > step.start, label);
+        assert.equal(step.end, steps[i + 1].start, label);
+      }
+    }
+  }
+  const sight = hours => portTimeline(hours, 40, 120).steps.find(step => step.phase === "sight");
+  assert.deepEqual(sight(6), { phase: "sight", start: 40, end: 140 });
+  assert.deepEqual(sight(8), { phase: "sight", start: 40, end: 230 });
+});
+
 test("all 64 planner routes reserve return travel without timeline overlaps", async () => {
   const { buildCruisePlan: buildPlan, portProfiles: profiles } = await import("../lib/shorepath.ts");
   const toMinutes = (value) => {
@@ -685,21 +788,21 @@ test("publishes the eight decision-intent topic pages as a crawlable hub-and-clu
   assert.match(westBay, /How do you get to West Bay Beach from the cruise port\?/i);
   assert.match(westBay, /How much return time should you keep from West Bay\?/i);
   assert.match(westBay, /href="\/ports\/roatan\/mahogany-bay-vs-coxen-hole"/i);
-  assert.match(westBay, /"dateModified":"2026-09-07"/i);
+  assert.match(westBay, /"dateModified":"2026-12-30"/i);
 
   const sevenMileBeach = await render("/ports/grand-cayman/seven-mile-beach-from-port");
   assert.match(sevenMileBeach, /<title>How to Get to Seven Mile Beach From Grand Cayman Port<\/title>/i);
   assert.match(sevenMileBeach, /How do you get to Seven Mile Beach from the cruise port\?/i);
   assert.match(sevenMileBeach, /How far is Seven Mile Beach from the cruise port\?/i);
   assert.match(sevenMileBeach, /href="\/ports\/grand-cayman\/tender-guide"/i);
-  assert.match(sevenMileBeach, /"dateModified":"2026-09-06"/i);
+  assert.match(sevenMileBeach, /"dateModified":"2026-12-30"/i);
 });
 
 test("Cozumel taxi guide preserves fare references and distinguishes them from a whole-party quote", async () => {
   const html = await render("/ports/cozumel/taxi-rates");
   assert.match(html, /data-taxi-article="whole-party-quote"/);
   assert.match(html, /<caption>Published reference: one way from International Pier or Puerta Maya, up to four passengers, USD/);
-  assert.match(html, /not verified these amounts against a September 2026 terminal fare board/);
+  assert.match(html, /not verified these amounts against a current terminal fare board/);
   assert.match(html, /About US\$8/);
   assert.match(html, /About US\$35/);
   assert.match(html, /id="transport-budget-title"/);
@@ -708,7 +811,7 @@ test("Cozumel taxi guide preserves fare references and distinguishes them from a
   assert.match(html, /Enter both fares and extras/);
   assert.equal((html.match(/id="intent-booking-title"/g) || []).length, 1);
   assert.ok(html.indexOf('id="transport-budget-title"') < html.indexOf('id="intent-booking-title"'));
-  assert.match(html, /"dateModified":"2026-09-21"/);
+  assert.match(html, /"dateModified":"2026-12-30"/);
   assert.doesNotMatch(html, /A cruise-safe sequence/);
   const standard = await render("/ports/cozumel/which-cruise-terminal");
   assert.doesNotMatch(standard, /data-taxi-article|id="transport-budget-title"/);
@@ -726,12 +829,13 @@ test("gives the beach transfer guides distinct bodies and one contextual booking
     assert.ok(html.indexOf(before) < html.indexOf('id="intent-booking-title"'));
     assert.ok(html.indexOf(after) > html.indexOf('id="intent-booking-title"'));
     assert.doesNotMatch(html, /A cruise-safe sequence/);
-    assert.ok(html.includes(`"dateModified":"${variant === "west-bay-terminal-briefing" ? "2026-09-07" : "2026-09-06"}"`));
+    assert.ok(html.includes(`"dateModified":"2026-12-30"`));
     assert.match(html, /Affiliate disclosure/);
   }
   const beach = await render(cases[1][0]);
   assert.match(beach, /<caption>Turn the beach plan into a specific destination<\/caption>/);
-  assert.equal((beach.match(/data-editorial-photo="seven-mile-beach-north"/g) || []).length, 1);
+  assert.doesNotMatch(beach, /data-editorial-photo="seven-mile-beach-north"/);
+  assert.equal((beach.match(/data-article-photo="seven-mile-beach-resorts"/g) || []).length, 1);
   assert.match(beach, /Coolcaesar/);
   const standard = await render("/ports/costa-maya/to-mahahual");
   assert.match(standard, /A beach package is not a taxi fare/);

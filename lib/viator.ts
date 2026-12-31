@@ -23,6 +23,7 @@ export type ViatorHighlightRecommendation = {
   highlight: string;
   kind: "direct";
   product: ViatorProductCard;
+  itineraryAlternatives?: Pick<ViatorProductCard, "productCode" | "productUrl" | "imageUrl" | "title" | "duration">[];
 };
 
 export function viatorPriceUnitLabel(pricingPackageType: ViatorPricingPackageType | null) {

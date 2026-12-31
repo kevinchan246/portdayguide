@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import { IntentViatorCards } from "@/components/IntentViatorCards";
 import { OsakaKaiyukanArticle } from "@/components/OsakaKaiyukanArticle";
 import { PortDayFit } from "@/components/PortDayFit";
@@ -115,7 +117,20 @@ export default async function PortIntentPage({ params }: { params: Promise<{ slu
         <PortDayFit fit={guide.fit} />
 
         {guide.template === "beach-transfer" ? <BeachTransferArticle guide={guide} /> : guide.template === "cozumel-taxi" ? <CozumelTaxiArticle guide={guide} /> : <>
-        {guide.sections.map((section) => <section className="intent-copy-section" key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.links?.map((link) => <p key={link.href}>{link.context} <Link href={link.href}>{link.label}</Link>.</p>)}{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}
+        {guide.sections.map((section) => (
+          <section className="intent-copy-section" key={section.heading}>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph, index) => (
+              <Fragment key={paragraph}>
+                <p>{paragraph}</p>
+                {index === 0 && section.photo?.afterIntro && <StoryPhoto id={section.photo.id} />}
+              </Fragment>
+            ))}
+            {section.links?.map((link) => <p key={link.href}>{link.context} <Link href={link.href}>{link.label}</Link>.</p>)}
+            {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+            {section.photo && !section.photo.afterIntro && <StoryPhoto id={section.photo.id} />}
+          </section>
+        ))}
 
         {guide.comparison && <section className="intent-comparison"><h2>{guide.comparison.heading}</h2><div className="intent-table-wrap"><table><thead><tr>{guide.comparison.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{guide.comparison.rows.map((row) => <tr key={row.join("-")}>{row.map((cell, index) => index === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={cell}>{cell}</td>)}</tr>)}</tbody></table></div></section>}
 

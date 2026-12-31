@@ -266,6 +266,10 @@ function highlightRelevance(highlight: string, product: ViatorProductCard, searc
   const title = normalize(product.title);
   const description = normalize(product.description);
   const combined = `${title} ${description}`;
+  // A shared name or an embarkation point alone does not identify the stop.
+  if (phrase === "seven mile beach" && /\b(negril|jamaica|montego bay)\b/.test(combined)) return null;
+  if (phrase === "san miguel" && (/\b(boat|snorkel\w*|scuba|catamaran|sailing|reef)\b/.test(title) ||
+      !/\b(downtown|town|city|walk\w*|food|tast\w*|plaza|market|shopping)\b/.test(combined))) return null;
   const words = phrase.split(" ").filter((word) => word.length >= 3 && !genericHighlightWords.has(word));
   const phraseInTitle = phrase.length >= 4 && title.includes(phrase);
   const phraseInDescription = phrase.length >= 4 && description.includes(phrase);
@@ -322,11 +326,27 @@ function chooseHighlightRecommendations(highlights: string[], searched: ViatorPr
     assignedProducts.add(pair.product.productCode);
     recommendations.push({ highlight: pair.highlight, kind: "direct", product: pair.product });
   }
+  // Timed routes use the first highlight. Reuse the ranked catalogue for shorter
+  // options without an extra search, price lookup or change to the full card.
+  const stop = recommendations.find(item => item.highlight === highlights[0]);
+  if (stop) {
+    const durations = new Set([stop.product.duration]);
+    const alternatives = [];
+    for (const { highlightIndex, product } of pairs) {
+      if (highlightIndex !== 0 || assignedProducts.has(product.productCode) || durations.has(product.duration)) continue;
+      if (!normalize(product.title + " " + product.description).includes(normalize(stop.highlight))) continue;
+      const { productCode, productUrl, imageUrl, title, duration } = product;
+      alternatives.push({ productCode, productUrl, imageUrl, title, duration });
+      durations.add(duration);
+      if (alternatives.length === 5) break;
+    }
+    if (alternatives.length) stop.itineraryAlternatives = alternatives;
+  }
   return recommendations.sort((a, b) => highlights.indexOf(a.highlight) - highlights.indexOf(b.highlight));
 }
 
-// Viator search summaries may omit the unit. Only request a full product
-// after a reader chooses that listing. Never enumerate the catalogue.
+// A rendered card can resolve an omitted unit using its signed selection.
+// Keep catalogue searches and unrendered candidates free of detail lookups.
 const loadUnitOnce = singleFlight<ViatorPricingPackageType | null>();
 async function selectedUnit(apiRoot: string, apiKey: string, selection: string) {
   const code = selectedCode(apiKey, selection);

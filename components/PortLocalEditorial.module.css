@@ -13,5 +13,10 @@
 .decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
 .decisions dt { font-weight: 700; margin-top: 16px; }
 .decisions dd { margin: 8px 0; }
-.sources { font-size: 13px; margin-top: 24px; }
 @media (max-width: 640px) { .decisions { grid-template-columns: 1fr; } }
+
+/* Wrap long passages below the thumbnail on small screens. No slot is reserved without a match. */
+.stop { display: flow-root; }
+.stop > a[data-itinerary-offer] { float: right; margin: 0 0 8px clamp(12px, 2vw, 22px); text-decoration: none; }
+.copy .offerNotice { display: none; margin: 12px 0; font-size: .84rem; line-height: 1.5; color: #50617d; }
+.copy:has([data-itinerary-offer]) .offerNotice { display: block; }

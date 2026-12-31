@@ -1,0 +1,549 @@
+{
+  "barcelona": {
+    "author": "Enric",
+    "file": "141 Basílica de la Sagrada Família (Barcelona), angle nord-est, des de l'av. Gaudí.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:141_Bas%C3%ADlica_de_la_Sagrada_Fam%C3%ADlia_(Barcelona),_angle_nord-est,_des_de_l%27av._Gaud%C3%AD.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "petritxol": {
+    "author": "JulDer",
+    "file": "Granja Dulcinea 1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Granja_Dulcinea_1.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "gothic-bridge": {
+    "author": "Daniel Kraft",
+    "file": "Pont del Bisbe.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pont_del_Bisbe.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "civitavecchia-rome": {
+    "author": "NikonZ7II",
+    "file": "Arch of Constantine (Rome) - South side, from Via triumphalis.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "naples": {
+    "author": "Berthold Werner",
+    "file": "Facciata della chiesa del Gesù Nuovo (Napoli) - BW 2013-05-16.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facciata_della_chiesa_del_Ges%C3%B9_Nuovo_(Napoli)_-_BW_2013-05-16.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "Berthold Werner"
+  },
+  "livorno-florence": {
+    "author": "Ingo Mehling",
+    "file": "Ponte Vecchio from Ponte alle Grazie.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_from_Ponte_alle_Grazie.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "marseille": {
+    "author": "Christophe.Finot",
+    "file": "Marseille - Fort Saint-Jean 16.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marseille_-_Fort_Saint-Jean_16.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "palma-de-mallorca": {
+    "author": "Sergiy Galyonkin from Raleigh, USA",
+    "file": "Cathedral de Mallorca (35210686464).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_de_Mallorca_(35210686464).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "piraeus-athens": {
+    "author": "A.Savin",
+    "file": "Attica 06-13 Athens 24 Arch of Hadrian.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_24_Arch_of_Hadrian.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "A.Savin, Wikipedia"
+  },
+  "santorini": {
+    "author": "Dietmar Rabich",
+    "file": "Santorin (GR), Fira, Drei Glocken von Fira -- 2017 -- 2582.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santorin_(GR),_Fira,_Drei_Glocken_von_Fira_--_2017_--_2582.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "Dietmar Rabich / Wikimedia Commons / “Santorin (GR), Fira, Drei Glocken von Fira -- 2017 -- 2582” / CC BY-SA 4.0"
+  },
+  "mykonos": {
+    "author": "Bernard Gagnon",
+    "file": "Church of Panagia Paraportiani.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Panagia_Paraportiani.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "dubrovnik": {
+    "author": "Z thomas",
+    "file": "Onofrio Brunnen Dubrovnik 2019-09-22.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Onofrio_Brunnen_Dubrovnik_2019-09-22.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "valletta": {
+    "author": "Frank Vincentz",
+    "file": "Malta - Valletta - Xatt Lascaris+Upper Barrakka Lift (MSTHC) 01 ies.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Xatt_Lascaris%2BUpper_Barrakka_Lift_(MSTHC)_01_ies.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "lisbon": {
+    "author": "Berthold Werner",
+    "file": "Lisbon Praça do Comércio BW 2018-10-03 13-33-44 s.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lisbon_Pra%C3%A7a_do_Com%C3%A9rcio_BW_2018-10-03_13-33-44_s.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "juneau": {
+    "author": "Gillfoto",
+    "file": "Crystal Harmony as Patsy Ann awaits (5460809738).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crystal_Harmony_as_Patsy_Ann_awaits_(5460809738).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "ketchikan": {
+    "author": "Jerzystrzelecki",
+    "file": "Creek Street(js)06.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creek_Street(js)06.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "skagway": {
+    "author": "Stacy Farley",
+    "file": "Arctic Brotherhood Hall (Camp Skagway).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arctic_Brotherhood_Hall_(Camp_Skagway).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "sitka": {
+    "author": "Lordkinbote",
+    "file": "Russian Bishop House August 2005.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Russian_Bishop_House_August_2005.JPG",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "Lordkinbote at English Wikipedia"
+  },
+  "icy-strait-point": {
+    "author": "Bob Keefer",
+    "file": "Hoonah Packing Company plant.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoonah_Packing_Company_plant.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "victoria-bc": {
+    "author": "Ryan Bushby ( HighInBC )",
+    "file": "British Columbia Parliament Buildings - Pano - HDR.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Columbia_Parliament_Buildings_-_Pano_-_HDR.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "yokohama-tokyo": {
+    "author": "外国人",
+    "file": "Parque Yamashita 2.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parque_Yamashita_2.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "osaka": {
+    "author": "Type specimen",
+    "file": "Osaka Dotonbori Ebisu Bridge.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_Ebisu_Bridge.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "kobe": {
+    "author": "加茂川の民",
+    "file": "Kobe Port Tower.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kobe_Port_Tower.png",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "nagasaki": {
+    "author": "Houjyou-Minori",
+    "file": "Oura Cathedral 20180623.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oura_Cathedral_20180623.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "fukuoka": {
+    "author": "Pontafon",
+    "file": "Kushidajinjafukuoka01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kushidajinjafukuoka01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "busan": {
+    "author": "Mobius6",
+    "file": "Jagalchi Market 20200523 019.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jagalchi_Market_20200523_019.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "jeju": {
+    "author": "Thddbwnd",
+    "file": "Gwandeokjeong Pavilion 2.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwandeokjeong_Pavilion_2.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "hong-kong": {
+    "author": "Alan",
+    "file": "Tsim Sha Tsui Waterfront.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsim_Sha_Tsui_Waterfront.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "singapore": {
+    "author": "Jakub Hałun",
+    "file": "Jubilee Bridge, Singapore, at night, 20240205 1958 6076.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jubilee_Bridge,_Singapore,_at_night,_20240205_1958_6076.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "keelung-taipei": {
+    "author": "Felix Filnkoessl",
+    "file": "2017-07-15 Keelung Miaokou Night Market 02.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-07-15_Keelung_Miaokou_Night_Market_02.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "shanghai": {
+    "author": "kallerna",
+    "file": "Waibaidu Bridge Shanghai.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waibaidu_Bridge_Shanghai.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "laem-chabang-bangkok": {
+    "author": "Mastertongapollo",
+    "file": "พระพุทธไสยาสวัดพระเชตุพน.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "phu-my-ho-chi-minh-city": {
+    "author": "Steffen Schmitz",
+    "file": "Ho Chi Minh City, City Hall, 2020-01 CN-02.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_City_Hall,_2020-01_CN-02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "© Steffen Schmitz (Carschten) / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  "chan-may-hue-da-nang": {
+    "author": "Chainwit.",
+    "file": "2024 Hội An - Japanese Covered Bridge (Chùa Cầu) after renovation - img 11.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_11.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "benoa-bali": {
+    "author": "Chainwit.",
+    "file": "Pura Taman Saraswati (2022) 01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pura_Taman_Saraswati_(2022)_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "phuket": {
+    "author": "Christophe95",
+    "file": "Soi Rommanee, Phuket Town.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soi_Rommanee,_Phuket_Town.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "cozumel": {
+    "author": "Sharon Hahn Darlin",
+    "file": "Benito Juarez Park, San Miguel de Cozumel, Cozumel Island, Quintana Roo, Mexico - Clocktower.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benito_Juarez_Park,_San_Miguel_de_Cozumel,_Cozumel_Island,_Quintana_Roo,_Mexico_-_Clocktower.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "nassau": {
+    "author": "BrokenSphere",
+    "file": "Bahamian Parliament 3.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahamian_Parliament_3.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "© BrokenSphere / Wikimedia Commons"
+  },
+  "costa-maya": {
+    "author": "Gamweb",
+    "file": "Mahahual Mexico Lighthouse.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahahual_Mexico_Lighthouse.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "st-thomas": {
+    "author": "Martin Lie",
+    "file": "USVI St. Thomas Charlotte Amalie Fort Christian.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:USVI_St._Thomas_Charlotte_Amalie_Fort_Christian.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "roatan": {
+    "author": "Prayitno",
+    "file": "The (Yellow) Beach House (30901454580).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_(Yellow)_Beach_House_(30901454580).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "Prayitno, via Wikimedia Commons"
+  },
+  "san-juan": {
+    "author": "Prayitno",
+    "file": "Paseo de la Princesa promenade in Old San Juan, Puerto Rico.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paseo_de_la_Princesa_promenade_in_Old_San_Juan,_Puerto_Rico.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "Prayitno / Thank You (25 Millions ) views, via Wikimedia Commons",
+    "authorUrl": "https://www.flickr.com/photos/prayitnophotography/54356841931/"
+  },
+  "philipsburg": {
+    "author": "David Stanley",
+    "file": "Cyrus Wathey Square (49872144976).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cyrus_Wathey_Square_(49872144976).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "george-town-grand-cayman": {
+    "author": "Lhb1239",
+    "file": "Cayman Islands National Museum - George Town, Grand Cayman.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cayman_Islands_National_Museum_-_George_Town,_Grand_Cayman.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "falmouth-jamaica": {
+    "author": "Concord",
+    "file": "Trelawny Parish Court House 01 2026 01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trelawny_Parish_Court_House_01_2026_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "ocho-rios": {
+    "author": "Breakyunit",
+    "file": "Dunns River Falls climb.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunns_River_Falls_climb.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "Breakyunit at the English Wikipedia"
+  },
+  "montego-bay": {
+    "author": "Balou46",
+    "file": "JM-montego-bay-nat-mus.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JM-montego-bay-nat-mus.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "amber-cove": {
+    "author": "Abrahami",
+    "file": "Fortaleza san felipe.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fortaleza_san_felipe.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "puerto-plata": {
+    "author": "Ronny Medina",
+    "file": "Plaza Independencia de Puerto Plata.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_Independencia_de_Puerto_Plata.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "belize-city": {
+    "author": "Danakosko",
+    "file": "Baron Bliss Lighthouse Monument, Belize City Belize photographed by Danakosko April 5,2008.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baron_Bliss_Lighthouse_Monument,_Belize_City_Belize_photographed_by_Danakosko_April_5,2008.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "key-west": {
+    "author": "Marc Averette",
+    "file": "Mallory Square.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mallory_Square.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "oranjestad-aruba": {
+    "author": "Natalie Liao Jen",
+    "file": "Willem III Toren Fort Zoutman (2).JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Willem_III_Toren_Fort_Zoutman_(2).JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "willemstad-curacao": {
+    "author": "Bjørn Christian Tørrissen",
+    "file": "Curacao-Queen-Emma-Bridge.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curacao-Queen-Emma-Bridge.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "kralendijk-bonaire": {
+    "author": "Leslie.Ket",
+    "file": "Fort-Oranje.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort-Oranje.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "bridgetown": {
+    "author": "regani",
+    "file": "Bridgetown barbados chamberlain bridge.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridgetown_barbados_chamberlain_bridge.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "castries": {
+    "author": "Gene93k",
+    "file": "Castries Market from Jeremie Street.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castries_Market_from_Jeremie_Street.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "st-johns-antigua": {
+    "author": "UKWiki",
+    "file": "Heritagequayantigua.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heritagequayantigua.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "basseterre": {
+    "author": "Dead.rabbit",
+    "file": "Berkeley Memorial 2025.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berkeley_Memorial_2025.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "road-town-tortola": {
+    "author": "Legis",
+    "file": "Main Street Road Town Tortola.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Street_Road_Town_Tortola.JPG",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "st-georges-grenada": {
+    "author": "dpursoo",
+    "file": "2009 07-28 St. George's Bay (4).JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_07-28_St._George%27s_Bay_(4).JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "roseau-dominica": {
+    "author": "Ted Rufus Ross",
+    "file": "The Dominica Museum.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Dominica_Museum.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene.",
+    "creditLine": "Ted Rufus Ross (RufusTeleStrat at en.wikipedia), original cropped by Blofeld"
+  },
+  "cabo-san-lucas": {
+    "author": "Thelmadatter",
+    "file": "SJCmunicipalhall01.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SJCmunicipalhall01.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "puerto-vallarta": {
+    "author": "Another Believer",
+    "file": "The Boy on the Seahorse, Malecón, Puerto Vallarta, 2014.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Boy_on_the_Seahorse,_Malec%C3%B3n,_Puerto_Vallarta,_2014.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "mazatlan": {
+    "author": "wittenbergman",
+    "file": "Catedral Basílica de la Inmaculada Concepción 2012-09-08 18-20-27.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_Bas%C3%ADlica_de_la_Inmaculada_Concepci%C3%B3n_2012-09-08_18-20-27.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "ensenada": {
+    "author": "José R. Quintanilla",
+    "file": "Bandera Monumental Ensenada.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandera_Monumental_Ensenada.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "progreso": {
+    "author": "Joaquín Martínez Rosado",
+    "file": "Casa de Montejo Merida enero 2012.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_de_Montejo_Merida_enero_2012.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  },
+  "shinko-sign": {
+    "author": "NEO-NEED",
+    "file": "YOKOHAMA HAMMERHEAD - D03a.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:YOKOHAMA_HAMMERHEAD_-_D03a.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and compressed to WebP. The display frame may crop the edges. No changes to the photographed scene."
+  }
+}

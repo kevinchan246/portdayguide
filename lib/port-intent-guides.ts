@@ -1,4 +1,5 @@
 import articleCovers from "./article-covers.json" with { type: "json" };
+import type { StoryPhotoId } from "@/components/StoryPhoto";
 
 export type PortIntentGuide = {
   sourcePortSlug: string;
@@ -27,6 +28,7 @@ export type PortIntentGuide = {
   sections: Array<{
     heading: string;
     paragraphs: string[];
+    photo?: { id: StoryPhotoId; afterIntro?: boolean };
     bullets?: string[];
     links?: Array<{ href: string; label: string; context: string }>;
   }>;
@@ -126,6 +128,7 @@ const guides: PortIntentGuide[] = [
     sections: [
       {
         heading: "Where the trip actually starts",
+        photo: { id: "mahahual-walk" },
         paragraphs: [
           "The ship does not place you on the road beside Mahahual. First comes the pier, then the Costa Maya visitor complex, and finally the signed exit and transport area. That first-mile sequence matters for anyone with limited walking tolerance or a fixed beach-club check-in.",
           "Use the cruise line's all-aboard time—not departure time—as the hard deadline. Photograph the port entrance or save a map pin before leaving so the return driver receives the exact destination rather than only “Costa Maya.”",
@@ -221,6 +224,7 @@ const guides: PortIntentGuide[] = [
     sections: [
       {
         heading: "What staying inside Costa Maya port is really like",
+        photo: { id: "costa-maya-port-pool", afterIntro: true },
         paragraphs: [
           "The port complex is designed to keep the day self-contained. Shops, restaurants, bars, pools, photo stops, and excursion dispatch sit beyond the pier. You avoid a road transfer and can start the return walk whenever conditions change.",
           "That convenience is also the compromise. On multi-ship days the complex can feel crowded and highly curated. Prices and atmosphere reflect a captive cruise market, and the pool or lounger you imagined may not be as calm as it looked before several ships unloaded.",
@@ -285,13 +289,14 @@ const guides: PortIntentGuide[] = [
     topic: "mahogany-bay-vs-coxen-hole",
     eyebrow: "Roatán terminal decision",
     title: "Mahogany Bay vs Coxen Hole: Roatán Cruise Ports Compared",
-    seoTitle: "Mahogany Bay vs Coxen Hole: Roatán Port Guide",
-    description: "Compare Roatán's Mahogany Bay and Coxen Hole cruise terminals by location, beach access, pickup rules, nearby atmosphere, and travel time to West Bay.",
-    lede: "Roatán has two main cruise terminals, and they are not interchangeable pickup points. Mahogany Bay is a resort-style Carnival-family complex on the south shore; the Port of Roatán sits in Coxen Hole, the island's capital and working town.",
-    quickAnswer: "Mahogany Bay is the easier stay-near-ship choice because its landscaped complex includes a cruise-passenger beach reached by a walking route or chairlift. Coxen Hole is better connected to local town life and independent operators. For West Bay, wildlife, or an island tour, either terminal still requires the correct pickup instructions and a substantial road-time buffer.",
-    reviewed: "October 9, 2026",
+    seoTitle: "Mahogany Bay (Isla Tropicale) vs Coxen Hole in Roatán",
+    description: "Find your Roatán cruise port by name. Compare the beach at Isla Tropicale (formerly Mahogany Bay) with Coxen Hole, including pickup points and West Bay drives.",
+    lede: "Roatán has two cruise ports. The name on your itinerary tells you whether you can walk to a beach or need a ride.",
+    quickAnswerHeading: "Is Isla Tropicale the same port as Mahogany Bay?",
+    quickAnswer: "Yes. Isla Tropicale is the new name for Mahogany Bay, where a path and a paid chairlift lead to the port beach. The Port of Roatán is in Coxen Hole, a separate town stop. Give your driver the terminal name and ship before agreeing on a pickup point.",
+    reviewed: "December 30, 2026",
     facts: [
-      { label: "Mahogany Bay", value: "South-shore cruise complex with port beach" },
+      { label: "Isla Tropicale", value: "Formerly Mahogany Bay, with a port beach" },
       { label: "Coxen Hole", value: "Capital-town terminal with local street access" },
       { label: "West Bay planning", value: "About 20 min from Coxen; 30 min from Mahogany in light traffic" },
       { label: "Return buffer", value: "PortdayGuide protects 120 min ship-side" },
@@ -306,36 +311,37 @@ const guides: PortIntentGuide[] = [
     },
     sections: [
       {
-        heading: "Mahogany Bay: easiest when the port is the destination",
+        heading: "Can you walk to the beach at Isla Tropicale?",
         paragraphs: [
-          "Mahogany Bay was built as a contained cruise environment with landscaping, shops, food, bars, excursion areas, and a private beach for cruise passengers. The Roatán Tourism Bureau describes access to the beach by walking trail or chairlift. This makes it the clear low-transfer option for travelers who want sun and water without crossing the island.",
-          "Independent operator pickup may be outside the controlled port gate rather than beside the ship. Read the operator's directions literally, allow for the walk, and do not assume a sign saying “Mahogany Bay” means the same meeting area used by cruise-line excursions.",
+          "From the main plaza, follow the shaded path to Tropicale Beach or buy a chairlift pass for the ride over the trees. The Mangrove Bay pool, shops and food stands are also within the cruise complex. You can spend the day here without a road transfer.",
+          "For an independent tour, ask whether the driver meets you inside the complex or beyond the exit gate. Allow time for the walk, especially if someone in your group needs a step-free route.",
         ],
       },
       {
-        heading: "Coxen Hole: closer to town and independent operators",
+        heading: "What can you do near the Coxen Hole terminal?",
+        photo: { id: "coxen-hole-port" },
         paragraphs: [
-          "The Port of Roatán opens into Coxen Hole, the island's capital. Local shops, eateries, taxis, and tour dispatch are closer to daily island activity than at Mahogany Bay. The Tourism Bureau also identifies direct transport links toward West End, West Bay, Sandy Bay, and other island zones.",
-          "Coxen Hole is not automatically a beach day. West Bay and the reef still need road transport, and the terminal area does not replace a confirmed beach-club or boat meeting point. Use the exact terminal name in every message with a driver or operator.",
+          "The Port of Roatán opens into Coxen Hole, the island’s capital. Stay near the waterfront for local shops and a meal. If you want to swim at West Bay or catch a boat in West End, arrange a ride from the terminal.",
+          "Ask the driver to confirm the name of the beach club or boat dock. West End and West Bay are separate destinations, and a booking that says only “west side” leaves the drop-off unclear.",
         ],
         links: [{ href: "/ports/roatan/west-bay-beach-from-cruise-port", label: "Plan West Bay Beach from either Roatán terminal", context: "Heading to the beach rather than staying near the ship?" }],
       },
       {
-        heading: "Do not choose a terminal—the cruise line does",
+        heading: "What if your ticket only says Roatán?",
         paragraphs: [
-          "Travelers often search which port is “better,” but the practical task is learning which one their ship uses. Carnival Corporation brands commonly use Mahogany Bay, while Royal Caribbean, Norwegian, MSC, and others commonly use Coxen Hole; assignments and operational changes still happen, so the itinerary and operator confirmation control.",
-          "Some 2026 materials may also use the name Isla Tropicale for the Mahogany Bay development. Treat that as a naming update, not a third Roatán terminal. If the cruise document, tour voucher, and map pin disagree, ask the operator to restate the pickup using the ship name and terminal gate.",
+          "Start with the port name in your cruise line’s arrival instructions. If they list only “Roatán,” ask the cruise line to confirm the berth before booking a ride. The cruise brand alone cannot confirm the gate.",
+          "Carnival’s May 2026 announcement identifies Isla Tropicale as the former Mahogany Bay. An older voucher may still use that name. If your voucher says Coxen Hole and your ship is due at Isla Tropicale, ask the operator for a new meeting pin and walking directions.",
         ],
       },
     ],
     comparison: {
       heading: "Roatán terminal comparison",
-      columns: ["Decision", "Mahogany Bay", "Coxen Hole"],
+      columns: ["Decision", "Isla Tropicale (Mahogany Bay)", "Coxen Hole"],
       rows: [
         ["Setting", "Landscaped cruise complex", "Working capital-town waterfront"],
         ["Near-port beach", "Cruise-passenger beach in the complex", "No equivalent terminal beach"],
         ["Independent pickup", "Often involves the terminal exit or outside gate", "More direct access to taxis and independent operators"],
-        ["Best no-tour day", "Beach, pool-style amenities, food, shopping", "Local town browse and driver-led island route"],
+        ["Best no-tour day", "Tropicale Beach or the Mangrove Bay pool", "Waterfront shops and a local meal"],
         ["West Bay", "Plan about 30 min in light traffic", "Plan about 20 min in light traffic"],
       ],
     },
@@ -346,7 +352,7 @@ const guides: PortIntentGuide[] = [
       { title: "Choose one island zone", text: "West Bay, West End, wildlife, and east-island stops should not all be stacked into a short call." },
       { title: "Keep the largest return margin", text: "Roatán's narrow roads justify an earlier return than the map distance suggests." },
     ],
-    decision: "If the ship uses Mahogany Bay and your goal is a simple beach day, staying near the terminal is genuinely competitive. If the goal is West Bay, wildlife, reef, or local island life, compare excursions by exact terminal pickup rather than by headline price.",
+    decision: "At Isla Tropicale, you can walk to the port beach. At Coxen Hole, plan a short town visit or arrange a ride to the beach. For an island tour from either port, confirm the exact gate and return time before comparing prices.",
     viator: {
       heading: "A private driver option for a terminal-specific route",
       copy: "The verified listing below offers pickup from a Roatán cruise port and private transport for 1–6 hours. Its displayed starting price is per group for up to six travelers, not per person. Before paying, select the date and vehicle, name Mahogany Bay/Isla Tropicale or Coxen Hole, request the exact pickup instructions, and set the return time. This is transport, not a beach pass or attraction ticket.",
@@ -357,12 +363,15 @@ const guides: PortIntentGuide[] = [
       productCodes: ["113828P11"],
     },
     sources: [
+      { label: "Carnival Cruise Line on Isla Tropicale", url: "https://www.carnival-news.com/2026/05/21/carnival-cruise-line-unveils-new-pool-area-and-brand-identity-for-roatan-destination-isla-tropicale", note: "Destination name and amenities announced on May 21, 2026." },
+      { label: "Isla Tropicale port guide to Tropicale Beach", url: "https://www.islatropicaleport.com/mahogany-beach/", note: "Shaded walking path from the plaza and paid chairlift access." },
+      { label: "Discover Roatán beach excursion", url: "https://discoverroatan.net/west-bay-beach-excursion/", note: "Operator estimates for reaching West Bay from each terminal." },
       { label: "Roatán Tourism Bureau terminal guide", url: "https://roatantourismbureau.com/community-updates/cruise-ports-roatan-coxen-hole-mahogany-bay", note: "Terminal locations, cruise-line patterns, amenities, and transport context." },
       { label: "Roatán Tourism Bureau", url: "https://roatantourismbureau.com/", note: "Local destination and cruise schedule context." },
       { label: "Viator private transport listing 113828P11", url: "https://www.viator.com/tours/Roatan/Roatan-Private-Transfers-Airport-Cruise-Port-or-Hotel/d4132-113828P11", note: "Cruise-port pickup, private-transport scope, duration, group pricing unit, accessibility and cancellation terms checked October 9, 2026." },
       { label: "PortdayGuide Roatán hub", url: "/ports/roatan", note: "Return buffer, mobility, weather, and activity planning." },
     ],
-    modified: "2026-10-09",
+    modified: "2026-12-30",
   },
   {
     sourcePortSlug: "roatan",
@@ -372,14 +381,14 @@ const guides: PortIntentGuide[] = [
     eyebrow: "Roatán beach transport decision",
     title: "West Bay Beach From Roatán Cruise Port: Transport & Timing",
     seoTitle: "How to Get to West Bay Beach From Roatán Cruise Port",
-    description: "How to get to West Bay Beach from Mahogany Bay or Coxen Hole, with realistic drive times, taxi and transfer choices, beach access, and a safe return plan.",
-    lede: "West Bay is Roatán's headline beach and reef zone, but it is not the beach attached to Mahogany Bay. Reaching it means a road transfer from either cruise terminal and a deliberate return plan.",
+    description: "Compare taxis and round-trip transfers to West Bay Beach from Coxen Hole or Isla Tropicale (Mahogany Bay), with drive times, day passes and return pickups.",
+    lede: "West Bay Beach is a drive from either Roatán cruise port. Ask for your beach club by name to avoid a mix-up with West End or the beach at Isla Tropicale.",
     quickAnswerHeading: "How do you get to West Bay Beach from the cruise port?",
-    quickAnswer: "Plan roughly 20 minutes from Coxen Hole or 30 minutes from Mahogany Bay in light traffic, then add pickup and congestion time. For a cruise day, a round-trip transfer or port-aware driver is usually stronger than relying on two unrelated taxi rides. Leave West Bay early enough to be ship-side about two hours before official all-aboard when roads are busy or weather is changing.",
-    reviewed: "September 2026",
+    quickAnswer: "Take a taxi or book a round-trip transfer to a named West Bay beach entrance. Discover Roatán estimates about 20 minutes by road from Coxen Hole and 30 minutes from Isla Tropicale (formerly Mahogany Bay). Allow extra time for the walk to pickup, traffic and the return to your ship.",
+    reviewed: "December 30, 2026",
     facts: [
       { label: "From Coxen Hole", value: "About 20 min in light traffic" },
-      { label: "From Mahogany Bay", value: "About 30 min in light traffic" },
+      { label: "From Isla Tropicale", value: "About 30 min in light traffic" },
       { label: "Comfortable beach block", value: "3–4 hours plus transfers" },
       { label: "Return rule", value: "Protect the full Roatán 120-min margin" },
     ],
@@ -410,8 +419,8 @@ const guides: PortIntentGuide[] = [
       {
         heading: "How much return time should you keep from West Bay?",
         paragraphs: [
-          "The outward ride often feels easy because everyone is leaving the port. The return can concentrate beach departures, island traffic, and weather at the same time. Treat the quoted drive time as a best-case movement estimate, not the full buffer.",
-          "PortdayGuide uses a 120-minute ship-side margin for Roatán. A conservative plan leaves West Bay earlier than that margin so there is time for road travel, the terminal gate, and the walk to the ship. Do not add a sanctuary, zipline, and island loop unless one operator controls the complete route and the ship window clearly supports it.",
+          "For a 5 pm all-aboard, PortdayGuide’s suggested two-hour margin puts you back at the ship by 3 pm. Work backward from 3 pm to cover the terminal walk, the drive, any traffic and the wait for your vehicle.",
+          "For example, if your driver recommends allowing an hour from the beach pickup to the ship, be ready to leave by 2 pm. Move the pickup earlier if the forecast worsens or several ships are due to leave together. Drop any extra stops that would cut into that time.",
         ],
       },
     ],
@@ -446,7 +455,7 @@ const guides: PortIntentGuide[] = [
       { label: "PortdayGuide Roatán hub", url: "/ports/roatan", note: "Full port-return and weather framework." },
       { label: "Mahogany Bay vs Coxen Hole guide", url: "/ports/roatan/mahogany-bay-vs-coxen-hole", note: "Terminal-specific pickup rules and the practical differences between Roatán's two cruise ports." },
     ],
-    modified: "2026-09-07",
+    modified: "2026-12-30",
   },
   {
     sourcePortSlug: "cozumel",
@@ -483,6 +492,7 @@ const guides: PortIntentGuide[] = [
       },
       {
         heading: "International Pier and Puerta Maya: south of town",
+        photo: { id: "cozumel-puerta-maya", afterIntro: true },
         paragraphs: [
           "International Pier, often labeled SSA, and Puerta Maya sit in the southern cruise corridor. Local Cozumel guidance places both about a short taxi ride from the main square. They are near each other but are still separate terminals with different gates and meeting landmarks.",
           "Puerta Maya is a large cruise complex with shops, dining, and current port schedules on its official site. International Pier has its own shopping and taxi area. For independent excursions, “meet outside the port” may mean crossing the full terminal area and gate before seeing the operator's sign.",
@@ -535,13 +545,13 @@ const guides: PortIntentGuide[] = [
     template: "cozumel-taxi",
     eyebrow: "Cozumel ground-transport decision",
     title: "Cozumel Taxi Rates From Each Cruise Terminal",
-    seoTitle: "Cozumel Taxi Rates From Cruise Ports: 2026 Guide",
-    description: "Compare Cozumel taxi fares by cruise pier and party size, calculate your round-trip group budget, and decide when a private driver is worth booking.",
-    lede: "Cozumel taxis do not use meters for cruise-port trips. Fares are organized by origin, destination zone, and group size, which is why a price copied from another pier or another passenger count can be wrong.",
-    quickAnswerHeading: "How much should your group budget for Cozumel taxis?",
-    quickAnswer: "For 1–4 passengers, Paradise Beach publishes an estimate of about US$16 per taxi each way without naming a starting pier. Nachi Cocom lists US$20 from Puerta Maya or International Pier and US$22 from Punta Langosta, one way per cab. These are venue-published estimates, not verified September 2026 terminal tariffs. Confirm your pier's fare, the return ride and any admission costs before comparing a private driver.",
-    reviewed: "September 2026",
-    modified: "2026-09-21",
+    seoTitle: "Cozumel Taxi Rates by Cruise Pier and Beach Club",
+    description: "See one-way taxi estimates for 1–4 people to Paradise Beach and Nachi Cocom from Cozumel cruise ports. Calculate the round-trip cost for your group.",
+    lede: "Start with your cruise pier, destination and group size. Use the calculator to compare two taxi rides with a private driver.",
+    quickAnswerHeading: "Are Cozumel taxi fares per person or per cab?",
+    quickAnswer: "For 1–4 people, Nachi Cocom quotes US$20 per taxi one way from Puerta Maya or International Pier and US$22 from Punta Langosta. Paradise Beach estimates about US$16 per taxi each way without naming a pier. Check the current fare board and confirm the return price separately.",
+    reviewed: "December 30, 2026",
+    modified: "2026-12-30",
     facts: [
       { label: "Meter", value: "No; cruise fares use posted destination pricing" },
       { label: "Base group", value: "Commonly up to 4 passengers" },
@@ -560,8 +570,8 @@ const guides: PortIntentGuide[] = [
       {
         heading: "How Cozumel taxi pricing works",
         paragraphs: [
-          "The cruise terminals use destination-based pricing rather than a meter. The fare changes with the starting pier, destination, and passenger count. Local Cozumel references state that the cruise-pier schedule commonly includes up to four passengers, while larger parties pay more or use a van.",
-          "Read the board at the taxi stand because online tables can lag changes. Point to the destination, state the number of passengers, ask whether the amount is the total for the vehicle, and confirm the currency. Photographing the board is useful for the return conversation, but the return may begin in a different fare zone.",
+          "If the dispatcher confirms US$20 for four people from Puerta Maya to Nachi Cocom, each person pays US$5 for the outward ride. A fifth passenger could change the vehicle or the fare. Ask for a new total before splitting the bill.",
+          "At the stand, ask “How much for all of us, one way, in pesos or dollars?” In Spanish, try “¿Cuánto cuesta para todos, solo ida? ¿Pesos o dólares?” Save the terminal name for your return.",
         ],
       },
       {
@@ -608,10 +618,10 @@ const guides: PortIntentGuide[] = [
       campaign: "pdg-cozumel-taxi-rates",
     },
     sources: [
-      { label: "Paradise Beach official FAQ", url: "https://www.paradisebeachcozumel.com/faqs", note: "Venue taxi estimate for 1–4 people and return-taxi guidance; origin pier and fare effective date are unspecified. Checked September 21, 2026." },
-      { label: "Nachi Cocom official FAQ", url: "https://cozumelnachicocom.com/faqs/", note: "Per-cab estimates by departure pier and excluded transport; fares are subject to change. Checked September 21, 2026." },
+      { label: "Paradise Beach official FAQ", url: "https://www.paradisebeachcozumel.com/faqs", note: "Venue taxi estimate for 1–4 people and return-taxi guidance; origin pier and fare effective date are unspecified. Checked December 30, 2026." },
+      { label: "Nachi Cocom official FAQ", url: "https://cozumelnachicocom.com/faqs/", note: "Per-cab estimates by departure pier and excluded transport; fares are subject to change. Checked December 30, 2026." },
       { label: "Mr. Sancho's official day pass", url: "https://mrsanchos.com/activity/mr-sanchos-beach-club-all-inclusive-day-pass/", note: "The venue's own all-inclusive pass excludes transportation. Checked September 21, 2026." },
-      { label: "EverythingCozumel taxi table", url: "https://everythingcozumel.com/taxis-city/", note: "May 2025 third-party reference for the remaining destinations; not a verified September 2026 fare board." },
+      { label: "EverythingCozumel taxi table", url: "https://everythingcozumel.com/taxis-city/", note: "Historical third-party estimates from May 2025. Confirm current prices at the stand." },
       { label: "Puerta Maya taxi information", url: "https://www.puertamayaport.com/taxi-and-rental-car-information/", note: "Official terminal taxi contact; this page does not publish current fares." },
       { label: "Private island tour inclusions", url: "https://cozumelcruiseexcursions.com/cozumel/cozumel-private-island-tours/", note: "Seller example of passenger bands, reserved hours, driver/guide and excluded admissions; individual Viator listings have their own terms." },
       { label: "PortdayGuide terminal comparison", url: "/ports/cozumel/which-cruise-terminal", note: "How to identify the correct fare origin and pickup gate." },
@@ -623,11 +633,12 @@ const guides: PortIntentGuide[] = [
     topic: "tender-guide",
     eyebrow: "Grand Cayman tender decision",
     title: "Grand Cayman Tender Guide: George Town Timing & Pickup",
-    seoTitle: "Grand Cayman Tender Guide: George Town Cruise Port",
-    description: "How tendering works in George Town, Grand Cayman, how it changes pickup times, which terminals are used, and how early to return for the last tender.",
-    lede: "Grand Cayman is not a walk-off pier call. Ships anchor offshore and move passengers to George Town by tender, so scheduled arrival is not the same as the time you can meet a driver or tour.",
-    quickAnswer: "Expect a tender boat from the anchored ship to one of the closely grouped George Town landings, commonly North, South, or Royal Watler. Tender priority, queues, sea conditions, and ship clearance can delay the usable start. For an independent booking, follow the operator's cruise-specific meeting instructions and return to the landing well before the cruise line's last-tender deadline.",
-    reviewed: "July 2026",
+    seoTitle: "Grand Cayman Tenders: George Town, Spotts and Pickups",
+    description: "Find Grand Cayman tender landings in George Town, what to do if your ship uses Spotts, and how to time a tour pickup and return for the last tender.",
+    lede: "Cruise ships anchor offshore in Grand Cayman. Your first ride is a tender boat, so allow time between ship arrival and an onshore pickup.",
+    quickAnswerHeading: "Where do cruise tenders land in Grand Cayman?",
+    quickAnswer: "Most Grand Cayman tenders land in George Town at North, South or Royal Watler. Weather can move the landing to Spotts. Confirm the landing with your ship before meeting a driver, and use the ship’s last-tender time to plan your return.",
+    reviewed: "December 30, 2026",
     facts: [
       { label: "Port type", value: "Tender; ships anchor offshore" },
       { label: "George Town landings", value: "North, South, and Royal Watler area" },
@@ -645,6 +656,7 @@ const guides: PortIntentGuide[] = [
     sections: [
       {
         heading: "What tendering changes in the morning",
+        photo: { id: "george-town-from-ship" },
         paragraphs: [
           "A published 8:00 a.m. arrival means the ship is scheduled to reach the anchorage. It does not promise that every passenger will stand in George Town at 8:00. The ship must clear, tenders must load, and cruise-line excursions or priority groups may disembark first.",
           "Independent operators familiar with Grand Cayman usually write pickup rules around the actual tender. Prefer instructions such as “meet after you come ashore” with a named landmark and contact method over a rigid time that assumes immediate disembarkation.",
@@ -652,17 +664,17 @@ const guides: PortIntentGuide[] = [
         bullets: ["Read the ship's tender-ticket or priority procedure", "Keep the operator's contact and meeting image offline", "Do not use the ship's arrival time as the pickup promise", "Tell the operator if the tender queue or sea state changes"],
       },
       {
-        heading: "Where tenders arrive in George Town",
+        heading: "What if your tender lands at Spotts instead of George Town?",
         paragraphs: [
-          "George Town uses closely grouped waterfront tender facilities commonly identified as North, South, and Royal Watler. They place passengers near central George Town, but a tour vendor's meeting point may be outside the immediate landing or at a separate dispatch area.",
-          "The landings are close enough that a mistaken terminal is fixable more easily than at a multi-pier island such as Cozumel, yet it still costs time in a crowded arrival. Match the operator's map or landmark rather than looking only for a company name among dozens of signs.",
+          "North, South and Royal Watler are separate stops along the George Town waterfront. Read the sign as you leave the landing and compare it with the meeting point on your voucher. Your driver may wait outside a different exit.",
+          "If the ship announces Spotts, contact the operator before leaving the landing. Spotts is outside downtown George Town. Ask whether the driver can collect you there, whether the price changes and where to meet for the return tender.",
         ],
       },
       {
         heading: "The return is controlled by the last tender",
         paragraphs: [
           "All-aboard and last-tender instructions from the cruise line are the controlling deadlines. The return trip may include road traffic, a walk through George Town, security, a tender queue, and the boat ride. Arriving at the waterfront at the deadline is not a safe plan.",
-          "PortdayGuide protects a large margin in Grand Cayman because the tender is an extra moving part. For Seven Mile Beach, return to George Town early. For Stingray City or other boat tours, use an operator that explicitly serves cruise passengers and states how it handles a delayed tender and return timing.",
+          "Return to the landing your ship designates, even if a beach transfer normally ends in George Town. For Stingray City and other boat tours, confirm how the operator handles a late arrival and what time you will be back at the tender queue.",
         ],
         links: [{ href: "/ports/grand-cayman/seven-mile-beach-from-port", label: "Choose a Seven Mile Beach access and return transport", context: "Planning an independent beach visit after the tender?" }],
       },
@@ -671,7 +683,7 @@ const guides: PortIntentGuide[] = [
       heading: "Tender-aware booking choices",
       columns: ["Booking type", "Timing strength", "What must be written"],
       rows: [
-        ["Cruise-line excursion", "Priority and ship coordination are strongest", "Meeting deck/time and return instruction"],
+        ["Cruise-line excursion", "Ask whether priority tendering applies", "Meeting deck/time and return instruction"],
         ["Cruise-specialist local tour", "Often adapts to actual tender arrival", "Named landing area, contact, last return"],
         ["Generic timed tour", "Weakest for early fixed starts", "Late-arrival policy and exact meeting point"],
         ["DIY taxi or bus", "Flexible outward trip", "Your own leave-by time for the waterfront"],
@@ -692,10 +704,12 @@ const guides: PortIntentGuide[] = [
       campaign: "pdg-grand-cayman-tender-guide",
     },
     sources: [
+      { label: "Port Authority of the Cayman Islands", url: "https://www.caymanport.com/port-of-george-town-closed-2/", note: "Example of a weather diversion to Spotts in January 2020. Follow your ship’s instructions for today’s landing." },
       { label: "Cayman Islands official tourism: George Town", url: "https://www.visitcaymanislands.com/things-to-do/popular-attractions/george-town", note: "Official George Town and cruise-arrival context." },
       { label: "Grand Cayman terminal overview", url: "https://www.cruisecritic.com/articles/grand-cayman-cruise-port-terminal-information", note: "Cross-check for tender status and the grouped waterfront terminals." },
       { label: "PortdayGuide Grand Cayman hub", url: "/ports/grand-cayman", note: "Return buffer, top activities, and weather fallback." },
     ],
+    modified: "2026-12-30",
   },
   {
     sourcePortSlug: "george-town-grand-cayman",
@@ -705,11 +719,11 @@ const guides: PortIntentGuide[] = [
     eyebrow: "Grand Cayman beach transport decision",
     title: "Seven Mile Beach From Grand Cayman Cruise Port",
     seoTitle: "How to Get to Seven Mile Beach From Grand Cayman Port",
-    description: "How to get to Seven Mile Beach from Grand Cayman's George Town tender port by taxi, public bus, or transfer, with access points, fares, and a safe return plan.",
-    lede: "Seven Mile Beach is close to George Town but not one single entrance with one set of facilities. The right plan chooses a specific access point and leaves enough time for road traffic and the tender back to the ship.",
+    description: "Compare taxis and buses from George Town to Seven Mile Beach. Find the Edward Street bus depot, choose a beach entrance and plan for the last tender.",
+    lede: "Choose a beach entrance before leaving George Town. The closest drop-off may be a long walk from the shade, restrooms or chairs you want.",
     quickAnswerHeading: "How do you get to Seven Mile Beach from the cruise port?",
-    quickAnswer: "From central George Town, Seven Mile Beach is about a 10-minute drive in light traffic. Taxis are simplest; public bus routes 1 and 2 serve the Seven Mile Beach/West Bay corridor and official fares start at CI$2.50. Choose a named access such as Governor's Beach or Cemetery Beach, check facilities, and return to the tender area well before the cruise line's last-tender time.",
-    reviewed: "September 2026",
+    quickAnswer: "From the George Town tender landing, take a taxi to a named access point such as Governor’s Beach, or catch bus 1 or 2 toward West Bay from the Edward Street depot beside the public library. If your ship tenders to Spotts, arrange a ride from there instead.",
+    reviewed: "December 30, 2026",
     facts: [
       { label: "Light-traffic drive", value: "About 10 min from George Town center" },
       { label: "Public bus", value: "Routes 1 and 2; fares start at CI$2.50" },
@@ -728,15 +742,15 @@ const guides: PortIntentGuide[] = [
       {
         heading: "Which Seven Mile Beach access should cruise passengers use?",
         paragraphs: [
-          "Seven Mile Beach is a coastline, not a single attraction gate. Governor's Beach is an official public access known for sand, water, and some natural shade; Cemetery Beach is another public access farther north. Hotel and beach-club areas may attach chairs, food, restrooms, or fees to their facilities even though the shoreline itself is public.",
-          "Ask what matters to your group: restroom, restaurant, chair rental, reliable taxi pickup, snorkeling, shade, or the shortest ride. A driver who hears only “Seven Mile Beach” may choose a convenient commercial stop that is not the quiet public beach you expected.",
+          "For a swim and some natural shade, ask for Governor’s Beach beside the Governor’s residence. Cemetery Beach is another public access farther north. Agree on the entrance where your driver will meet you for the return.",
+          "If you need a restroom, a chair or lunch, check the facilities at a specific beach club before you leave. Access to the public shoreline does not include the use of hotel equipment.",
         ],
       },
       {
         heading: "How to get to Seven Mile Beach from George Town",
         paragraphs: [
           "A taxi is the strongest cruise-day choice for families, mobility needs, beach gear, or anyone who wants a specific access point. Agree on the destination and fare before leaving, and ask how to arrange the return. Shared cruise-day vans may also operate, but confirm the exact beach and price.",
-          "The Cayman Islands Department of Tourism states that public bus routes 1 and 2 connect George Town with Seven Mile Beach and West Bay, with fares starting at CI$2.50. Buses can be flagged along the route and accept Cayman or U.S. dollars. The lower price comes with less control over waiting, stop location, space, and return timing.",
+          "Look for the yellow route 1 or lime green route 2 marking. Ask which stop is closest to your beach entrance and where to flag a bus back to George Town. Keep enough time and cash for a taxi if the bus fills up.",
         ],
       },
       {
@@ -781,12 +795,14 @@ const guides: PortIntentGuide[] = [
       urlTerms: ["Grand Cayman"],
     },
     sources: [
+      { label: "Cayman Islands Public Transport Unit", url: "https://www.caymantransport.ky/transportation-services/bus-depot", note: "Location of the George Town bus depot on Edward Street." },
+      { label: "Cayman Islands tourism guide to Governor’s Beach", url: "https://www.visitcaymanislands.com/en-gb/things-to-do/beaches/governor-s-beach", note: "Location and natural shade at this Seven Mile Beach access point." },
       { label: "Cayman Islands official transport guide", url: "https://www.visitcaymanislands.com/planning/getting-around", note: "Public bus routes, starting fare, payment, and operating context." },
       { label: "Official George Town guide", url: "https://www.visitcaymanislands.com/things-to-do/popular-attractions/george-town", note: "Official 10-minute light-traffic drive estimate from George Town." },
       { label: "Official Seven Mile Beach guide", url: "https://www.visitcaymanislands.com/things-to-do/beaches/seven-mile-beach", note: "Beach identity and public-access context." },
       { label: "Grand Cayman tender guide", url: "/ports/grand-cayman/tender-guide", note: "Tender arrival, last-tender timing, and George Town landing-area planning." },
     ],
-    modified: "2026-09-06",
+    modified: "2026-12-30",
   },
   {
     sourcePortSlug: "yokohama-tokyo",
@@ -854,8 +870,8 @@ const guides: PortIntentGuide[] = [
     description: "Compare trains, taxis, and private transfers from Tokyo hotels to Yokohama cruise terminals, with luggage advice and routes for Osanbashi, Shinko, and Daikoku.",
     lede: "Walk from the train to Osanbashi or Shinko. For Daikoku, plan a taxi or a confirmed cruise transfer.",
     quickAnswerHeading: "How do I get from Tokyo to Yokohama Cruise Terminal?",
-    quickAnswer: "Take a local train toward Motomachi-Chukagai. Look for the pier on your cruise documents.",
-    reviewed: "December 2026",
+    quickAnswer: "From Tokyo Station, take the JR Tokaido Line to Yokohama and change to the Minatomirai Line. Get off at Nihon-odori for Osanbashi or Bashamichi for Shinko. For Daikoku, take a taxi from Motomachi-Chukagai or use a confirmed cruise transfer.",
+    reviewed: "December 30, 2026",
     facts: [
       { label: "Journey direction", value: "Tokyo hotel or city → Yokohama cruise terminal" },
       { label: "Terminal check", value: "Osanbashi, Shinko, or Daikoku" },
@@ -891,13 +907,14 @@ const guides: PortIntentGuide[] = [
       { label: "Yokohama cruise port guide", url: "/ports/yokohama-tokyo", note: "Wider terminal context and planning a stay around your cruise." },
     ],
     faqs: [
+      { question: "How long does it take from Tokyo Station to Osanbashi?", answer: "Osanbashi lists about 25 minutes by JR to Yokohama, 6 minutes to Nihon-odori and 7 minutes on foot. Those 38 minutes exclude the station change, train waits, luggage handling and check-in. Leave extra time before your assigned arrival window." },
       { question: "Can I take a train from Tokyo to Yokohama Cruise Terminal?", answer: "Yes, with a final connection that depends on your terminal. For Osanbashi, travel from Tokyo Station on the JR Tokaido Line to Yokohama, then take the Minatomirai Line to Nihon-odori and walk. Shinko uses a different station connection; Daikoku needs onward road transport." },
       { question: "Is a train or private transfer better with cruise luggage?", answer: "Rail works when you can manage every bag through stations and the final connection. A taxi or private transfer can simplify the trip with heavy luggage or limited mobility. Confirm vehicle capacity for both passengers and bags, and request any accessibility arrangements before booking." },
       { question: "Are Osanbashi, Shinko, and Daikoku the same cruise terminal?", answer: "No. They are separate terminals. Nihon-odori serves Osanbashi; Bashamichi is a walking option for Shinko; Daikoku requires an onward road connection. Give your driver or transfer operator the exact terminal shown in your cruise documents." },
       { question: "What time should I arrive at Yokohama Cruise Terminal?", answer: "Follow the assigned arrival window and final check-in or boarding deadline in your cruise documents, allowing for transport, luggage handling, and delays. Daikoku specifically asks passengers to arrive after the time set by their organizer. The ship’s departure time is not your terminal arrival deadline." },
     ],
     published: "2026-09-10",
-    modified: "2026-12-21",
+    modified: "2026-12-30",
   },
   {
     sourcePortSlug: "yokohama-tokyo",

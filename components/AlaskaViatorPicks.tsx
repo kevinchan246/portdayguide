@@ -35,7 +35,7 @@ export function AlaskaViatorPicks() {
           <ViatorPrice key={product.productCode} product={product} />
           <a className="tour-link" data-affiliate-placement="alaska-products" data-affiliate-product={product.productCode}
             href={product.productUrl} target="_blank" rel="sponsored nofollow noopener"
-            aria-label={`${product.title} in ${product.portName}, opens on Viator`}><b>View excursion ↗</b></a>
+            aria-label={`${product.title} in ${product.portName}, opens on Viator`}><b>View excursion <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a>
         </div>
       </article>;
     })}

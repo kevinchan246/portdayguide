@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { loadViatorProducts } from "@/lib/viator-client";
 import { portPath } from "@/lib/seo";
 
-export function ViatorDestinationLink({ portSlug, portName, className }: { portSlug: string; portName: string; className: string }) {
+export function ViatorDestinationLink({ portSlug, portName, className, compact = false }: { portSlug: string; portName: string; className: string; compact?: boolean }) {
   const [link, setLink] = useState<{ slug: string; url: string } | null>(null);
   const url = link?.slug === portSlug ? link.url : "";
   useEffect(() => {
@@ -14,6 +14,6 @@ export function ViatorDestinationLink({ portSlug, portName, className }: { portS
       .catch(() => undefined);
     return () => { active = false; };
   }, [portSlug]);
-  if (!url) return <a className={className} href={`${portPath(portSlug)}#top-things`}>See matched {portName} tours in the port guide <span aria-hidden="true">→</span></a>;
-  return <a className={className} href={url} data-affiliate-placement={`directory-${portSlug}`} target="_blank" rel="sponsored nofollow noopener">Check live {portName} options on Viator <span aria-hidden="true">↗</span></a>;
+  if (!url) return <a className={className} href={`${portPath(portSlug)}#top-things`}>{compact ? "Compare excursions" : `See matched ${portName} tours in the port guide`} <span aria-hidden="true">→</span></a>;
+  return <a className={className} href={url} data-affiliate-placement={`directory-${portSlug}`} target="_blank" rel="sponsored nofollow noopener">{compact ? "See tours on Viator" : `Check live ${portName} options on Viator`} <span aria-hidden="true">↗</span></a>;
 }

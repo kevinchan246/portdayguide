@@ -1,6 +1,6 @@
 # PortdayGuide operating instructions
 
-## Current operating plan — December 29, 2026
+## Current operating plan — December 30, 2026
 
 The owner authorized ongoing site improvements, verified production releases and recurring Pinterest publication without item-by-item approval. This section supersedes the earlier trial dates, cadence, publication limits, screenshot holds and read-only reporting instructions. Retain the source, privacy, testing and account safeguards below.
 
@@ -8,7 +8,15 @@ The owner authorized ongoing site improvements, verified production releases and
 - At each run, compare the health report’s actual checkedAt in Chicago and the checked commit with production. If the report is late, unavailable, failing or outdated, run the read-only site check or inspect the affected public pages, feed and endpoints directly. Document what was checked. Do not infer downtime from a delayed report.
 - Saturday maintenance reviews both Pins, the new article and the separate page improvement. Privately compare the latest two complete seven-day periods for traffic, search and outbound clicks, bookings, cancellations and earned and paid commissions where available. State date ranges and missing evidence. Verify the production deploy, the daily checks, booking paths, image integrity, search coverage when available and the outcome of growth work. Repair confirmed issues and verify the result. Do not double-publish or reopen retired jobs.
 - Distinguish supplying a Pin in production RSS from seeing it on Pinterest. Record outbound clicks, bookings and paid commission separately in private. Compare complete periods before deciding what to expand.
-- The daily health report separates units supplied directly, units available for a reader to check, and items with neither route. A selection control alone does not prove a successful lookup. Leave VIATOR_BULK_PRICING unset unless the provider grants access to bulk schedules, then enable with the value true. If coverage is sparse, verify that selecting an individual listing can resolve the unit, or that the card still invites confirmation on Viator. Do not fetch full details for every listing, infer units from titles or navigate sponsored links in monitoring.
+- The daily health report distinguishes prices with a supplied unit, a signed lookup, or neither. A signed lookup alone does not prove success. On first load, verify that rendered prices automatically show per person or per group with the amount, or indicate when the unit is unavailable. Leave VIATOR_BULK_PRICING unset unless the provider grants access to bulk schedules, then enable with the value true. Do not fetch details for the full catalogue, infer units from titles or navigate sponsored links in monitoring.
+
+### Photographs in articles
+
+- Every new or revised port guide, planning article and blog post needs at least one genuine photograph within the text, next to a decision it clarifies. Choose a recognizable entrance, a pier, a transfer point or the actual view described. A second angle is useful when readers need to distinguish two places. Skip decorative filler.
+- Keep substantial route advice and simple diagrams for timing and choices. Covers, related cards, booking thumbnails, maps, illustrations and generated images do not count. Keep editorial photography separate from affiliate links. Mention the year when a past scene might be mistaken for current access, signage or prices.
+- Verify the subject, original source, commercial reuse rights, attribution and any license conditions. Use a distinct original and store the credit and changes. Use local compressed WebP with intrinsic dimensions, meaningful alt text and lazy loading. Preserve the useful part of the frame at phone and desktop widths.
+- Use GuidePhotoTip or StoryPhoto for the photograph. For repository-authored HTML, place a photo marker between complete blocks rendered by IllustratedCopy. The rendered article tests check coverage, image responses, credits and duplicates. Review meaning and placement by eye before publishing. If no suitable licensed image is available, choose another subject or keep the article in draft.
+- During Saturday maintenance, check all article pages for missing, broken, duplicate, mismatched or uncredited photographs. Fix verified problems and recheck the live pages without changing unrelated publication or promotion schedules.
 
 ## Canonical project and first experiment
 

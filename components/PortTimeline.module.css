@@ -1,0 +1,110 @@
+.timeline {
+  display: grid;
+  grid-template-columns: 1fr 1.64fr;
+  align-items: start;
+  gap: clamp(28px, 5vw, 82px);
+  --copy: var(--hub-copy);
+}
+.intro, .card, .copy { min-width: 0; }
+.intro h2 { margin: 0; }
+.lead { font-size: 1rem; line-height: 1.65; margin: 16px 0 24px; color: var(--copy); }
+.switch {
+  display: flex;
+  background: var(--pdg-wash);
+  border: 1px solid var(--pdg-rule);
+  border-radius: 14px;
+  padding: 4px;
+  gap: 4px;
+}
+.switch button {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  padding: 10px 4px;
+  min-height: 44px;
+  border-radius: 10px;
+  color: var(--pdg-blue);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.switch button:hover { background: #dce6f8; }
+.switch button[aria-pressed="true"] { background: var(--pdg-blue); color: white; }
+.switch button:focus-visible { outline: 3px solid var(--pdg-booking); outline-offset: 2px; }
+.bar { display: flex; gap: 2px; overflow: hidden; border-radius: 5px; height: 10px; margin: 28px 0 12px; }
+.legend { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin: 0; }
+.legend dt { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--copy); }
+.legend dt span { width: 8px; height: 8px; border-radius: 50%; }
+.legend dd { margin: 4px 0 0 14px; font-size: 1.03rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.disclosure { color: var(--copy); font-size: .82rem; line-height: 1.55; }
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: clamp(20px, 2.15vw, 32px);
+  border: 1px solid var(--pdg-rule);
+  box-shadow: 0 10px 34px #14294c06;
+}
+.summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  color: var(--copy);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--pdg-rule);
+  font-size: .88rem;
+}
+.summary strong { font-weight: 700; color: var(--pdg-ink); font-size: 1.05rem; }
+.summary b { color: var(--pdg-booking); font-variant-numeric: tabular-nums; }
+.card ol { margin: 21px 0 0; list-style: none; padding: 0; }
+.card li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 25px);
+  padding: 0 0 24px 26px;
+}
+.card li:last-child { padding-bottom: 0; }
+.card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pdg-blue);
+}
+.card li:last-child::before { background: var(--pdg-sun); }
+.card li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 21px;
+  bottom: -1px;
+  border-left: 2px dotted #b8c6e1;
+}
+.copy { align-self: start; overflow-wrap: anywhere; }
+.time { color: var(--pdg-blue); font-size: .875rem; line-height: 1.5; font-weight: 700; font-variant-numeric: tabular-nums; }
+.copy h3 { font-size: 1.12rem; line-height: 1.35; font-weight: 650; margin: 3px 0 5px; color: var(--pdg-ink); }
+.copy p { color: var(--copy); margin: 0; font-size: .945rem; line-height: 1.55; }
+.disclosure { display: none; margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--pdg-rule); }
+.card:has([data-itinerary-offer]) .disclosure { display: block; }
+@media (max-width: 880px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lead { margin: 12px 0 16px; }
+  .bar { margin: 18px 0 9px; }
+}
+@media (max-width: 540px) {
+  .card { padding: 18px 15px; }
+  .card li { gap: 10px; padding-left: 20px; }
+  .copy h3, .summary strong { font-size: 1rem; }
+  .summary { font-size: .81rem; }
+  .copy p { font-size: .89rem; }
+  .legend dt { gap: 4px; font-size: .78rem; }
+  .legend dd { margin-left: 12px; font-size: .95rem; }
+}

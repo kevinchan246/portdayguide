@@ -1,0 +1,469 @@
+{
+  "barcelona": {
+    "width": 768,
+    "height": 1024,
+    "alt": "Sagrada Família’s spires rising above Avinguda de Gaudí",
+    "title": "Look back at the spires",
+    "tip": "Walk a block up Avinguda de Gaudí before choosing a lunch spot. Turn around to see the spires of Sagrada Família above the street."
+  },
+  "petritxol": {
+    "width": 576,
+    "height": 1024,
+    "alt": "Hot chocolate, whipped cream, churros and sponge fingers at Granja Dulcinea",
+    "title": "Order a suís on Carrer de Petritxol",
+    "tip": "Near Barcelona Cathedral, stop for thick hot chocolate topped with whipped cream. Dip a churro or a soft sponge finger called a melindro."
+  },
+  "gothic-bridge": {
+    "width": 654,
+    "height": 871,
+    "alt": "The carved stone bridge spanning narrow Carrer del Bisbe"
+  },
+  "civitavecchia-rome": {
+    "width": 738,
+    "height": 623,
+    "alt": "The three openings of the Arch of Constantine in Rome",
+    "title": "Find your group by the arch",
+    "tip": "The Colosseum has several entrances. For a group photo, pick the side of the arch facing the Colosseum and agree to meet by one of the smaller openings."
+  },
+  "naples": {
+    "width": 738,
+    "height": 651,
+    "alt": "Diamond-shaped stone blocks and a pale doorway on the front of Gesù Nuovo",
+    "title": "Look for diamonds on the square",
+    "tip": "That dark stone wall with the white doorway is the church of Gesù Nuovo. Step back across the piazza to see the pattern before continuing along Spaccanapoli."
+  },
+  "livorno-florence": {
+    "width": 880,
+    "height": 490,
+    "alt": "Shops over the three arches of Ponte Vecchio seen from the east",
+    "title": "See the whole bridge from upstream",
+    "tip": "For this view of the shops hanging over the Arno, head to Ponte alle Grazie. If you only have time for one river stop, decide whether you want the view or the walk through the shops."
+  },
+  "marseille": {
+    "width": 880,
+    "height": 587,
+    "alt": "The round and square stone towers of Fort Saint-Jean at the entrance to Marseille’s Old Port",
+    "title": "Use the fort as a turnaround point",
+    "tip": "Follow the north quay toward the stone towers. Short on time? Enjoy the harbor entrance from the quay and retrace your steps before committing to a visit inside."
+  },
+  "palma-de-mallorca": {
+    "width": 533,
+    "height": 800,
+    "alt": "Light from colored windows falling across the vaulted interior of La Seu",
+    "title": "Leave time to look up inside La Seu",
+    "tip": "If you have an entry slot, pause in the nave to see the colored light on the vaults. For a shorter visit, stay by the water in Parc de la Mar for the exterior view."
+  },
+  "piraeus-athens": {
+    "width": 872,
+    "height": 1024,
+    "alt": "A single Roman arch with a row of columns above it in central Athens",
+    "title": "Spot Hadrian’s Arch from the pavement",
+    "tip": "The open upper level makes the arch easy to spot. Use it to get your bearings before the museum walk and keep to the marked crossings on the busy avenue."
+  },
+  "santorini": {
+    "width": 683,
+    "height": 1024,
+    "alt": "Three bells in a white bell tower at the Three Bells of Fira church",
+    "title": "Find the viewpoint above the bells",
+    "tip": "For the classic caldera view, head to the small parking area uphill behind the church. At the church door you’ll be looking up at the bells instead."
+  },
+  "mykonos": {
+    "width": 880,
+    "height": 660,
+    "alt": "The irregular white domes and arches of Panagia Paraportiani",
+    "title": "Walk around the white church",
+    "tip": "At Paraportiani, the silhouette changes from one side to the next. Follow the public lane around the church for a second angle before continuing to Little Venice."
+  },
+  "dubrovnik": {
+    "width": 880,
+    "height": 660,
+    "alt": "Large Onofrio’s Fountain beside St. Saviour Church in Dubrovnik",
+    "title": "Meet just inside Pile Gate",
+    "tip": "Once through the gate, look for the broad stone dome of Onofrio’s Fountain. Agree on a side of the fountain before splitting up so you can find each other in the crowd."
+  },
+  "valletta": {
+    "width": 581,
+    "height": 871,
+    "alt": "The tall Barrakka Lift rising from the waterfront beside the fortified walls",
+    "title": "Look for the lift beside the walls",
+    "tip": "From the waterfront, the lift tower marks the way up to Upper Barrakka Gardens. Check the queue and return service before relying on it for the descent."
+  },
+  "lisbon": {
+    "width": 764,
+    "height": 1024,
+    "alt": "The Rua Augusta Arch seen across Praça do Comércio",
+    "title": "Walk through the arch to the river",
+    "tip": "Follow Rua Augusta under the arch. The street opens into Praça do Comércio, where you can turn around for a full view of the sculptures above the archway."
+  },
+  "juneau": {
+    "width": 880,
+    "height": 645,
+    "alt": "Patsy Ann’s bronze statue facing a cruise ship on the Juneau waterfront",
+    "title": "Start at the bronze dog",
+    "tip": "Patsy Ann faces the water beside the downtown docks. This low statue is easier to spot from the promenade than from the ship. Use it to start your Seawalk outing."
+  },
+  "ketchikan": {
+    "width": 738,
+    "height": 480,
+    "alt": "Colorful buildings and a wooden walkway on pilings over Ketchikan Creek",
+    "title": "Check the footing on Creek Street",
+    "tip": "The boardwalk sits over the creek. Wet planks can be slick, so take the bends slowly and step out of the walking lane for photos."
+  },
+  "skagway": {
+    "width": 738,
+    "height": 554,
+    "alt": "Driftwood patterns on the front of Arctic Brotherhood Hall in Skagway",
+    "title": "Look up along Broadway",
+    "tip": "The interlocking pieces on Arctic Brotherhood Hall are driftwood. Stand across the street for the full pattern, then come closer to see the individual branches."
+  },
+  "sitka": {
+    "width": 880,
+    "height": 587,
+    "alt": "The yellow timber exterior and red steps of the Russian Bishop’s House",
+    "title": "Find the yellow house on Lincoln Street",
+    "tip": "The Russian Bishop’s House makes a useful pause on the way to the Totem Trail. Check your time here before deciding whether to continue to the park."
+  },
+  "icy-strait-point": {
+    "width": 880,
+    "height": 589,
+    "alt": "The red cannery buildings stretching above the water on pilings at Icy Strait Point",
+    "title": "Follow the shoreline to the cannery",
+    "tip": "Look for the long red buildings at Ocean Landing. If you arrive at Wilderness Landing, check the connection between the two piers before heading for the museum."
+  },
+  "victoria-bc": {
+    "width": 880,
+    "height": 308,
+    "alt": "The dome and long wings of British Columbia’s Parliament Buildings seen from the lawn",
+    "title": "Step back for the full façade",
+    "tip": "The buildings stretch beyond the central dome. Walk toward the Inner Harbour edge of the lawn to fit both wings in a photo before heading to the Empress."
+  },
+  "yokohama-tokyo": {
+    "width": 880,
+    "height": 660,
+    "alt": "A view down onto the paths and gardens of Yamashita Park beside the harbor",
+    "title": "Choose a stretch of the waterfront",
+    "tip": "In Yamashita Park, take the waterside path for ship views or the garden paths for a slower stroll. On a walk from Osanbashi, turn back when half your walking time is up."
+  },
+  "osaka": {
+    "width": 678,
+    "height": 451,
+    "alt": "The canal, crowds and illuminated signs at Ebisubashi Bridge in Dotonbori",
+    "title": "Pick a side of Ebisubashi",
+    "tip": "The bridge gets busy. Agree on one end of the bridge before splitting up for food. For a wider view of the signs, step down to the canal promenade."
+  },
+  "kobe": {
+    "width": 456,
+    "height": 1024,
+    "alt": "Kobe Port Tower with its narrow waist and red lattice lit at night",
+    "title": "Use the red tower to orient yourself",
+    "tip": "In Meriken Park, use the red lattice tower to find the waterfront. Walk toward the white roof of the Maritime Museum for a view of both buildings across the park."
+  },
+  "nagasaki": {
+    "width": 769,
+    "height": 1024,
+    "alt": "The white pointed façade of Oura Cathedral at the top of a flight of steps",
+    "title": "Allow for the uphill approach",
+    "tip": "Glover Street climbs toward Oura Cathedral, and steps lead up to the doors. If stairs are difficult, confirm access before booking an interior visit."
+  },
+  "fukuoka": {
+    "width": 880,
+    "height": 587,
+    "alt": "The broad timber eaves and rope at Kushida Shrine in Fukuoka",
+    "title": "Pause at the edge of the courtyard",
+    "tip": "At Kushida Shrine, leave the central approach clear for worshippers. From the side you can see the sweep of the eaves and the rope over the entrance."
+  },
+  "busan": {
+    "width": 880,
+    "height": 587,
+    "alt": "The wave-shaped roof of Jagalchi Market seen from the Busan waterfront",
+    "title": "Look for the wave-shaped roof",
+    "tip": "The main Jagalchi building is easy to recognize from the water. If your group separates among the stalls, agree on one entrance to the building before browsing."
+  },
+  "jeju": {
+    "width": 880,
+    "height": 660,
+    "alt": "The tiled roof and wide stone steps of Gwandeokjeong Pavilion",
+    "title": "Start at the pavilion",
+    "tip": "The broad roof and open sides distinguish Gwandeokjeong from the gates nearby. Check the route to Dongmun Market here before entering the shopping streets."
+  },
+  "hong-kong": {
+    "width": 880,
+    "height": 599,
+    "alt": "The red-brick Clock Tower beside the Tsim Sha Tsui waterfront and Cultural Centre",
+    "title": "Meet by the Clock Tower",
+    "tip": "Look for the brick tower next to the Star Ferry pier in Tsim Sha Tsui. Facing the harbor, turn left for the promenade toward the Avenue of Stars."
+  },
+  "singapore": {
+    "width": 880,
+    "height": 588,
+    "alt": "Jubilee Bridge crossing the water at Marina Bay after dark",
+    "title": "Take the pedestrian bridge",
+    "tip": "From Merlion Park, use the low Jubilee Bridge toward the Esplanade. Pause partway for an open view across the bay without the crowd around the statue."
+  },
+  "keelung-taipei": {
+    "width": 880,
+    "height": 495,
+    "alt": "Rows of yellow lanterns above the stalls at Keelung’s Miaokou Night Market",
+    "title": "Use a stall number to meet up",
+    "tip": "On Rensan Road, look for the number above a stall. Photograph it and agree to meet there before splitting up for snacks."
+  },
+  "shanghai": {
+    "width": 880,
+    "height": 496,
+    "alt": "The steel lattice of Waibaidu Bridge at the north end of the Bund",
+    "title": "Find the start of the Bund walk",
+    "tip": "Look for the steel trusses over Suzhou Creek. From the south end of the bridge, keep the river on your left as you head toward the Peace Hotel."
+  },
+  "laem-chabang-bangkok": {
+    "width": 486,
+    "height": 729,
+    "alt": "The reclining Buddha filling the length of the hall at Wat Pho",
+    "title": "Follow the length of the statue",
+    "tip": "The hall leaves little room for a full-length photo. Look along the figure from the head, then continue to the soles of the feet for the inlaid designs."
+  },
+  "phu-my-ho-chi-minh-city": {
+    "width": 880,
+    "height": 559,
+    "alt": "The central tower of Ho Chi Minh City Hall at the end of Nguyễn Huệ",
+    "title": "Start with City Hall behind you",
+    "tip": "Use the central tower to find the inland end of Nguyễn Huệ. With City Hall at your back, follow the pedestrian boulevard toward the river."
+  },
+  "chan-may-hue-da-nang": {
+    "width": 678,
+    "height": 509,
+    "alt": "Hội An’s Japanese Covered Bridge spanning the canal between yellow buildings",
+    "title": "Step away from the bridge for the view",
+    "tip": "Before crossing, follow the public path beside the canal for a side view of the tiled roof. From inside the passage you’ll miss the arch below."
+  },
+  "benoa-bali": {
+    "width": 738,
+    "height": 554,
+    "alt": "A path between lotus ponds leading to the gate of Saraswati Temple in Ubud",
+    "title": "Look for the lotus ponds",
+    "tip": "The path through the ponds leads toward Saraswati Temple. Confirm which areas are open to visitors that day before continuing beyond the gate."
+  },
+  "phuket": {
+    "width": 880,
+    "height": 660,
+    "alt": "Pastel shophouses along the narrow lane of Soi Romanee in Phuket Old Town",
+    "title": "Turn off Thalang Road",
+    "tip": "Soi Romanee is a narrow lane lined with colorful shophouses. Look back toward the junction for a view down the row and keep doorways clear for residents."
+  },
+  "cozumel": {
+    "width": 768,
+    "height": 1024,
+    "alt": "The ochre clock tower in Parque Benito Juárez in San Miguel",
+    "title": "Meet by the clock tower in town",
+    "tip": "Look for the tower in Parque Benito Juárez across from the ferry area. If your ship is at Puerta Maya or International Pier, you still need a ride south from here."
+  },
+  "nassau": {
+    "width": 768,
+    "height": 1024,
+    "alt": "The pink Parliament building with white columns on Bay Street",
+    "title": "Start at the pink buildings",
+    "tip": "Cross Bay Street from Rawson Square for this view of Parliament Square. Decide here whether to continue uphill toward the Queen’s Staircase or stay near the waterfront."
+  },
+  "costa-maya": {
+    "width": 482,
+    "height": 642,
+    "alt": "Mahahual’s tall white lighthouse against a blue sky",
+    "title": "Ask for El Faro",
+    "tip": "For a walk along the Malecón, ask your driver for the lighthouse in Mahahual. Before walking down the beach, agree whether you’ll meet back here or at a different pickup point."
+  },
+  "st-thomas": {
+    "width": 880,
+    "height": 660,
+    "alt": "Fort Christian’s red walls and clock tower in Charlotte Amalie",
+    "title": "Find the red fort first",
+    "tip": "Once downtown, use the clock tower above Fort Christian to find the start of the walk. Pause in Emancipation Garden before deciding whether to tackle the 99 Steps."
+  },
+  "roatan": {
+    "width": 880,
+    "height": 443,
+    "alt": "A wooden pier and waterfront buildings at Half Moon Bay in West End",
+    "title": "Tell the driver which bay",
+    "tip": "For a village walk and these waterfront piers, ask for Half Moon Bay in West End. For a beach club on West Bay Beach, give the driver the club’s name instead."
+  },
+  "san-juan": {
+    "width": 738,
+    "height": 452,
+    "alt": "Trees shading the broad stone path along Paseo de la Princesa",
+    "title": "Take the shaded promenade",
+    "tip": "From the Old San Juan waterfront, follow the tree-lined paseo toward the fountain. For a short outing, turn back there before the next stretch along the city wall."
+  },
+  "philipsburg": {
+    "width": 880,
+    "height": 660,
+    "alt": "Philipsburg’s white courthouse seen between palms across Cyrus Wathey Square",
+    "title": "Turn inland for the courthouse",
+    "tip": "At Captain Hodge Pier, look across Cyrus Wathey Square for the white courthouse. This short detour connects the boardwalk with Front Street."
+  },
+  "george-town-grand-cayman": {
+    "width": 880,
+    "height": 621,
+    "alt": "The red roof and white balconies of the Cayman Islands National Museum in George Town",
+    "title": "Check your landing before you walk",
+    "tip": "The museum’s red roof is a useful landmark on the George Town waterfront. If your tender lands at Spotts, arrange transport before following the downtown walk."
+  },
+  "falmouth-jamaica": {
+    "width": 880,
+    "height": 627,
+    "alt": "Stone courthouse with columns and a broad staircase in Falmouth, Jamaica",
+    "title": "Find the courthouse steps",
+    "tip": "Look for the stone building with tall columns near Water Square. Take a photo from across the street so you can recognize the turn on your way back to the port."
+  },
+  "ocho-rios": {
+    "width": 880,
+    "height": 589,
+    "alt": "Visitors climbing the rock terraces in flowing water at Dunn’s River Falls",
+    "title": "Decide how you want to see the falls",
+    "tip": "The climb runs through flowing water over uneven rock. If you prefer to stay dry, ask the operator which viewing areas and stairs are included before you book."
+  },
+  "montego-bay": {
+    "width": 880,
+    "height": 587,
+    "alt": "The arched windows and columns of Montego Bay Cultural Centre",
+    "title": "Pick a landmark on Sam Sharpe Square",
+    "tip": "Use the Cultural Centre’s columns to orient yourself in the square. If you plan to go inside, check the hours before letting your driver leave."
+  },
+  "amber-cove": {
+    "width": 880,
+    "height": 494,
+    "alt": "Fort San Felipe’s low stone walls across the grass in Puerto Plata",
+    "title": "Tell your driver you want the fort",
+    "tip": "The low stone fort is in Puerto Plata, beyond the Amber Cove cruise complex. Agree on a pickup point before following the waterfront toward the amphitheater."
+  },
+  "puerto-plata": {
+    "width": 880,
+    "height": 495,
+    "alt": "Benches, trees and the cathedral beside Parque Independencia in Puerto Plata",
+    "title": "Use the square to find your way back",
+    "tip": "Find the cathedral side of Parque Independencia before exploring the colorful lanes. Pick a meeting spot on that edge of the square so everyone knows where to return."
+  },
+  "belize-city": {
+    "width": 689,
+    "height": 1024,
+    "alt": "The white Baron Bliss Lighthouse with a red base on the Belize City waterfront",
+    "title": "Look for the lighthouse by the water",
+    "tip": "After the tender ride, start the Fort George walk at the red-and-white lighthouse. Check the time back to your landing before continuing inland to the museum."
+  },
+  "key-west": {
+    "width": 880,
+    "height": 660,
+    "alt": "The waterfront at Mallory Square seen across the water",
+    "title": "Check the ship’s clock before sunset",
+    "tip": "The open waterfront is a good place to watch the boats even at midday. If sunset falls after all-aboard, visit the square early and continue toward the old houses."
+  },
+  "oranjestad-aruba": {
+    "width": 880,
+    "height": 660,
+    "alt": "The red and white Willem III Tower at Fort Zoutman",
+    "title": "Find the striped tower",
+    "tip": "Look for the red and white tower above Fort Zoutman. The tower is easier to spot from a distance than the lower fort walls when you’re walking from the marina."
+  },
+  "willemstad-curacao": {
+    "width": 880,
+    "height": 682,
+    "alt": "People walking under the arches of Queen Emma Bridge across St. Anna Bay",
+    "title": "Watch for the bridge to open",
+    "tip": "This floating footbridge swings aside for ships. Check the crossing before heading into Punda and leave extra time to get back to the Otrobanda side."
+  },
+  "kralendijk-bonaire": {
+    "width": 880,
+    "height": 660,
+    "alt": "The ochre tower and low walls at Fort Oranje in Kralendijk",
+    "title": "Use the tower as a turning point",
+    "tip": "The tower rises above the low fort wall. Stay on the waterfront for a shorter stroll or turn toward Plaza Wilhelmina and the shops on Kaya Grandi."
+  },
+  "bridgetown": {
+    "width": 880,
+    "height": 434,
+    "alt": "Chamberlain Bridge across the Careenage with Parliament’s clock tower behind it",
+    "title": "Cross for the view back",
+    "tip": "Walk over Chamberlain Bridge to Independence Square. Turn back toward the clock tower for a view of the bridge, water and Parliament Buildings together."
+  },
+  "castries": {
+    "width": 880,
+    "height": 587,
+    "alt": "The gabled roof and central entrance of Castries Market",
+    "title": "Look under the market roof",
+    "tip": "Start at the covered stalls for spices and cocoa sticks. Look back toward the entrance as you go so you can retrace your route to the street."
+  },
+  "st-johns-antigua": {
+    "width": 880,
+    "height": 660,
+    "alt": "Colorful, low shopfronts near Heritage Quay in St. John’s",
+    "title": "Remember the name of your quay",
+    "tip": "The shopping lanes around Heritage Quay and Redcliffe Quay are close together. Save your ship’s pier name before browsing so you return to the right entrance."
+  },
+  "basseterre": {
+    "width": 576,
+    "height": 1024,
+    "alt": "The green clock and fountain of the Berkeley Memorial in Basseterre",
+    "title": "Look for the green clock",
+    "tip": "The Berkeley Memorial stands in the middle of The Circus. Stay on the pavement for a photo, then head toward the gardens at Independence Square."
+  },
+  "road-town-tortola": {
+    "width": 803,
+    "height": 523,
+    "alt": "A brightly painted wooden storefront with shutters on Main Street in Road Town",
+    "title": "Slow down on Main Street",
+    "tip": "Look for the wooden shutters and painted trim as you walk inland from the waterfront. A short stretch of Main Street gives you a close look at the older shopfronts."
+  },
+  "st-georges-grenada": {
+    "width": 880,
+    "height": 347,
+    "alt": "St. George’s waterfront with brightly colored buildings climbing the hillside",
+    "title": "Keep to the water for an easier walk",
+    "tip": "The streets climb quickly behind the harbor. Follow the curve of the Carenage for views across the water and save the uphill detour for a longer outing."
+  },
+  "roseau-dominica": {
+    "width": 544,
+    "height": 468,
+    "alt": "The two-story Dominica Museum with a red roof and a long balcony in Roseau",
+    "title": "Turn behind the museum",
+    "tip": "Look for the long balcony of the old post office on the waterfront. Head around the building to find Old Market Square before continuing toward the produce stalls."
+  },
+  "cabo-san-lucas": {
+    "width": 880,
+    "height": 585,
+    "alt": "The clock tower over the municipal hall on Plaza Mijares in San José del Cabo",
+    "title": "Check the town name before leaving",
+    "tip": "This clock tower is on Plaza Mijares in San José del Cabo. From the Cabo San Lucas tender landing, plan a round trip by road before setting out for the plaza."
+  },
+  "puerto-vallarta": {
+    "width": 768,
+    "height": 1024,
+    "alt": "A bronze boy riding a seahorse on Puerto Vallarta’s Malecón",
+    "title": "Find the seahorse beside the water",
+    "tip": "On the downtown Malecón, look for the bronze rider holding one arm up. Follow the promenade toward the stone arches before turning inland for the plaza."
+  },
+  "mazatlan": {
+    "width": 768,
+    "height": 1024,
+    "alt": "The twin towers of the cathedral in Mazatlán’s historic center",
+    "title": "Look back at the cathedral towers",
+    "tip": "From the plaza, look up at the pair of towers before heading toward Plazuela Machado. They’re a useful landmark for finding your way back through the old town."
+  },
+  "ensenada": {
+    "width": 880,
+    "height": 660,
+    "alt": "Mexico’s flag flying high above the Ensenada waterfront",
+    "title": "Follow the tall flagpole",
+    "tip": "Look for the waterfront flagpole between Plaza Cívica and the fish market. On a still day, the pole is easier to spot above the boats than the flag itself."
+  },
+  "progreso": {
+    "width": 562,
+    "height": 1000,
+    "alt": "The carved stone entrance to Casa de Montejo in Mérida",
+    "title": "Look up on the south side of the plaza",
+    "tip": "After the drive from Progreso, stand opposite the doorway of Casa de Montejo for a view of the carvings. Then cross Plaza Grande toward the cathedral."
+  },
+  "shinko-sign": {
+    "width": 880,
+    "height": 660,
+    "alt": "Entrance marked 新港ふ頭客船ターミナル and Shinko Pier Cruise Terminal above the doors",
+    "title": "Recognize the Shinko entrance",
+    "tip": "At Yokohama Hammerhead, look for “Shinko Pier Cruise Terminal” above the doors. If your documents say Osanbashi or Daikoku, you need a different terminal."
+  }
+}

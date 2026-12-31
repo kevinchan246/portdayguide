@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
 import { LocalPhotoImage } from "@/components/LocalPhotoImage";
 import { longBeachTransferPath, longBeachTransferPost as post } from "@/lib/long-beach-transfer";
@@ -48,6 +49,7 @@ export default function LongBeachTransferPage() {
         <section><h3>World Cruise Center, San Pedro</h3><address>100 Swinford Street<br />San Pedro, CA 90731</address><p>The Port of Los Angeles identifies its cruise terminal here at Berths 91–93. Confirm your ship&apos;s assigned berth.</p><a href={sanPedro} target="_blank" rel="noopener noreferrer">Port of Los Angeles terminal information ↗</a></section>
       </div>
       <p>The <a href={sanPedro} target="_blank" rel="noopener noreferrer">port authority explicitly distinguishes the two ports</a>. Do not use a generic “Los Angeles cruise port” search result, hotel neighborhood or the airport code as your final instruction to a driver. Save the ship, date, terminal name and street address together. If your line changes the berth, update the transfer rather than assuming the original confirmation follows the change.</p>
+      <StoryPhoto id="long-beach-dome" />
 
       <h2>At LGB: a curb pickup and an arrival-hall meeting are different</h2>
       <p>The <a href={airport} target="_blank" rel="noopener noreferrer">airport&apos;s ground-transportation page</a> places the taxi stand outside the terminal next to Parking Structure A and app-based transportation on the outer curb in front of the terminal. Collect your bags first, then follow current signs and the app&apos;s assigned point. A reserved chauffeur may instead ask you to meet inside; use that provider&apos;s confirmation, not the rideshare curb by default.</p>

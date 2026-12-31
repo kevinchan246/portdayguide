@@ -1,3 +1,4 @@
+import { GuidePhotoTip } from "./GuidePhotoTips";
 import Link from "next/link";
 import type { PortIntentGuide } from "@/lib/port-intent-guides";
 import { IntentViatorCards } from "./IntentViatorCards";
@@ -23,7 +24,8 @@ export function TokyoYokohamaTransferArticle({ guide, hub }: { guide: PortIntent
   return <div className={styles.guide} data-transfer-guide="tokyo-to-yokohama-embarkation">
     <section className={styles.answer} aria-labelledby="tokyo-transfer-answer">
       <h2 id="tokyo-transfer-answer">{guide.quickAnswerHeading}</h2>
-      <YokohamaRouteMap directions={guide.quickAnswer} />
+      <p>{guide.quickAnswer}</p>
+      <YokohamaRouteMap directions="Take a local train toward Motomachi-Chukagai. Get off at the stop for your pier." />
       <p className={styles.sourceNote}>Selected stops only. Times are approximate and exclude waiting and transfers. <a href="https://www.mm21railway.co.jp/global/english/info/pdf/map.pdf" target="_blank" rel="noopener noreferrer">Rail map</a> · <a href="https://www.city.yokohama.lg.jp/kanko-bunka/minato/kyakusen/terminal.html" target="_blank" rel="noopener noreferrer">Pier exits</a> · <a href={accessUrl} target="_blank" rel="noopener noreferrer">Train times</a></p>
       <div className={styles.quickLinks}>
         <a href="#tokyo-starting-station"><TravelIcon name="train" />Other Tokyo stations</a>
@@ -32,6 +34,8 @@ export function TokyoYokohamaTransferArticle({ guide, hub }: { guide: PortIntent
       </div>
       <p className={styles.scope}>Ending your cruise here? See <Link href="/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo">Yokohama cruise port to Tokyo hotels</Link>. Already arriving by ship for a shore visit? See the <Link href={nearbyGuide}>near-terminal Yokohama walking guide</Link>. For Haneda or Narita departures, use an airport route instead.</p>
     </section>
+
+    <GuidePhotoTip id="shinko-sign" />
 
     <aside className={styles.daikoku} aria-labelledby="daikoku-arrival">
       <TravelIcon name="taxi" />

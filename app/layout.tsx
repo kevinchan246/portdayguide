@@ -3,7 +3,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { siteUrl } from "@/lib/seo";
 import { AffiliateClickTracker } from "@/components/AffiliateClickTracker";
 import { FooterAffiliateDisclosure } from "@/components/FooterAffiliateDisclosure";
+import { SiteMasthead } from "@/components/SiteMasthead";
+import { ViatorDock } from "@/components/ViatorDock";
+import { destinations } from "@/lib/destinations";
 import "./globals.css";
+import "./demo.css";
+import "./port-hub-demo.css";
+import "./discovery-demo.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -67,7 +73,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <SiteMasthead ports={destinations}/>
         {children}
+        <ViatorDock />
         <FooterAffiliateDisclosure />
         <AffiliateClickTracker />
       </body>
