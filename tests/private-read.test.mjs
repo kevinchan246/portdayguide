@@ -1,19 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createHash,randomBytes,randomUUID } from "node:crypto";
+import { generateKeyPairSync,sign,randomUUID } from "node:crypto";
 import { makeReader } from "../lib/pdg/private-read.mjs";
 import { RAW, DB } from "../lib/pdg/capture.mjs";
 import { AFFILIATE_STORE } from "../lib/affiliate-events.mjs";
 import { REPORT_STORE } from "../lib/affiliate-reporting.mjs";
 
 const date="2026-12-31", clock=()=>new Date(date+"T20:59:07Z");
-const secret=randomBytes(48).toString("hex"), check=()=>createHash("sha256").update(secret).digest("hex");
+const {publicKey,privateKey}=generateKeyPairSync("ed25519");
+const check=publicKey.export({format:"jwk"}).x;
 const url="https://portdayguide.com/.netlify/functions/pdg-read";
 const prod={deploy:{context:"production",published:true}};
 const index={version:1,op:"index"};
 const page=(kind,...ids)=>({version:1,op:"read",kind,ids});
-const req=(msg,auth=secret,target=url)=>new Request(target,{method:"POST",headers:{
-  "authorization":"Bearer "+auth,"content-type":"application/json"},body:JSON.stringify(msg)});
+const proof=(msg,stamp=String(clock().getTime()))=>stamp+"."+sign(null,
+  Buffer.from("PDG1\nPOST\n"+url+"\n"+stamp+"\n"+JSON.stringify(msg)),privateKey).toString("base64url");
+const req=(msg,header=proof(msg),target=url)=>new Request(target,{method:"POST",headers:{
+  "x-pdg-proof":header,"content-type":"application/json"},body:JSON.stringify(msg)});
 function fixture(){
   const state={};
   const open=name=>{
@@ -38,11 +41,15 @@ function fixture(){
 test("Private reader is closed before touching storage on missing configuration, bad credentials or non-production",async()=>{
   let used=0;
   for (const [r,context,verifier] of [
-    [req(index),prod,()=>undefined],[req(index,check()),prod,check],[req(index,""),prod,check],
+    [req(index),prod,null],[req(index,check),prod,check],
+    [req(index,proof(index,String(clock().getTime()-90001))),prod,check],
+    [req(index,proof(index,String(clock().getTime()+100000))),prod,check],
+    [req(page("h",date),proof(index)),prod,check],
+    [req(index),prod,generateKeyPairSync("ed25519").publicKey.export({format:"jwk"}).x],[req(index,""),prod,check],
     [req(index),{deploy:{context:"production",published:false}},check],
     [req(index),{deploy:{context:"deploy-preview"}},check],[req(index),{},check],
-    [req(index,secret,url+"?key=unsafe"),prod,check],[new Request(url),prod,check],
-    [req(index,secret,url.replace("portdayguide.com","example.org")),prod,check]
+    [req(index,proof(index),url+"?key=unsafe"),prod,check],[new Request(url),prod,check],
+    [req(index,proof(index),url.replace("portdayguide.com","example.org")),prod,check]
   ]) {
     const res=await makeReader(()=>used++,verifier,clock)(r,context);
     assert.equal(res.status,404);assert.equal(await res.text(),"");
