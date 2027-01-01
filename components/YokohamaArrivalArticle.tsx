@@ -136,7 +136,7 @@ export function YokohamaArrivalArticle({ guide, hub }: { guide: PortIntentGuide;
     <div className={styles.booking} id="port-to-hotel-transfer">
       <IntentViatorCards portSlug={guide.sourcePortSlug} topic={guide.topic} version={guide.modified}
         portName="Yokohama to Tokyo" heading={guide.viator.heading} intro={guide.viator.copy}
-        bookingNote="Extra bags may cost more. This vehicle is not wheelchair accessible. Check the group total and cancellation deadline. We may earn a commission if you book."
+        bookingNote="Extra bags may cost more. This vehicle is not wheelchair accessible. Check the group total and cancellation deadline."
         fallback={{
           href: listing + "?" + params.toString(), productCode: "60559P97", placement: "yokohama-port-hotel-transfers",
           title: "Yokohama cruise pickup to a Tokyo hotel",

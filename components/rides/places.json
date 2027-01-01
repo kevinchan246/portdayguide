@@ -1,0 +1,2553 @@
+[
+  {
+    "port": "yokohama-tokyo",
+    "direction": "embark",
+    "from": "Tokyo Station",
+    "to": "Osanbashi Cruise Terminal",
+    "fromMap": "Tokyo Station, Tokyo, Japan",
+    "toMap": "Osanbashi International Passenger Terminal, Yokohama, Japan",
+    "aliases": [
+      "tokyo station",
+      "东京站",
+      "東京駅",
+      "osanbashi",
+      "osambashi",
+      "大栈桥",
+      "大さん橋"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "JR + Minatomirai Line",
+        "time": "~38 min + waits",
+        "fare": "Check rail fare",
+        "best": "budget",
+        "steps": [
+          "Take the JR Tokaido Line to Yokohama, about 25 minutes.",
+          "Change to the Minatomirai Line toward Motomachi-Chukagai. The ride to Nihon-odori takes about six minutes.",
+          "Use Exit 3 or 4 at Nihon-odori and walk about 7 minutes to the Osanbashi terminal."
+        ],
+        "note": "Allow extra time for platforms, train waits, luggage and cruise check-in."
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked car",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Confirm a pickup point at Tokyo Station and share your luggage count.",
+          "Show the driver the name Osanbashi Cruise Terminal and your assigned arrival window."
+        ],
+        "note": "Confirm the price, vehicle capacity and luggage space before you travel."
+      }
+    ],
+    "source": "https://osanbashi.jp/en/access/",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/tokyo-to-yokohama-cruise-terminal"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "embark",
+    "from": "Tokyo hotel",
+    "to": "Osanbashi Cruise Terminal",
+    "fromMap": "Tokyo, Japan",
+    "toMap": "Osanbashi International Passenger Terminal, Yokohama, Japan",
+    "aliases": [
+      "hotel in tokyo",
+      "tokyo hotel",
+      "our hotel in tokyo",
+      "tokyo hotels",
+      "东京酒店",
+      "東京酒店"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Hotel pickup to the pier",
+        "best": "easy",
+        "fare": "Request a transfer quote",
+        "time": "Check traffic",
+        "steps": [
+          "Confirm the hotel lobby or vehicle entrance with the driver. Send your hotel address, ship name and luggage count.",
+          "Confirm Osanbashi is your assigned terminal. Replace Tokyo with your hotel address in Google Maps."
+        ],
+        "note": "Check the pickup time against your check-in window and leave extra time for traffic and luggage."
+      }
+    ],
+    "source": "https://osanbashi.jp/en/access/",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/tokyo-to-yokohama-cruise-terminal"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "embark",
+    "from": "Haneda Airport (HND)",
+    "to": "Osanbashi Cruise Terminal",
+    "fromMap": "Tokyo Haneda Airport, Japan",
+    "toMap": "Osanbashi International Passenger Terminal, Yokohama, Japan",
+    "aliases": [
+      "haneda",
+      "hnd",
+      "羽田",
+      "osanbashi",
+      "osambashi",
+      "大栈桥",
+      "大さん橋"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Keikyu + Minatomirai Line",
+        "time": "~43 min + waits",
+        "fare": "Check rail fare",
+        "best": "budget",
+        "steps": [
+          "Choose a Keikyu service to Yokohama. Allow about 30 minutes on the train.",
+          "Change to the Minatomirai Line toward Motomachi-Chukagai. The ride to Nihon-odori takes about six minutes.",
+          "Use Exit 3 or 4 at Nihon-odori and walk about 7 minutes to the Osanbashi terminal."
+        ],
+        "note": "Allow extra time for platforms, train waits, luggage and cruise check-in."
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked car",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Confirm a pickup point at Haneda Airport (HND) and share your luggage count.",
+          "Show the driver the name Osanbashi Cruise Terminal and your assigned arrival window."
+        ],
+        "note": "Confirm the price, vehicle capacity and luggage space before you travel."
+      }
+    ],
+    "source": "https://osanbashi.jp/en/access/",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/tokyo-to-yokohama-cruise-terminal"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "embark",
+    "from": "Shibuya Station",
+    "to": "Osanbashi Cruise Terminal",
+    "fromMap": "Shibuya Station, Tokyo, Japan",
+    "toMap": "Osanbashi International Passenger Terminal, Yokohama, Japan",
+    "aliases": [
+      "shibuya",
+      "涉谷",
+      "涩谷",
+      "渋谷",
+      "osanbashi",
+      "osambashi",
+      "大栈桥",
+      "大さん橋"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Through train to Nihon-odori",
+        "time": "~47 min + waits",
+        "fare": "Check rail fare",
+        "best": "budget",
+        "steps": [
+          "Board a Tokyu Toyoko Line train continuing onto the Minatomirai Line. Check that it stops at Nihon-odori.",
+          "Ride about 40 minutes. Use Exit 3 or 4 at Nihon-odori and walk about 7 minutes to the Osanbashi terminal."
+        ],
+        "note": "Allow extra time for platforms, train waits, luggage and cruise check-in."
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked car",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Confirm a pickup point at Shibuya Station and share your luggage count.",
+          "Show the driver the name Osanbashi Cruise Terminal and your assigned arrival window."
+        ],
+        "note": "Confirm the price, vehicle capacity and luggage space before you travel."
+      }
+    ],
+    "source": "https://osanbashi.jp/en/access/",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/tokyo-to-yokohama-cruise-terminal"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "arrive",
+    "from": "Osanbashi Cruise Terminal",
+    "to": "Tokyo Station",
+    "fromMap": "Osanbashi International Passenger Terminal, Yokohama, Japan",
+    "toMap": "Tokyo Station, Tokyo, Japan",
+    "aliases": [
+      "osanbashi",
+      "osambashi",
+      "大栈桥",
+      "大さん橋",
+      "tokyo station",
+      "东京站",
+      "東京駅"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Minatomirai Line + JR",
+        "time": "Check timetable",
+        "fare": "Check rail fare",
+        "best": "budget",
+        "steps": [
+          "From the terminal, walk about 7 minutes to Nihon-odori Station.",
+          "Take the Minatomirai Line to Yokohama. Change to a Tokyo-bound JR Tokaido Line train.",
+          "Use the Marunouchi or Yaesu side of Tokyo Station for your onward connection."
+        ],
+        "note": "Allow time for customs, bags and the change at Yokohama."
+      },
+      {
+        "mode": "driving",
+        "title": "Reserved car to Tokyo",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Agree on a pickup point at Osanbashi after clearance.",
+          "Ask for a drop-off on the Tokyo Station side nearest your hotel or next train."
+        ],
+        "note": "Confirm how long the driver will wait if disembarkation runs late."
+      }
+    ],
+    "source": "https://osanbashi.jp/en/access/",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "embark",
+    "from": "Tokyo Station",
+    "to": "Shinko Cruise Terminal",
+    "fromMap": "Tokyo Station, Tokyo, Japan",
+    "toMap": "Shinko Pier Cruise Terminal, Yokohama Hammerhead, Japan",
+    "aliases": [
+      "tokyo station",
+      "东京站",
+      "東京駅",
+      "shinko",
+      "hammerhead",
+      "新港"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "JR + Minatomirai Line",
+        "time": "Check timetable",
+        "fare": "Check rail fare",
+        "best": "budget",
+        "steps": [
+          "Take the JR Tokaido Line to Yokohama, about 25 minutes.",
+          "Change to the Minatomirai Line toward Motomachi-Chukagai. Get off at Bashamichi.",
+          "Use Exit 4 at Bashamichi and walk about 10 minutes to Yokohama Hammerhead for Shinko Pier."
+        ],
+        "note": "Allow extra time for platforms, train waits, luggage and cruise check-in."
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked car",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Confirm a pickup point at Tokyo Station and share your luggage count.",
+          "Show the driver the name Shinko Cruise Terminal and your assigned arrival window."
+        ],
+        "note": "Confirm the price, vehicle capacity and luggage space before you travel."
+      }
+    ],
+    "source": "https://www.yokohamajapan.com/cruise/terminal/shinko/",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/tokyo-to-yokohama-cruise-terminal",
+      "https://osanbashi.jp/en/access/"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "arrive",
+    "from": "Shinko Cruise Terminal",
+    "to": "Tokyo Station",
+    "fromMap": "Shinko Pier Cruise Terminal, Yokohama Hammerhead, Japan",
+    "toMap": "Tokyo Station, Tokyo, Japan",
+    "aliases": [
+      "shinko",
+      "hammerhead",
+      "新港",
+      "tokyo station",
+      "东京站",
+      "東京駅"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Minatomirai Line + JR",
+        "time": "Check timetable",
+        "fare": "Check rail fare",
+        "best": "budget",
+        "steps": [
+          "From Yokohama Hammerhead, walk about 10 minutes to Bashamichi Station.",
+          "Take the Minatomirai Line to Yokohama. Change to a Tokyo-bound JR Tokaido Line train.",
+          "Use the Marunouchi or Yaesu side of Tokyo Station for your onward connection."
+        ],
+        "note": "Allow time for customs, bags and the change at Yokohama."
+      },
+      {
+        "mode": "driving",
+        "title": "Reserved car to Tokyo",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Agree on a pickup point at Shinko after clearance.",
+          "Ask for a drop-off on the Tokyo Station side nearest your hotel or next train."
+        ],
+        "note": "Confirm how long the driver will wait if disembarkation runs late."
+      }
+    ],
+    "source": "https://www.yokohamajapan.com/cruise/terminal/shinko/",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "embark",
+    "from": "Tokyo Station",
+    "to": "Daikoku Cruise Terminal",
+    "fromMap": "Tokyo Station, Tokyo, Japan",
+    "toMap": "Daikoku Pier Cruise Terminal, Yokohama, Japan",
+    "aliases": [
+      "tokyo station",
+      "东京站",
+      "東京駅",
+      "daikoku",
+      "大黑",
+      "大黒"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Rail + required taxi leg",
+        "time": "~50 min + waits",
+        "fare": "Rail + taxi fare",
+        "best": "budget",
+        "steps": [
+          "Take the JR Tokaido Line to Yokohama, about 25 minutes.",
+          "Change to the Minatomirai Line toward Motomachi-Chukagai. Get off at Motomachi-Chukagai.",
+          "At Motomachi-Chukagai take a taxi to Daikoku, roughly 15 minutes by road."
+        ],
+        "note": "Carry your cruise ticket for restricted access. Only passengers may enter. Follow the arrival time your organizer gives you."
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked car",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Confirm a pickup point at Tokyo Station and share your luggage count.",
+          "Show the driver the name Daikoku Cruise Terminal and your assigned arrival window."
+        ],
+        "note": "Carry your cruise ticket for restricted access. Only passengers may enter. Follow the arrival time your organizer gives you."
+      }
+    ],
+    "source": "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/tokyo-to-yokohama-cruise-terminal",
+      "https://osanbashi.jp/en/other/"
+    ]
+  },
+  {
+    "port": "yokohama-tokyo",
+    "direction": "arrive",
+    "from": "Daikoku Cruise Terminal",
+    "to": "Tokyo Station",
+    "fromMap": "Daikoku Pier Cruise Terminal, Yokohama, Japan",
+    "toMap": "Tokyo Station, Tokyo, Japan",
+    "aliases": [
+      "daikoku",
+      "大黑",
+      "大黒",
+      "tokyo station",
+      "东京站",
+      "東京駅"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Taxi to rail + JR",
+        "time": "Check timetable",
+        "fare": "Taxi + rail fare",
+        "best": "budget",
+        "steps": [
+          "Use a prearranged vehicle from Daikoku to Motomachi-Chukagai Station. The road leg is about 15 minutes.",
+          "Take the Minatomirai Line to Yokohama. Change to a Tokyo-bound JR Tokaido Line train.",
+          "Use the Marunouchi or Yaesu side of Tokyo Station for your onward connection."
+        ],
+        "note": "Confirm the pickup with your ship. Do not walk out through Daikoku’s restricted freight area."
+      },
+      {
+        "mode": "driving",
+        "title": "Reserved car to Tokyo",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Agree on a pickup point at Daikoku after clearance.",
+          "Ask for a drop-off on the Tokyo Station side nearest your hotel or next train."
+        ],
+        "note": "Check the driver can enter the restricted pickup area. Confirm how long the driver will wait if disembarkation runs late."
+      }
+    ],
+    "source": "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.html",
+    "more": [
+      "https://portdayguide.com/ports/yokohama-tokyo/yokohama-cruise-port-to-tokyo",
+      "https://osanbashi.jp/en/other/"
+    ]
+  },
+  {
+    "port": "osaka",
+    "direction": "visit",
+    "from": "Tempozan Cruise Terminal",
+    "to": "Osaka Aquarium Kaiyukan",
+    "fromMap": "Tempozan Cruise Terminal, Osaka, Japan",
+    "toMap": "Osaka Aquarium Kaiyukan, 1-1-10 Kaigandori, Minato-ku, Osaka, Japan",
+    "aliases": [
+      "tempozan",
+      "kaiyukan",
+      "aquarium",
+      "海游馆",
+      "海遊館"
+    ],
+    "options": [
+      {
+        "mode": "walking",
+        "title": "Walk through Tempozan Harbor Village",
+        "time": "Check pier exit",
+        "fare": "Free walk",
+        "best": "budget",
+        "steps": [
+          "Confirm a Tempozan berth and ask staff which public pedestrian exit is open.",
+          "Follow the signs for Kaiyukan. Save the passenger entrance for your walk back."
+        ],
+        "note": "Allow about two hours inside, plus the walk and ticket queue. Confirm a timed entry and an accessible path before paying."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/osaka/kaiyukan-from-cruise-port",
+    "more": [
+      "https://www.kaiyukan.com/"
+    ]
+  },
+  {
+    "port": "osaka",
+    "direction": "visit",
+    "from": "Tempozan Cruise Terminal",
+    "to": "Osaka Castle",
+    "fromMap": "Tempozan Cruise Terminal, Osaka, Japan",
+    "toMap": "Osaka Castle Museum, 1-1 Osakajo, Chuo-ku, Osaka, Japan",
+    "aliases": [
+      "tempozan",
+      "osaka castle",
+      "castle",
+      "大阪城"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Chuo Line + park walk",
+        "time": "Check timetable",
+        "fare": "Check metro fare",
+        "best": "budget",
+        "steps": [
+          "Walk from the public passenger exit to Osakako Station (C11).",
+          "Ride the Chuo Line directly to Tanimachi 4-chome (C18). Follow the castle signs from Exit 9.",
+          "Allow about 20 minutes to reach the keep on foot. Return on the Chuo Line to C11."
+        ],
+        "note": "The museum ticket is separate. Leave time for the walk in both directions and the return to the terminal."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi to the park edge",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Ask the terminal taxi dispatcher for the closest permitted drop-off to the castle.",
+          "Save a specific roadside meeting point for the ride back to Tempozan."
+        ],
+        "note": "A taxi can shorten the approach, but the keep is inside the park. Check the accessible route in advance."
+      }
+    ],
+    "source": "https://portdayguide.com/blog/osaka-cruise-port-to-castle",
+    "more": [
+      "https://metronine.osaka/en/metro_station/chuo/",
+      "https://www.osakacastle.net/english/",
+      "https://subway.osakametro.co.jp/en/guide/fare/fare/price.php"
+    ]
+  },
+  {
+    "port": "port-canaveral",
+    "direction": "embark",
+    "from": "Orlando Airport (MCO)",
+    "to": "Port Canaveral · Cruise Terminal 1",
+    "fromMap": "Orlando International Airport, Orlando, FL",
+    "toMap": "9050 Discovery Rd, Cape Canaveral, FL 32920",
+    "aliases": [
+      "mco",
+      "orlando",
+      "terminal 1",
+      "ct1",
+      "ct-1"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared shuttle from MCO",
+        "time": "Check departures",
+        "fare": "From $29.99 / person",
+        "best": "budget",
+        "steps": [
+          "Confirm Go Port serves your sailing and flight. Its published airport departures run from 10 AM to noon.",
+          "After collecting your bags, check in at the Terminal A desk on Level 1 by the rental counters. Confirm Cruise Terminal 1 for drop-off."
+        ],
+        "note": "One-way fare for each seat. Go Port advises arranging another ride for flights landing after 11 AM.",
+        "ppUSD": 29.99
+      },
+      {
+        "mode": "driving",
+        "title": "Direct car or rideshare",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Use the current app pickup point or meet your booked driver after baggage claim.",
+          "Set Cruise Terminal 1 at 9050 Discovery Rd. SR 528 East is a toll road. Follow exit 54B and terminal signs."
+        ],
+        "note": "Add time for airport pickup, traffic and port entry. Confirm room for all passengers and luggage."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park at the port",
+        "time": "~45 min drive",
+        "fare": "$20 / day + tax",
+        "best": "flexible",
+        "steps": [
+          "Use MCO’s North Exit for SR 528 East. Take exit 54B for Cruise Terminal 1 at 9050 Discovery Rd.",
+          "Drop off luggage at the terminal, then follow signs to its parking area. The port lists a 10 AM parking opening for embarkation."
+        ],
+        "note": "Parking includes arrival and departure days. Allow for tolls and any rental costs. Verify the garage and rate for your sailing."
+      }
+    ],
+    "source": "https://www.portcanaveral.com/cruise/directions-parking",
+    "more": [
+      "https://www.goport.com/orlando-airport-to-port-canaveral-shuttle",
+      "https://portdayguide.com/blog/future-of-cruise-ship-terminals/mco-to-port-canaveral"
+    ]
+  },
+  {
+    "port": "port-canaveral",
+    "direction": "embark",
+    "from": "Orlando Airport (MCO)",
+    "to": "Port Canaveral · Cruise Terminal 3",
+    "fromMap": "Orlando International Airport, Orlando, FL",
+    "toMap": "220 Christopher Columbus Dr, Cape Canaveral, FL 32920",
+    "aliases": [
+      "mco",
+      "orlando",
+      "terminal 3",
+      "ct3",
+      "ct-3"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared shuttle from MCO",
+        "time": "Check departures",
+        "fare": "From $29.99 / person",
+        "best": "budget",
+        "steps": [
+          "Confirm Go Port serves your sailing and flight. Its published airport departures run from 10 AM to noon.",
+          "After collecting your bags, check in at the Terminal A desk on Level 1 by the rental counters. Confirm Cruise Terminal 3 for drop-off."
+        ],
+        "note": "One-way fare for each seat. Go Port advises arranging another ride for flights landing after 11 AM.",
+        "ppUSD": 29.99
+      },
+      {
+        "mode": "driving",
+        "title": "Direct car or rideshare",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Use the current app pickup point or meet your booked driver after baggage claim.",
+          "Set Cruise Terminal 3 at 220 Christopher Columbus Dr. SR 528 East is a toll road. Follow exit 54B and terminal signs."
+        ],
+        "note": "Add time for airport pickup, traffic and port entry. Confirm room for all passengers and luggage."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park at the port",
+        "time": "~45 min drive",
+        "fare": "$20 / day + tax",
+        "best": "flexible",
+        "steps": [
+          "Use MCO’s North Exit for SR 528 East. Take exit 54B for Cruise Terminal 3 at 220 Christopher Columbus Dr.",
+          "Drop off luggage at the terminal, then follow signs to its parking area. The port lists a 10 AM parking opening for embarkation."
+        ],
+        "note": "Parking includes arrival and departure days. Allow for tolls and any rental costs. Verify the garage and rate for your sailing."
+      }
+    ],
+    "source": "https://www.portcanaveral.com/cruise/directions-parking",
+    "more": [
+      "https://www.goport.com/orlando-airport-to-port-canaveral-shuttle",
+      "https://portdayguide.com/blog/future-of-cruise-ship-terminals/mco-to-port-canaveral"
+    ]
+  },
+  {
+    "port": "port-canaveral",
+    "direction": "embark",
+    "from": "Orlando Airport (MCO)",
+    "to": "Port Canaveral · Cruise Terminal 5",
+    "fromMap": "Orlando International Airport, Orlando, FL",
+    "toMap": "9245 Charles Rowland Dr, Cape Canaveral, FL 32920",
+    "aliases": [
+      "mco",
+      "orlando",
+      "terminal 5",
+      "ct5",
+      "ct-5"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared shuttle from MCO",
+        "time": "Check departures",
+        "fare": "From $29.99 / person",
+        "best": "budget",
+        "steps": [
+          "Confirm Go Port serves your sailing and flight. Its published airport departures run from 10 AM to noon.",
+          "After collecting your bags, check in at the Terminal A desk on Level 1 by the rental counters. Confirm Cruise Terminal 5 for drop-off."
+        ],
+        "note": "One-way fare for each seat. Go Port advises arranging another ride for flights landing after 11 AM.",
+        "ppUSD": 29.99
+      },
+      {
+        "mode": "driving",
+        "title": "Direct car or rideshare",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Use the current app pickup point or meet your booked driver after baggage claim.",
+          "Set Cruise Terminal 5 at 9245 Charles Rowland Dr. SR 528 East is a toll road. Follow exit 54A and terminal signs."
+        ],
+        "note": "Add time for airport pickup, traffic and port entry. Confirm room for all passengers and luggage."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park at the port",
+        "time": "~45 min drive",
+        "fare": "$20 / day + tax",
+        "best": "flexible",
+        "steps": [
+          "Use MCO’s North Exit for SR 528 East. Take exit 54A for Cruise Terminal 5 at 9245 Charles Rowland Dr.",
+          "Drop off luggage at the terminal, then follow signs to its parking area. The port lists a 10 AM parking opening for embarkation."
+        ],
+        "note": "Parking includes arrival and departure days. Allow for tolls and any rental costs. Verify the garage and rate for your sailing."
+      }
+    ],
+    "source": "https://www.portcanaveral.com/cruise/directions-parking",
+    "more": [
+      "https://www.goport.com/orlando-airport-to-port-canaveral-shuttle",
+      "https://portdayguide.com/blog/future-of-cruise-ship-terminals/mco-to-port-canaveral"
+    ]
+  },
+  {
+    "port": "port-canaveral",
+    "direction": "embark",
+    "from": "Orlando Airport (MCO)",
+    "to": "Port Canaveral · Cruise Terminal 6",
+    "fromMap": "Orlando International Airport, Orlando, FL",
+    "toMap": "9241 Charles Rowland Dr, Cape Canaveral, FL 32920",
+    "aliases": [
+      "mco",
+      "orlando",
+      "terminal 6",
+      "ct6",
+      "ct-6"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared shuttle from MCO",
+        "time": "Check departures",
+        "fare": "From $29.99 / person",
+        "best": "budget",
+        "steps": [
+          "Confirm Go Port serves your sailing and flight. Its published airport departures run from 10 AM to noon.",
+          "After collecting your bags, check in at the Terminal A desk on Level 1 by the rental counters. Confirm Cruise Terminal 6 for drop-off."
+        ],
+        "note": "One-way fare for each seat. Go Port advises arranging another ride for flights landing after 11 AM.",
+        "ppUSD": 29.99
+      },
+      {
+        "mode": "driving",
+        "title": "Direct car or rideshare",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Use the current app pickup point or meet your booked driver after baggage claim.",
+          "Set Cruise Terminal 6 at 9241 Charles Rowland Dr. SR 528 East is a toll road. Follow exit 54A and terminal signs."
+        ],
+        "note": "Add time for airport pickup, traffic and port entry. Confirm room for all passengers and luggage."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park at the port",
+        "time": "~45 min drive",
+        "fare": "$20 / day + tax",
+        "best": "flexible",
+        "steps": [
+          "Use MCO’s North Exit for SR 528 East. Take exit 54A for Cruise Terminal 6 at 9241 Charles Rowland Dr.",
+          "Drop off luggage at the terminal, then follow signs to its parking area. The port lists a 10 AM parking opening for embarkation."
+        ],
+        "note": "Parking includes arrival and departure days. Allow for tolls and any rental costs. Verify the garage and rate for your sailing."
+      }
+    ],
+    "source": "https://www.portcanaveral.com/cruise/directions-parking",
+    "more": [
+      "https://www.goport.com/orlando-airport-to-port-canaveral-shuttle",
+      "https://portdayguide.com/blog/future-of-cruise-ship-terminals/mco-to-port-canaveral"
+    ]
+  },
+  {
+    "port": "port-canaveral",
+    "direction": "embark",
+    "from": "Orlando Airport (MCO)",
+    "to": "Port Canaveral · Cruise Terminal 8",
+    "fromMap": "Orlando International Airport, Orlando, FL",
+    "toMap": "9155 Charles Rowland Dr, Cape Canaveral, FL 32920",
+    "aliases": [
+      "mco",
+      "orlando",
+      "terminal 8",
+      "ct8",
+      "ct-8"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared shuttle from MCO",
+        "time": "Check departures",
+        "fare": "From $29.99 / person",
+        "best": "budget",
+        "steps": [
+          "Confirm Go Port serves your sailing and flight. Its published airport departures run from 10 AM to noon.",
+          "After collecting your bags, check in at the Terminal A desk on Level 1 by the rental counters. Confirm Cruise Terminal 8 for drop-off."
+        ],
+        "note": "One-way fare for each seat. Go Port advises arranging another ride for flights landing after 11 AM.",
+        "ppUSD": 29.99
+      },
+      {
+        "mode": "driving",
+        "title": "Direct car or rideshare",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Use the current app pickup point or meet your booked driver after baggage claim.",
+          "Set Cruise Terminal 8 at 9155 Charles Rowland Dr. SR 528 East is a toll road. Follow exit 54A and terminal signs."
+        ],
+        "note": "Add time for airport pickup, traffic and port entry. Confirm room for all passengers and luggage."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park at the port",
+        "time": "~45 min drive",
+        "fare": "$20 / day + tax",
+        "best": "flexible",
+        "steps": [
+          "Use MCO’s North Exit for SR 528 East. Take exit 54A for Cruise Terminal 8 at 9155 Charles Rowland Dr.",
+          "Drop off luggage at the terminal, then follow signs to its parking area. The port lists a 10 AM parking opening for embarkation."
+        ],
+        "note": "Parking includes arrival and departure days. Allow for tolls and any rental costs. Verify the garage and rate for your sailing."
+      }
+    ],
+    "source": "https://www.portcanaveral.com/cruise/directions-parking",
+    "more": [
+      "https://www.goport.com/orlando-airport-to-port-canaveral-shuttle",
+      "https://portdayguide.com/blog/future-of-cruise-ship-terminals/mco-to-port-canaveral"
+    ]
+  },
+  {
+    "port": "port-canaveral",
+    "direction": "embark",
+    "from": "Orlando Airport (MCO)",
+    "to": "Port Canaveral · Cruise Terminal 10",
+    "fromMap": "Orlando International Airport, Orlando, FL",
+    "toMap": "9005 Charles Rowland Dr, Cape Canaveral, FL 32920",
+    "aliases": [
+      "mco",
+      "orlando",
+      "terminal 10",
+      "ct10",
+      "ct-10"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared shuttle from MCO",
+        "time": "Check departures",
+        "fare": "From $29.99 / person",
+        "best": "budget",
+        "steps": [
+          "Confirm Go Port serves your sailing and flight. Its published airport departures run from 10 AM to noon.",
+          "After collecting your bags, check in at the Terminal A desk on Level 1 by the rental counters. Confirm Cruise Terminal 10 for drop-off."
+        ],
+        "note": "One-way fare for each seat. Go Port advises arranging another ride for flights landing after 11 AM.",
+        "ppUSD": 29.99
+      },
+      {
+        "mode": "driving",
+        "title": "Direct car or rideshare",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Use the current app pickup point or meet your booked driver after baggage claim.",
+          "Set Cruise Terminal 10 at 9005 Charles Rowland Dr. SR 528 East is a toll road. Follow exit 54A and terminal signs."
+        ],
+        "note": "Add time for airport pickup, traffic and port entry. Confirm room for all passengers and luggage."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park at the port",
+        "time": "~45 min drive",
+        "fare": "$20 / day + tax",
+        "best": "flexible",
+        "steps": [
+          "Use MCO’s North Exit for SR 528 East. Take exit 54A for Cruise Terminal 10 at 9005 Charles Rowland Dr.",
+          "Drop off luggage at the terminal, then follow signs to its parking area. The port lists a 10 AM parking opening for embarkation."
+        ],
+        "note": "Parking includes arrival and departure days. Allow for tolls and any rental costs. Verify the garage and rate for your sailing."
+      }
+    ],
+    "source": "https://www.portcanaveral.com/cruise/directions-parking",
+    "more": [
+      "https://www.goport.com/orlando-airport-to-port-canaveral-shuttle",
+      "https://portdayguide.com/blog/future-of-cruise-ship-terminals/mco-to-port-canaveral"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Hobby (HOU)",
+    "to": "Galveston Terminal 10",
+    "fromMap": "William P. Hobby Airport, Houston, TX",
+    "toMap": "1402 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "hou",
+      "hobby",
+      "terminal 10",
+      "pier 10"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from HOU to the cruise port and specify Galveston Terminal 10.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 10 at 1402 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 10."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~45 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 10 and check its entrance before leaving HOU.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Hobby (HOU)",
+    "to": "Galveston Terminal 16",
+    "fromMap": "William P. Hobby Airport, Houston, TX",
+    "toMap": "1602 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "hou",
+      "hobby",
+      "terminal 16",
+      "pier 16"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from HOU to the cruise port and specify Galveston Terminal 16.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 16 at 1602 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 16."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~45 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 16 and check its entrance before leaving HOU.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Hobby (HOU)",
+    "to": "Galveston Terminal 25",
+    "fromMap": "William P. Hobby Airport, Houston, TX",
+    "toMap": "2502 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "hou",
+      "hobby",
+      "terminal 25",
+      "pier 25"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from HOU to the cruise port and specify Galveston Terminal 25.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 25 at 2502 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 25."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~45 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 25 and check its entrance before leaving HOU.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Hobby (HOU)",
+    "to": "Galveston Terminal 28",
+    "fromMap": "William P. Hobby Airport, Houston, TX",
+    "toMap": "2702 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "hou",
+      "hobby",
+      "terminal 28",
+      "pier 28"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from HOU to the cruise port and specify Galveston Terminal 28.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~45 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 28 at 2702 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 28."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~45 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 28 and check its entrance before leaving HOU.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Intercontinental (IAH)",
+    "to": "Galveston Terminal 10",
+    "fromMap": "George Bush Intercontinental Airport, Houston, TX",
+    "toMap": "1402 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "iah",
+      "george bush",
+      "terminal 10",
+      "pier 10"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from IAH to the cruise port and specify Galveston Terminal 10.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~90 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 10 at 1402 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 10."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~90 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 10 and check its entrance before leaving IAH.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Intercontinental (IAH)",
+    "to": "Galveston Terminal 16",
+    "fromMap": "George Bush Intercontinental Airport, Houston, TX",
+    "toMap": "1602 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "iah",
+      "george bush",
+      "terminal 16",
+      "pier 16"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from IAH to the cruise port and specify Galveston Terminal 16.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~90 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 16 at 1602 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 16."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~90 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 16 and check its entrance before leaving IAH.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Intercontinental (IAH)",
+    "to": "Galveston Terminal 25",
+    "fromMap": "George Bush Intercontinental Airport, Houston, TX",
+    "toMap": "2502 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "iah",
+      "george bush",
+      "terminal 25",
+      "pier 25"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from IAH to the cruise port and specify Galveston Terminal 25.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~90 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 25 at 2502 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 25."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~90 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 25 and check its entrance before leaving IAH.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "galveston",
+    "direction": "embark",
+    "from": "Houston Intercontinental (IAH)",
+    "to": "Galveston Terminal 28",
+    "fromMap": "George Bush Intercontinental Airport, Houston, TX",
+    "toMap": "2702 Harborside Dr, Galveston, TX 77550",
+    "aliases": [
+      "iah",
+      "george bush",
+      "terminal 28",
+      "pier 28"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Shared airport shuttle",
+        "time": "Check departures",
+        "fare": "$45 / person",
+        "best": "budget",
+        "steps": [
+          "Reserve a Galveston Express seat from IAH to the cruise port and specify Galveston Terminal 28.",
+          "Follow the assigned pickup instructions after baggage claim. Confirm the shuttle reaches your terminal before your check-in deadline."
+        ],
+        "note": "One-way seat price. Sunday port stops are limited to 9 AM–2 PM. If staying overnight, price the hotel-to-pier trip separately.",
+        "ppUSD": 45
+      },
+      {
+        "mode": "driving",
+        "title": "Direct taxi or booked transfer",
+        "time": "~90 min drive",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Give your driver Galveston Terminal 28 at 2702 Harborside Dr. Ask for the total price for your party and bags.",
+          "Approach Galveston via I-45 South, then follow Harborside Drive and signs for Terminal 28."
+        ],
+        "note": "The port’s estimate covers driving only. Add time for airport pickup, traffic and terminal queues."
+      },
+      {
+        "mode": "driving",
+        "title": "Drive and park",
+        "time": "~90 min drive",
+        "fare": "Check parking",
+        "best": "flexible",
+        "steps": [
+          "Match a port parking lot to Terminal 28 and check its entrance before leaving IAH.",
+          "Follow I-45 South to Galveston and turn onto Harborside Drive. Follow the lot instructions for the final walk or shuttle."
+        ],
+        "note": "The map points to the terminal. Use the separate lot address in your parking reservation for the driver."
+      }
+    ],
+    "source": "https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/",
+    "more": [
+      "https://galvestonexpress.com/galveston-taxi-rates-schedule/",
+      "https://www.portofgalveston.com/cruise-parking/explore-the-port/",
+      "https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/parking-map/"
+    ]
+  },
+  {
+    "port": "long-beach",
+    "direction": "embark",
+    "from": "Long Beach Airport (LGB)",
+    "to": "Long Beach Cruise Terminal",
+    "fromMap": "Long Beach Airport, Long Beach, CA",
+    "toMap": "231 Windsor Way, Long Beach, CA 90802",
+    "aliases": [
+      "lgb",
+      "long beach airport",
+      "windsor way",
+      "queen mary",
+      "long beach cruise terminal"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Airport taxi",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "balance",
+        "steps": [
+          "Collect your bags and look for the airport taxi stand beside Parking Structure A.",
+          "Show the dispatcher 231 Windsor Way, Long Beach, CA 90802. This is the terminal beside the Queen Mary."
+        ],
+        "note": "The airport’s San Pedro price applies to a different port. Check the full fare for this ride."
+      },
+      {
+        "mode": "driving",
+        "title": "Prearranged private transfer",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Book Long Beach Cruise Terminal at 231 Windsor Way, Long Beach, CA 90802. Share your flight number, baggage count and boarding window.",
+          "Use the operator’s meeting instructions after baggage claim. Confirm the waiting policy if your flight is late."
+        ],
+        "note": "Check whether the quote is per person or per vehicle. Reserve accessible transport and any child seats in advance."
+      },
+      {
+        "mode": "driving",
+        "title": "App pickup after baggage claim",
+        "time": "Check traffic",
+        "fare": "Check app price",
+        "best": "flexible",
+        "steps": [
+          "Set the destination to 231 Windsor Way, Long Beach, CA 90802.",
+          "Match the license plate at the designated app pickup curb outside the terminal. Follow current airport signs."
+        ],
+        "note": "Check bag capacity and total fare before requesting. Leave time for loading and terminal traffic."
+      }
+    ],
+    "source": "https://portdayguide.com/blog/long-beach-airport-to-cruise-port",
+    "more": [
+      "https://www.longbeach.gov/lgb/airlines-destinations/transportation/"
+    ]
+  },
+  {
+    "port": "long-beach",
+    "direction": "embark",
+    "from": "Long Beach Airport (LGB)",
+    "to": "World Cruise Center, San Pedro",
+    "fromMap": "Long Beach Airport, Long Beach, CA",
+    "toMap": "100 Swinford Street, San Pedro, CA 90731",
+    "aliases": [
+      "lgb",
+      "long beach airport",
+      "san pedro",
+      "world cruise center",
+      "swinford"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Airport taxi",
+        "time": "Check traffic",
+        "fare": "Verify $50 rate",
+        "best": "balance",
+        "steps": [
+          "Collect your bags and look for the airport taxi stand beside Parking Structure A.",
+          "Show the dispatcher 100 Swinford Street, San Pedro, CA 90731. Confirm your ship’s berth at the World Cruise Center."
+        ],
+        "note": "LGB lists a $50 San Pedro cruise taxi fare. Verify your berth, extra fees and luggage capacity before boarding."
+      },
+      {
+        "mode": "driving",
+        "title": "Prearranged private transfer",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "easy",
+        "steps": [
+          "Book World Cruise Center, San Pedro at 100 Swinford Street, San Pedro, CA 90731. Share your flight number, baggage count and boarding window.",
+          "Use the operator’s meeting instructions after baggage claim. Confirm the waiting policy if your flight is late."
+        ],
+        "note": "Check whether the quote is per person or per vehicle. Reserve accessible transport and any child seats in advance."
+      },
+      {
+        "mode": "driving",
+        "title": "App pickup after baggage claim",
+        "time": "Check traffic",
+        "fare": "Check app price",
+        "best": "flexible",
+        "steps": [
+          "Set the destination to 100 Swinford Street, San Pedro, CA 90731.",
+          "Match the license plate at the designated app pickup curb outside the terminal. Follow current airport signs."
+        ],
+        "note": "Check bag capacity and total fare before requesting. Leave time for loading and terminal traffic."
+      }
+    ],
+    "source": "https://portdayguide.com/blog/long-beach-airport-to-cruise-port",
+    "more": [
+      "https://www.longbeach.gov/lgb/airlines-destinations/transportation/"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "embark",
+    "from": "Barcelona Airport (BCN)",
+    "to": "Moll Adossat · Terminal D",
+    "fromMap": "Josep Tarradellas Barcelona El Prat Airport, Spain",
+    "toMap": "Terminal D Palacruceros, Moll Adossat, Port de Barcelona, Spain",
+    "aliases": [
+      "bcn",
+      "el prat",
+      "barcelona airport",
+      "moll adossat",
+      "terminal d",
+      "palacruceros"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Direct airport taxi",
+        "time": "Check traffic",
+        "fare": "€46 / taxi",
+        "best": "easy",
+        "steps": [
+          "Join the licensed taxi line at your airport terminal. Show the driver Moll Adossat, Terminal D.",
+          "Confirm the regulated T-4 airport fare and luggage space before boarding. Follow signs for your assigned sailing."
+        ],
+        "note": "The 2026 fixed fare includes surcharges on direct airport–Moll Adossat trips. Recheck rates for your date and any extra vehicles."
+      },
+      {
+        "mode": "transit",
+        "title": "Metro + Cruise Bus",
+        "time": "Check timetable",
+        "fare": "€9.40 / person",
+        "best": "budget",
+        "steps": [
+          "Use an airport-valid ticket on L9 Sud from T1 or T2 to Zona Universitària. Change to L3 toward Trinitat Nova and exit at Drassanes.",
+          "Walk to the World Trade Center Cruise Bus stop. Check that the bus serves Terminal D for your sailing. Pay for the bus separately."
+        ],
+        "note": "The fare combines a €5.90 airport metro ticket and €3.50 one-way bus ticket. Allow for the transfer, luggage and shuttle wait.",
+        "ppEUR": 9.4
+      }
+    ],
+    "source": "https://taxi.amb.cat/en/usuaris/tarifes-del-taxi",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+      "https://www.tmb.cat/en/barcelona-fares-metro-bus",
+      "https://cruisebus.barcelona/es/parades/",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/passenger-terminals"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "visit",
+    "from": "Moll Adossat · Terminal D",
+    "to": "Sagrada Família",
+    "fromMap": "Terminal D Palacruceros, Moll Adossat, Port de Barcelona, Spain",
+    "toMap": "Basílica de la Sagrada Família, Barcelona, Spain",
+    "aliases": [
+      "sagrada familia",
+      "sagrada família",
+      "圣家堂",
+      "moll adossat",
+      "terminal d",
+      "palacruceros"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Cruise Bus + metro",
+        "time": "Check timetable",
+        "fare": "€3.50 bus + metro",
+        "best": "budget",
+        "steps": [
+          "Take the Cruise Bus from Terminal D to the World Trade Center. Walk to Drassanes station.",
+          "Ride L3 one stop toward Zona Universitària to Paral·lel. Change to L2 toward Badalona Pompeu Fabra and get off at Sagrada Família.",
+          "Retrace the route and allow time for the return shuttle to Terminal D."
+        ],
+        "note": "The bus price is one way per person. Metro fare and basilica entry are separate. Check the last bus before leaving."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi to the basilica",
+        "time": "Check traffic",
+        "fare": "Meter + extras",
+        "best": "easy",
+        "steps": [
+          "Confirm the nearest taxi stand at Terminal D. Show the driver your timed entrance address.",
+          "Agree on the return meeting point near the basilica. Save Moll Adossat, Terminal D for your return."
+        ],
+        "note": "Ask about port surcharges. Build in time for traffic, walking to the entrance and security."
+      }
+    ],
+    "source": "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/from-port",
+      "https://www.tmb.cat/en/barcelona-transport/metro-bus-map",
+      "https://sagradafamilia.org/en/schedules-how-to-get",
+      "https://cruisebus.barcelona/es/parades/"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "embark",
+    "from": "Barcelona Airport (BCN)",
+    "to": "Moll Adossat · Terminal E",
+    "fromMap": "Josep Tarradellas Barcelona El Prat Airport, Spain",
+    "toMap": "Terminal E Helix, Moll Adossat, Port de Barcelona, Spain",
+    "aliases": [
+      "bcn",
+      "el prat",
+      "barcelona airport",
+      "moll adossat",
+      "terminal e",
+      "helix"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Direct airport taxi",
+        "time": "Check traffic",
+        "fare": "€46 / taxi",
+        "best": "easy",
+        "steps": [
+          "Join the licensed taxi line at your airport terminal. Show the driver Moll Adossat, Terminal E.",
+          "Confirm the regulated T-4 airport fare and luggage space before boarding. Follow signs for your assigned sailing."
+        ],
+        "note": "The 2026 fixed fare includes surcharges on direct airport–Moll Adossat trips. Recheck rates for your date and any extra vehicles."
+      },
+      {
+        "mode": "transit",
+        "title": "Metro + Cruise Bus",
+        "time": "Check timetable",
+        "fare": "€9.40 / person",
+        "best": "budget",
+        "steps": [
+          "Use an airport-valid ticket on L9 Sud from T1 or T2 to Zona Universitària. Change to L3 toward Trinitat Nova and exit at Drassanes.",
+          "Walk to the World Trade Center Cruise Bus stop. Check that the bus serves Terminal E for your sailing. Pay for the bus separately."
+        ],
+        "note": "The fare combines a €5.90 airport metro ticket and €3.50 one-way bus ticket. Allow for the transfer, luggage and shuttle wait.",
+        "ppEUR": 9.4
+      }
+    ],
+    "source": "https://taxi.amb.cat/en/usuaris/tarifes-del-taxi",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+      "https://www.tmb.cat/en/barcelona-fares-metro-bus",
+      "https://cruisebus.barcelona/es/parades/",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/passenger-terminals"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "visit",
+    "from": "Moll Adossat · Terminal E",
+    "to": "Sagrada Família",
+    "fromMap": "Terminal E Helix, Moll Adossat, Port de Barcelona, Spain",
+    "toMap": "Basílica de la Sagrada Família, Barcelona, Spain",
+    "aliases": [
+      "sagrada familia",
+      "sagrada família",
+      "圣家堂",
+      "moll adossat",
+      "terminal e",
+      "helix"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Cruise Bus + metro",
+        "time": "Check timetable",
+        "fare": "€3.50 bus + metro",
+        "best": "budget",
+        "steps": [
+          "Take the Cruise Bus from Terminal E to the World Trade Center. Walk to Drassanes station.",
+          "Ride L3 one stop toward Zona Universitària to Paral·lel. Change to L2 toward Badalona Pompeu Fabra and get off at Sagrada Família.",
+          "Retrace the route and allow time for the return shuttle to Terminal E."
+        ],
+        "note": "The bus price is one way per person. Metro fare and basilica entry are separate. Check the last bus before leaving."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi to the basilica",
+        "time": "Check traffic",
+        "fare": "Meter + extras",
+        "best": "easy",
+        "steps": [
+          "Confirm the nearest taxi stand at Terminal E. Show the driver your timed entrance address.",
+          "Agree on the return meeting point near the basilica. Save Moll Adossat, Terminal E for your return."
+        ],
+        "note": "Ask about port surcharges. Build in time for traffic, walking to the entrance and security."
+      }
+    ],
+    "source": "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/from-port",
+      "https://www.tmb.cat/en/barcelona-transport/metro-bus-map",
+      "https://sagradafamilia.org/en/schedules-how-to-get",
+      "https://cruisebus.barcelona/es/parades/"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "embark",
+    "from": "Barcelona Airport (BCN)",
+    "to": "Moll Adossat · Terminal A",
+    "fromMap": "Josep Tarradellas Barcelona El Prat Airport, Spain",
+    "toMap": "Terminal A, Moll Adossat, Port de Barcelona, Spain",
+    "aliases": [
+      "bcn",
+      "el prat",
+      "barcelona airport",
+      "moll adossat",
+      "terminal a"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Direct airport taxi",
+        "time": "Check traffic",
+        "fare": "€46 / taxi",
+        "best": "easy",
+        "steps": [
+          "Join the licensed taxi line at your airport terminal. Show the driver Moll Adossat, Terminal A.",
+          "Confirm the regulated T-4 airport fare and luggage space before boarding. Follow signs for your assigned sailing."
+        ],
+        "note": "The 2026 fixed fare includes surcharges on direct airport–Moll Adossat trips. Recheck rates for your date and any extra vehicles."
+      },
+      {
+        "mode": "transit",
+        "title": "Metro + Cruise Bus",
+        "time": "Check timetable",
+        "fare": "€9.40 / person",
+        "best": "budget",
+        "steps": [
+          "Use an airport-valid ticket on L9 Sud from T1 or T2 to Zona Universitària. Change to L3 toward Trinitat Nova and exit at Drassanes.",
+          "Walk to the World Trade Center Cruise Bus stop. Check that the bus serves Terminal A for your sailing. Pay for the bus separately."
+        ],
+        "note": "The fare combines a €5.90 airport metro ticket and €3.50 one-way bus ticket. Allow for the transfer, luggage and shuttle wait.",
+        "ppEUR": 9.4
+      }
+    ],
+    "source": "https://taxi.amb.cat/en/usuaris/tarifes-del-taxi",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+      "https://www.tmb.cat/en/barcelona-fares-metro-bus",
+      "https://cruisebus.barcelona/es/parades/",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/passenger-terminals"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "visit",
+    "from": "Moll Adossat · Terminal A",
+    "to": "Sagrada Família",
+    "fromMap": "Terminal A, Moll Adossat, Port de Barcelona, Spain",
+    "toMap": "Basílica de la Sagrada Família, Barcelona, Spain",
+    "aliases": [
+      "sagrada familia",
+      "sagrada família",
+      "圣家堂",
+      "moll adossat",
+      "terminal a"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Cruise Bus + metro",
+        "time": "Check timetable",
+        "fare": "€3.50 bus + metro",
+        "best": "budget",
+        "steps": [
+          "Take the Cruise Bus from Terminal A to the World Trade Center. Walk to Drassanes station.",
+          "Ride L3 one stop toward Zona Universitària to Paral·lel. Change to L2 toward Badalona Pompeu Fabra and get off at Sagrada Família.",
+          "Retrace the route and allow time for the return shuttle to Terminal A."
+        ],
+        "note": "The bus price is one way per person. Metro fare and basilica entry are separate. Check the last bus before leaving."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi to the basilica",
+        "time": "Check traffic",
+        "fare": "Meter + extras",
+        "best": "easy",
+        "steps": [
+          "Confirm the nearest taxi stand at Terminal A. Show the driver your timed entrance address.",
+          "Agree on the return meeting point near the basilica. Save Moll Adossat, Terminal A for your return."
+        ],
+        "note": "Ask about port surcharges. Build in time for traffic, walking to the entrance and security."
+      }
+    ],
+    "source": "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/from-port",
+      "https://www.tmb.cat/en/barcelona-transport/metro-bus-map",
+      "https://sagradafamilia.org/en/schedules-how-to-get",
+      "https://cruisebus.barcelona/es/parades/"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "embark",
+    "from": "Barcelona Airport (BCN)",
+    "to": "Moll Adossat · Terminal B",
+    "fromMap": "Josep Tarradellas Barcelona El Prat Airport, Spain",
+    "toMap": "Terminal B, Moll Adossat, Port de Barcelona, Spain",
+    "aliases": [
+      "bcn",
+      "el prat",
+      "barcelona airport",
+      "moll adossat",
+      "terminal b"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Direct airport taxi",
+        "time": "Check traffic",
+        "fare": "€46 / taxi",
+        "best": "easy",
+        "steps": [
+          "Join the licensed taxi line at your airport terminal. Show the driver Moll Adossat, Terminal B.",
+          "Confirm the regulated T-4 airport fare and luggage space before boarding. Follow signs for your assigned sailing."
+        ],
+        "note": "The 2026 fixed fare includes surcharges on direct airport–Moll Adossat trips. Recheck rates for your date and any extra vehicles."
+      },
+      {
+        "mode": "transit",
+        "title": "Metro + Cruise Bus",
+        "time": "Check timetable",
+        "fare": "€9.40 / person",
+        "best": "budget",
+        "steps": [
+          "Use an airport-valid ticket on L9 Sud from T1 or T2 to Zona Universitària. Change to L3 toward Trinitat Nova and exit at Drassanes.",
+          "Walk to the World Trade Center Cruise Bus stop. Check that the bus serves Terminal B for your sailing. Pay for the bus separately."
+        ],
+        "note": "The fare combines a €5.90 airport metro ticket and €3.50 one-way bus ticket. Allow for the transfer, luggage and shuttle wait.",
+        "ppEUR": 9.4
+      }
+    ],
+    "source": "https://taxi.amb.cat/en/usuaris/tarifes-del-taxi",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+      "https://www.tmb.cat/en/barcelona-fares-metro-bus",
+      "https://cruisebus.barcelona/es/parades/",
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/passenger-terminals"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "visit",
+    "from": "Moll Adossat · Terminal B",
+    "to": "Sagrada Família",
+    "fromMap": "Terminal B, Moll Adossat, Port de Barcelona, Spain",
+    "toMap": "Basílica de la Sagrada Família, Barcelona, Spain",
+    "aliases": [
+      "sagrada familia",
+      "sagrada família",
+      "圣家堂",
+      "moll adossat",
+      "terminal b"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Cruise Bus + metro",
+        "time": "Check timetable",
+        "fare": "€3.50 bus + metro",
+        "best": "budget",
+        "steps": [
+          "Take the Cruise Bus from Terminal B to the World Trade Center. Walk to Drassanes station.",
+          "Ride L3 one stop toward Zona Universitària to Paral·lel. Change to L2 toward Badalona Pompeu Fabra and get off at Sagrada Família.",
+          "Retrace the route and allow time for the return shuttle to Terminal B."
+        ],
+        "note": "The bus price is one way per person. Metro fare and basilica entry are separate. Check the last bus before leaving."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi to the basilica",
+        "time": "Check traffic",
+        "fare": "Meter + extras",
+        "best": "easy",
+        "steps": [
+          "Confirm the nearest taxi stand at Terminal B. Show the driver your timed entrance address.",
+          "Agree on the return meeting point near the basilica. Save Moll Adossat, Terminal B for your return."
+        ],
+        "note": "Ask about port surcharges. Build in time for traffic, walking to the entrance and security."
+      }
+    ],
+    "source": "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services",
+    "more": [
+      "https://www.tmb.cat/en/visit-barcelona/public-transport/from-port",
+      "https://www.tmb.cat/en/barcelona-transport/metro-bus-map",
+      "https://sagradafamilia.org/en/schedules-how-to-get",
+      "https://cruisebus.barcelona/es/parades/"
+    ]
+  },
+  {
+    "port": "barcelona",
+    "direction": "embark",
+    "from": "Barcelona Airport (BCN)",
+    "to": "Moll Adossat · Terminal MSC",
+    "fromMap": "Josep Tarradellas Barcelona El Prat Airport, Spain",
+    "toMap": "Terminal MSC MSC Cruises, Moll Adossat, Port de Barcelona, Spain",
+    "aliases": [
+      "bcn",
+      "el prat",
+      "barcelona airport",
+      "moll adossat",
+      "terminal msc",
+      "msc cruises"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Direct airport taxi",
+        "time": "Check traffic",
+        "fare": "€46 / taxi",
+        "best": "easy",
+        "steps": [
+          "Join the licensed taxi line at your airport terminal. Show the driver Moll Adossat, Terminal MSC.",
+          "Confirm the regulated T-4 airport fare and luggage space before boarding. Follow signs for your assigned sailing."
+        ],
+        "note": "The 2026 fixed fare includes surcharges on direct airport–Moll Adossat trips. Recheck rates for your date and any extra vehicles."
+      },
+      {
+        "mode": "driving",
+        "title": "Prebooked airport transfer",
+        "time": "Check traffic",
+        "fare": "Get a quote",
+        "best": "flexible",
+        "steps": [
+          "Confirm MSC is the terminal in your cruise documents. Ask the operator to confirm your flight and luggage allowance.",
+          "Meet at the agreed airport pickup point after baggage claim and confirm the MSC terminal with the driver."
+        ],
+        "note": "The regulated taxi fare does not establish the price of private transfers."
+      }
+    ],
+    "source": "https://taxi.amb.cat/en/usuaris/tarifes-del-taxi",
+    "more": [
+      "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/passenger-terminals"
+    ]
+  },
+  {
+    "port": "whittier",
+    "direction": "arrive",
+    "from": "Whittier Cruise Terminal",
+    "to": "Anchorage Airport (ANC)",
+    "fromMap": "Whittier Cruise Ship Terminal, Whittier, AK",
+    "toMap": "Ted Stevens Anchorage International Airport, Anchorage, AK",
+    "aliases": [
+      "whittier",
+      "anchorage airport",
+      "ANC"
+    ],
+    "source": "https://pacificalaskatours.com/whittier-tours/whittier-to-anchorage-cruise-ship-transfer/",
+    "more": [
+      "https://portdayguide.com/blog/alaska-one-way-vs-round-trip"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "best": "easy",
+        "title": "Direct motorcoach to ANC",
+        "time": "About 1½ hours",
+        "fare": "Check your sailing date",
+        "steps": [
+          "Choose a transfer for the day your ship arrives in Whittier. Confirm the meeting point, disembarkation group and baggage limit.",
+          "Select the airport stop, not downtown Anchorage. The direct transfer lists the South Terminal. Allow for the tunnel schedule, bag drop and airport security."
+        ],
+        "note": "Check your departure port first. Seward has a different route. The map shows the road, not the coach timetable."
+      }
+    ]
+  },
+  {
+    "port": "roatan",
+    "from": "Coxen Hole",
+    "to": "West Bay Beach",
+    "fromMap": "Port of Roatan, Coxen Hole, Honduras",
+    "toMap": "West Bay Beach, Roatan, Bay Islands, Honduras",
+    "aliases": [
+      "West Bay",
+      "Tabyana",
+      "西湾海滩"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Reserve a round-trip transfer",
+        "time": "~20 min by road",
+        "fare": "Get a group quote",
+        "best": "easy",
+        "steps": [
+          "Confirm the Town Center meeting point in Coxen Hole. Give the driver your ship name and save the pickup instructions.",
+          "Pick a named West Bay resort or beach entrance. Confirm the return appointment and which beach facilities the fare covers."
+        ],
+        "note": "Light traffic only. On busy days, aim to be back at the ship two hours before all aboard. Add the drive and port walk on top."
+      },
+      {
+        "mode": "driving",
+        "title": "Arrange both taxi rides",
+        "time": "~20 min by road",
+        "fare": "Agree on a fare",
+        "best": "flexible",
+        "steps": [
+          "Ask for a price from Coxen Hole to West Bay Beach. West End is a different village.",
+          "Confirm the passenger count, waiting fees and exact return pickup. Save the driver’s contact offline."
+        ],
+        "note": "Allow extra time for the terminal walk, traffic and finding the taxi. The water taxi from West End does not serve the cruise pier."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/roatan/west-bay-beach-from-cruise-port",
+    "more": [
+      "https://discoverroatan.net/west-bay-beach-excursion/",
+      "https://portdayguide.com/ports/roatan"
+    ]
+  },
+  {
+    "port": "roatan",
+    "from": "Mahogany Bay / Isla Tropicale",
+    "to": "West Bay Beach",
+    "fromMap": "Mahogany Bay Cruise Center, Roatan, Honduras",
+    "toMap": "West Bay Beach, Roatan, Bay Islands, Honduras",
+    "aliases": [
+      "West Bay",
+      "Tabyana",
+      "西湾海滩"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Reserve a round-trip transfer",
+        "time": "~30 min by road",
+        "fare": "Get a group quote",
+        "best": "easy",
+        "steps": [
+          "Check whether your driver meets inside Isla Tropicale or beyond the gate. Ask about slopes and the walk to the vehicle.",
+          "Pick a named West Bay resort or beach entrance. Confirm the return appointment and which beach facilities the fare covers."
+        ],
+        "note": "Light traffic only. On busy days, aim to be back at the ship two hours before all aboard. Add the drive and port walk on top."
+      },
+      {
+        "mode": "driving",
+        "title": "Arrange both taxi rides",
+        "time": "~30 min by road",
+        "fare": "Agree on a fare",
+        "best": "flexible",
+        "steps": [
+          "Ask for a price from Isla Tropicale to West Bay Beach. West End is a different village.",
+          "Confirm the passenger count, waiting fees and exact return pickup. Save the driver’s contact offline."
+        ],
+        "note": "Allow extra time for the terminal walk, traffic and finding the taxi. The water taxi from West End does not serve the cruise pier."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/roatan/west-bay-beach-from-cruise-port",
+    "more": [
+      "https://discoverroatan.net/west-bay-beach-excursion/",
+      "https://portdayguide.com/ports/roatan"
+    ]
+  },
+  {
+    "port": "grand-cayman",
+    "from": "Royal Watler tender landing",
+    "to": "Seven Mile Beach · Governor’s Beach",
+    "fromMap": "Royal Watler Cruise Terminal, George Town, Grand Cayman, Cayman Islands",
+    "toMap": "Governors Beach, West Bay Road, Grand Cayman, Cayman Islands",
+    "aliases": [
+      "Seven Mile Beach",
+      "Governors Beach",
+      "Governor's Beach",
+      "7 mile",
+      "七英里海滩"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Taxi to Governor’s Beach",
+        "time": "~10 min to beach area",
+        "fare": "Agree on a fare",
+        "best": "easy",
+        "steps": [
+          "Check that you landed at Royal Watler. Ask for Governor’s Beach on Seven Mile Beach and confirm the total fare.",
+          "Set a specific return pickup and tell the driver which George Town landing your ship is using."
+        ],
+        "note": "The drive estimate starts in central George Town in light traffic. Arrive early enough for security and the tender queue."
+      },
+      {
+        "mode": "transit",
+        "title": "Public bus 1 or 2",
+        "time": "Check departures",
+        "fare": "From CI$2.50 pp",
+        "best": "budget",
+        "steps": [
+          "Find the bus terminal on Edward Street beside the public library. Confirm a West Bay bus will stop near Governor’s Beach.",
+          "Ask the driver where to board for George Town and confirm the fare currency. Keep cash for an alternative ride."
+        ],
+        "note": "The starting fare is per ride. Allow for walking, waiting and the tender queue. Use the ship’s last tender as your deadline."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/grand-cayman/seven-mile-beach-from-port",
+    "more": [
+      "https://www.visitcaymanislands.com/en-us/planning/getting-around",
+      "https://portdayguide.com/ports/grand-cayman/tender-guide",
+      "https://www.visitcaymanislands.com/en-us/things-to-do/popular-attractions/george-town"
+    ]
+  },
+  {
+    "port": "grand-cayman",
+    "from": "North tender landing",
+    "to": "Seven Mile Beach · Governor’s Beach",
+    "fromMap": "North Cruise Terminal, George Town, Grand Cayman, Cayman Islands",
+    "toMap": "Governors Beach, West Bay Road, Grand Cayman, Cayman Islands",
+    "aliases": [
+      "Seven Mile Beach",
+      "Governors Beach",
+      "Governor's Beach",
+      "7 mile",
+      "七英里海滩"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Taxi to Governor’s Beach",
+        "time": "~10 min to beach area",
+        "fare": "Agree on a fare",
+        "best": "easy",
+        "steps": [
+          "Check that you landed at North. Ask for Governor’s Beach on Seven Mile Beach and confirm the total fare.",
+          "Set a specific return pickup and tell the driver which George Town landing your ship is using."
+        ],
+        "note": "The drive estimate starts in central George Town in light traffic. Arrive early enough for security and the tender queue."
+      },
+      {
+        "mode": "transit",
+        "title": "Public bus 1 or 2",
+        "time": "Check departures",
+        "fare": "From CI$2.50 pp",
+        "best": "budget",
+        "steps": [
+          "Find the bus terminal on Edward Street beside the public library. Confirm a West Bay bus will stop near Governor’s Beach.",
+          "Ask the driver where to board for George Town and confirm the fare currency. Keep cash for an alternative ride."
+        ],
+        "note": "The starting fare is per ride. Allow for walking, waiting and the tender queue. Use the ship’s last tender as your deadline."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/grand-cayman/seven-mile-beach-from-port",
+    "more": [
+      "https://www.visitcaymanislands.com/en-us/planning/getting-around",
+      "https://portdayguide.com/ports/grand-cayman/tender-guide",
+      "https://www.visitcaymanislands.com/en-us/things-to-do/popular-attractions/george-town"
+    ]
+  },
+  {
+    "port": "grand-cayman",
+    "from": "South tender landing",
+    "to": "Seven Mile Beach · Governor’s Beach",
+    "fromMap": "South Cruise Terminal, George Town, Grand Cayman, Cayman Islands",
+    "toMap": "Governors Beach, West Bay Road, Grand Cayman, Cayman Islands",
+    "aliases": [
+      "Seven Mile Beach",
+      "Governors Beach",
+      "Governor's Beach",
+      "7 mile",
+      "七英里海滩"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Taxi to Governor’s Beach",
+        "time": "~10 min to beach area",
+        "fare": "Agree on a fare",
+        "best": "easy",
+        "steps": [
+          "Check that you landed at South. Ask for Governor’s Beach on Seven Mile Beach and confirm the total fare.",
+          "Set a specific return pickup and tell the driver which George Town landing your ship is using."
+        ],
+        "note": "The drive estimate starts in central George Town in light traffic. Arrive early enough for security and the tender queue."
+      },
+      {
+        "mode": "transit",
+        "title": "Public bus 1 or 2",
+        "time": "Check departures",
+        "fare": "From CI$2.50 pp",
+        "best": "budget",
+        "steps": [
+          "Find the bus terminal on Edward Street beside the public library. Confirm a West Bay bus will stop near Governor’s Beach.",
+          "Ask the driver where to board for George Town and confirm the fare currency. Keep cash for an alternative ride."
+        ],
+        "note": "The starting fare is per ride. Allow for walking, waiting and the tender queue. Use the ship’s last tender as your deadline."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/grand-cayman/seven-mile-beach-from-port",
+    "more": [
+      "https://www.visitcaymanislands.com/en-us/planning/getting-around",
+      "https://portdayguide.com/ports/grand-cayman/tender-guide",
+      "https://www.visitcaymanislands.com/en-us/things-to-do/popular-attractions/george-town"
+    ]
+  },
+  {
+    "port": "nassau",
+    "from": "Prince George Wharf",
+    "to": "Junkanoo Beach",
+    "fromMap": "Nassau Cruise Port, Prince George Wharf, Nassau, Bahamas",
+    "toMap": "Junkanoo Beach, Nassau, Bahamas",
+    "aliases": [
+      "Junkanoo",
+      "Junkanoo beach",
+      "贾卡努海滩"
+    ],
+    "options": [
+      {
+        "mode": "walking",
+        "title": "Walk through downtown",
+        "time": "~10 min from exit",
+        "fare": "Free to walk",
+        "best": "budget",
+        "steps": [
+          "Save the return gate before you leave the cruise terminal. Allow extra time to get from your ship to the exit.",
+          "Walk through downtown Nassau toward Junkanoo Beach. The tourism board puts the distance at about half a mile."
+        ],
+        "note": "Check swimming conditions and the cost of any chairs before settling in."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi from the port",
+        "time": "Check locally",
+        "fare": "Get a group quote",
+        "best": "easy",
+        "steps": [
+          "Request a taxi to Junkanoo Beach. Confirm the fare for your whole party before boarding.",
+          "Pick a return landmark the car can reach. Allow time to get through port security and walk back to the ship."
+        ],
+        "note": "For this short trip, check the taxi wait against the walk from the exit."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/nassau",
+    "more": [
+      "https://www.nassauparadiseisland.com/blog/beach-bound-guide-to-experiencing-the-beautiful-beaches-of-the-bahamas"
+    ]
+  },
+  {
+    "port": "nassau",
+    "from": "Prince George Wharf",
+    "to": "Queen’s Staircase",
+    "fromMap": "Nassau Cruise Port, Prince George Wharf, Nassau, Bahamas",
+    "toMap": "Queen’s Staircase, Nassau, Bahamas",
+    "aliases": [
+      "Queen's Staircase",
+      "Queens Staircase",
+      "Queen staircase",
+      "女王阶梯"
+    ],
+    "options": [
+      {
+        "mode": "walking",
+        "title": "Walk to the historic steps",
+        "time": "Check the walk",
+        "fare": "Free to walk",
+        "best": "budget",
+        "steps": [
+          "Save the return gate before you leave the cruise terminal. Allow extra time to get from your ship to the exit.",
+          "Follow the downtown route inland to the staircase. Check for uneven surfaces and allow breaks in the heat."
+        ],
+        "note": "If stairs are unsuitable, consider a level waterfront walk instead."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi from the port",
+        "time": "Check locally",
+        "fare": "Get a group quote",
+        "best": "easy",
+        "steps": [
+          "Request a taxi to Queen’s Staircase. Confirm the fare for your whole party before boarding.",
+          "Pick a return landmark the car can reach. Allow time to get through port security and walk back to the ship."
+        ],
+        "note": "A drop-off near the staircase still leaves steps. Ask about the approach before committing."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/nassau",
+    "more": [
+      "https://www.nassauparadiseisland.com/experiences/the-queens-staircase"
+    ]
+  },
+  {
+    "port": "costa-maya",
+    "from": "Costa Maya Cruise Port",
+    "to": "Mahahual Malecón",
+    "fromMap": "Costa Maya Cruise Port, Mahahual, Quintana Roo, Mexico",
+    "toMap": "Malecon de Mahahual, Mahahual, Quintana Roo, Mexico",
+    "aliases": [
+      "Mahahual",
+      "Mahahual Beach",
+      "Malecon",
+      "马哈瓦尔"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Taxi from the signed rank",
+        "time": "5–10 min from exit",
+        "fare": "~US$4–5 pp each way",
+        "best": "easy",
+        "steps": [
+          "Follow the pier through the visitor complex to the signed taxi area. Check the posted fare, currency and unit before boarding.",
+          "Name a beach entrance and arrange a nearby roadside pickup. Parts of the malecón are pedestrian only."
+        ],
+        "note": "The guide suggests returning inside port at least 90 minutes before all aboard. Add time for a taxi and the walk along the pier."
+      },
+      {
+        "mode": "walking",
+        "title": "Walk from the port exit",
+        "time": "~30–45 min each way",
+        "fare": "Free to walk",
+        "best": "budget",
+        "steps": [
+          "First cross the pier and visitor complex. Check for a safe pedestrian route and look at the heat and traffic before leaving.",
+          "Set a turnaround time before your walk. Keep cash for a taxi back if conditions change."
+        ],
+        "note": "The estimate starts after the exit. Favor a taxi on a short call, in midday heat or if walking is difficult."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/costa-maya/to-mahahual",
+    "more": [
+      "https://portdayguide.com/ports/costa-maya/port-vs-mahahual"
+    ]
+  },
+  {
+    "port": "juneau",
+    "from": "Downtown cruise docks",
+    "to": "Mendenhall Glacier Visitor Center",
+    "fromMap": "Juneau Cruise Ship Terminal, Juneau, Alaska, USA",
+    "toMap": "Mendenhall Glacier Visitor Center, Juneau, Alaska, USA",
+    "aliases": [
+      "Mendenhall Glacier",
+      "Mendenhall",
+      "Glacier visitor center",
+      "门登霍尔冰川"
+    ],
+    "options": [
+      {
+        "mode": "driving",
+        "title": "Book a direct glacier shuttle",
+        "time": "~30 min from downtown",
+        "fare": "Check ticket price",
+        "best": "easy",
+        "steps": [
+          "Confirm the shuttle’s downtown meeting point for your berth. Ask whether the ticket covers admission as well as both rides.",
+          "Reserve a return departure from the visitor area that allows for the walk back to your ship."
+        ],
+        "note": "Check seasonal opening dates and permitted pickup areas. If arriving at AJ Dock, first verify your connection to the meeting point."
+      },
+      {
+        "mode": "transit",
+        "title": "Capital Transit and a walk",
+        "time": "Up to 90 min each way",
+        "fare": "US$2/adult each way",
+        "best": "budget",
+        "steps": [
+          "Reach the Downtown Transit Center. Check service on routes 8, 3 or 4 to Dredge Lake Road and pay with exact cash or a mobile ticket.",
+          "Follow the paved path for 1.5 miles to the visitor center. Walk back to Dredge Lake Road and check the stop for your downtown bus."
+        ],
+        "note": "The estimate includes the 30-minute trail walk. Some berths add 30 minutes or more each way just to reach downtown transit."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi with a scheduled return",
+        "time": "Check road time",
+        "fare": "Get a group quote",
+        "best": "flexible",
+        "steps": [
+          "Ask a taxi operator to confirm pickup at your assigned berth and the permitted visitor area drop-off.",
+          "Arrange a return taxi before you leave downtown. Keep the pickup details offline."
+        ],
+        "note": "Check visitor center hours and any site fee separately. There may be no waiting cab for the trip back."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/juneau",
+    "more": [
+      "https://juneaucapitaltransit.org/glacier/",
+      "https://www.mendenhallglacier.org/"
+    ]
+  },
+  {
+    "port": "ketchikan",
+    "from": "Ward Cove",
+    "to": "Creek Street",
+    "fromMap": "The Mill at Ward Cove, Ketchikan, Alaska, USA",
+    "toMap": "Creek Street, Ketchikan, Alaska, USA",
+    "aliases": [
+      "Creek St",
+      "Creek Street",
+      "溪街"
+    ],
+    "options": [
+      {
+        "mode": "transit",
+        "title": "Ward Cove shuttle and walk",
+        "time": "~20 min plus walk",
+        "fare": "Free shuttle",
+        "best": "budget",
+        "steps": [
+          "Find the shuttle at the far end of the Welcome Center. Check your ship’s posted last downtown departure before boarding.",
+          "Ride to Berth IV. Allow about 15 minutes to reach the downtown center on foot, then continue to the Creek Street boardwalk."
+        ],
+        "note": "Allow time for the queue and the walk back to Berth IV. Follow the current terminal signs for your return bus."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi to the boardwalk",
+        "time": "Check road time",
+        "fare": "Get a group quote",
+        "best": "easy",
+        "steps": [
+          "Arrange pickup at Ward Cove. Ask to be dropped near a Creek Street boardwalk entrance.",
+          "Set a road-accessible return point and confirm the destination on the way back."
+        ],
+        "note": "Return to Ward Cove, several miles from the downtown docks."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/ketchikan",
+    "more": [
+      "https://wardcoveak.com/schedules/",
+      "https://portofwardcove.com/visitors/transportation/",
+      "https://www.visitktn.com/plan/places-to-discover/creek-street/"
+    ]
+  },
+  {
+    "port": "ketchikan",
+    "from": "Downtown Berth IV",
+    "to": "Creek Street",
+    "fromMap": "Berth IV, Ketchikan, Alaska, USA",
+    "toMap": "Creek Street, Ketchikan, Alaska, USA",
+    "aliases": [
+      "Creek St",
+      "Creek Street",
+      "溪街"
+    ],
+    "options": [
+      {
+        "mode": "walking",
+        "title": "Walk from Berth IV",
+        "time": "~15 min to downtown",
+        "fare": "Free to walk",
+        "best": "budget",
+        "steps": [
+          "Save your berth location. Follow the waterfront toward central Ketchikan and continue to the historic boardwalk along Ketchikan Creek.",
+          "Leave time to retrace the waterfront walk and clear the port entrance."
+        ],
+        "note": "The 15 minutes covers the walk to the town center only. Boardwalk conditions and crowds can slow the last stretch."
+      },
+      {
+        "mode": "driving",
+        "title": "Taxi to the boardwalk",
+        "time": "Check road time",
+        "fare": "Get a group quote",
+        "best": "easy",
+        "steps": [
+          "Arrange pickup at Downtown Berth IV. Ask to be dropped near a Creek Street boardwalk entrance.",
+          "Set a road-accessible return point and confirm the destination on the way back."
+        ],
+        "note": "Confirm the berth number. The Ward Cove shuttle serves a different terminal."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/ketchikan",
+    "more": [
+      "https://wardcoveak.com/schedules/",
+      "https://portofwardcove.com/visitors/transportation/",
+      "https://www.visitktn.com/plan/places-to-discover/creek-street/"
+    ]
+  },
+  {
+    "port": "skagway",
+    "from": "Broadway Dock",
+    "to": "Klondike Gold Rush Visitor Center",
+    "fromMap": "Broadway Dock, Skagway, Alaska, USA",
+    "toMap": "Klondike Gold Rush National Historical Park Visitor Center, 2nd Avenue and Broadway, Skagway, Alaska, USA",
+    "aliases": [
+      "Klondike",
+      "Klondike district",
+      "Historic District",
+      "Downtown Skagway",
+      "Gold Rush visitor center",
+      "淘金热"
+    ],
+    "options": [
+      {
+        "mode": "walking",
+        "title": "Walk to the historic district",
+        "time": "Under ½ mile from docks",
+        "fare": "Free to walk",
+        "best": "budget",
+        "steps": [
+          "Check the pedestrian exit at Broadway Dock and follow the marked way toward town.",
+          "Find the old depot at 2nd Avenue and Broadway. The National Park Service visitor center is inside."
+        ],
+        "note": "Check seasonal hours. The walking distance excludes any required transfer from your ship and any time spent in a queue."
+      },
+      {
+        "mode": "transit",
+        "title": "SMART downtown shuttle",
+        "time": "~15 min intervals",
+        "fare": "US$3 pp each way",
+        "best": "easy",
+        "steps": [
+          "Look for the SMART town shuttle serving Broadway Dock. Confirm the pickup point with pier staff.",
+          "Ask for the stop closest to 2nd Avenue and Broadway. Check where to catch the return bus for your specific dock."
+        ],
+        "note": "The scheduled interval is approximate on cruise days. A US$5 day pass costs less than two single rides at the listed fare."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/skagway",
+    "more": [
+      "https://www.nps.gov/klgo/planyourvisit/directions.htm",
+      "https://www.skagway.com/listing/skagway-municipal-authority-regional-transit-smart-bus/126/",
+      "https://www.smartbusak.com/product/downtown-shuttle/"
+    ]
+  },
+  {
+    "port": "skagway",
+    "from": "Ore Dock",
+    "to": "Klondike Gold Rush Visitor Center",
+    "fromMap": "Ore Dock, Skagway, Alaska, USA",
+    "toMap": "Klondike Gold Rush National Historical Park Visitor Center, 2nd Avenue and Broadway, Skagway, Alaska, USA",
+    "aliases": [
+      "Klondike",
+      "Klondike district",
+      "Historic District",
+      "Downtown Skagway",
+      "Gold Rush visitor center",
+      "淘金热"
+    ],
+    "options": [
+      {
+        "mode": "walking",
+        "title": "Walk to the historic district",
+        "time": "Under ½ mile from docks",
+        "fare": "Free to walk",
+        "best": "budget",
+        "steps": [
+          "Check the pedestrian exit at Ore Dock and follow the marked way toward town.",
+          "Find the old depot at 2nd Avenue and Broadway. The National Park Service visitor center is inside."
+        ],
+        "note": "Check seasonal hours. The walking distance excludes any required transfer from your ship and any time spent in a queue."
+      },
+      {
+        "mode": "transit",
+        "title": "SMART downtown shuttle",
+        "time": "~15 min intervals",
+        "fare": "US$3 pp each way",
+        "best": "easy",
+        "steps": [
+          "Look for the SMART town shuttle serving Ore Dock. Confirm the pickup point with pier staff.",
+          "Ask for the stop closest to 2nd Avenue and Broadway. Check where to catch the return bus for your specific dock."
+        ],
+        "note": "The scheduled interval is approximate on cruise days. A US$5 day pass costs less than two single rides at the listed fare."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/skagway",
+    "more": [
+      "https://www.nps.gov/klgo/planyourvisit/directions.htm",
+      "https://www.skagway.com/listing/skagway-municipal-authority-regional-transit-smart-bus/126/",
+      "https://www.smartbusak.com/product/downtown-shuttle/"
+    ]
+  },
+  {
+    "port": "skagway",
+    "from": "Railroad Dock",
+    "to": "Klondike Gold Rush Visitor Center",
+    "fromMap": "Railroad Dock, Skagway, Alaska, USA",
+    "toMap": "Klondike Gold Rush National Historical Park Visitor Center, 2nd Avenue and Broadway, Skagway, Alaska, USA",
+    "aliases": [
+      "Klondike",
+      "Klondike district",
+      "Historic District",
+      "Downtown Skagway",
+      "Gold Rush visitor center",
+      "淘金热"
+    ],
+    "options": [
+      {
+        "mode": "walking",
+        "title": "Walk to the historic district",
+        "time": "Under ½ mile from docks",
+        "fare": "Free to walk",
+        "best": "budget",
+        "steps": [
+          "Follow your ship’s instructions first. If a tender or transfer is required, begin the city route only after reaching the permitted exit.",
+          "Find the old depot at 2nd Avenue and Broadway. The National Park Service visitor center is inside."
+        ],
+        "note": "Check seasonal hours. The walking distance excludes any required transfer from your ship and any time spent in a queue."
+      },
+      {
+        "mode": "transit",
+        "title": "SMART downtown shuttle",
+        "time": "~15 min intervals",
+        "fare": "US$3 pp each way",
+        "best": "easy",
+        "steps": [
+          "Look for the SMART town shuttle serving Railroad Dock. Confirm the pickup point with pier staff.",
+          "Ask for the stop closest to 2nd Avenue and Broadway. Check where to catch the return bus for your specific dock."
+        ],
+        "note": "The scheduled interval is approximate on cruise days. A US$5 day pass costs less than two single rides at the listed fare."
+      }
+    ],
+    "source": "https://portdayguide.com/ports/skagway",
+    "more": [
+      "https://www.nps.gov/klgo/planyourvisit/directions.htm",
+      "https://www.skagway.com/listing/skagway-municipal-authority-regional-transit-smart-bus/126/",
+      "https://www.smartbusak.com/product/downtown-shuttle/"
+    ]
+  }
+]

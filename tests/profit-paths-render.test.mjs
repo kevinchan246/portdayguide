@@ -63,15 +63,19 @@ test("scoped cards preserve attributed destinations and distinguish missing, per
   const source = await readFile(new URL("../components/IntentViatorCards.tsx", import.meta.url), "utf8");
   const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   const priceExports = await compilePrice(React);
+  const notices = {};
+  const notice = await readFile(new URL("../components/AffiliateNotice.tsx", import.meta.url), "utf8");
+  runInNewContext(ts.transpileModule(notice, {compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText, {exports:notices, require:()=>jsx});
   const product = { productCode: "test", productUrl: "https://www.viator.com/tours/Cozumel/Driver/d632-test?pid=P00311056&campaign=pdg-cozumel-taxi-rates", title: "Driver", duration: "5 hrs", price: 100, currency: "USD", imageUrl: "/test.jpg", imageAlt: "Test", rating: null, reviewCount: 0 };
   const render = (pricingPackageType, portSlug = "cozumel", topic = "taxi-rates", status = "available") => {
     let state = 0;
     const exports = {};
-    const imports = { "react": { ...React, useEffect() {}, useState: () => [state++ === 0 ? { products: status === "available" ? [{ ...product, pricingPackageType }] : [] } : status === "failed", () => {}] }, "react/jsx-runtime": jsx, "./ViatorPrice": priceExports, "@/lib/roatan-products": {} };
+    const imports = { "react": { ...React, useEffect() {}, useState: () => [state++ === 0 ? { products: status === "available" ? [{ ...product, pricingPackageType }] : [] } : status === "failed", () => {}] }, "react/jsx-runtime": jsx, "./ViatorPrice": priceExports, "@/lib/roatan-products": {}, "@/components/AffiliateNotice": notices };
     runInNewContext(compiled, { exports, require: name => { assert.ok(name in imports, name); return imports[name]; } });
     return renderToStaticMarkup(exports.IntentViatorCards({ portSlug, topic, portName: "Test", heading: "Options" }));
   };
   const unknown = render(null);
+  assert.equal((unknown.match(/data-commission/g) || []).length, 1);
   assert.match(unknown, /Pricing unit unavailable/);
   assert.match(unknown, /From <strong>\$100/);
   const selectable = renderToStaticMarkup(React.createElement(priceExports.ViatorPrice, { product: { ...product, unitSelection: "issued" } }));

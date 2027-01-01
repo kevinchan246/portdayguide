@@ -33,11 +33,11 @@ export function ItineraryOffer({ portSlug, highlight, minutes }: Props) {
     data-affiliate-placement="itinerary-thumbnail" data-affiliate-product={product.productCode}
     href={product.productUrl} target="_blank" rel="sponsored nofollow noopener"
     title={product.title + " · " + product.duration}
-    aria-label={product.title + " on Viator, " + product.duration + ". Ad. Opens in a new tab."}>
+    aria-label={product.title + " on Viator, " + product.duration + ". Opens in a new tab."}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={product.imageUrl} alt="" width="114" height="66" loading="lazy"
       onError={() => setBroken(product.imageUrl)} />
-    <span>Viator <b>Ad</b>
+    <span>Viator
       <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M3 13 13 3M4 3h9v9" />
       </svg>

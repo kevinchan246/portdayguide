@@ -74,7 +74,6 @@ export default function Home() {
       <div className="section home-viator-deals-inner">
         <div className="section-heading discovery-heading"><p className="eyebrow"><span /> Live Viator picks</p><h2>4 best-value cruise excursions right now</h2><p>Ranked by price, reviews and cancellation terms. Check your date on Viator.</p></div>
         <FeaturedViatorDeals />
-        <p className="pg-disclosure">We may earn a commission if you book on Viator, at no extra cost to you. <Link href="/disclosure">How this works</Link></p>
       </div>
     </section>
 

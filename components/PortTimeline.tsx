@@ -1,5 +1,6 @@
 "use client";
 
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { useState } from "react";
 import { duration, elapsed, portTimeline, type PortHours, type TimelineStep } from "@/lib/port-timeline";
 import { ItineraryOffer } from "./ItineraryOffer";
@@ -62,7 +63,7 @@ export function PortTimeline({ portSlug, name, sight, transfer, buffer }: Props)
         <strong>{hours} hours {plan.localOnly ? "near port" : "in port"}</strong>
         <span>Start back by <b>{elapsed(plan.returnStart)}</b></span>
       </div>
-      <ol aria-label={`${hours}-hour port day`}>
+      <AffiliateNotice /><ol aria-label={`${hours}-hour port day`}>
         {plan.steps.map(({ phase, start, end }) => {
           const [heading, description] = labels[phase];
           return <li key={phase} data-stop={phase}>
@@ -77,7 +78,7 @@ export function PortTimeline({ portSlug, name, sight, transfer, buffer }: Props)
           </li>;
         })}
       </ol>
-      <p className={styles.disclosure}>We may earn a commission if you book through Viator.</p>
+
     </div>
   </section>;
 }

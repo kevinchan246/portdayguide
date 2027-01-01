@@ -1,3 +1,4 @@
+import { RidePlanner } from "@/components/RidePlanner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CruisePlanner } from "@/components/CruisePlanner";
@@ -13,7 +14,7 @@ export default function PlannerPage() {
   return <main className="planner-page">
     <header className="simple-header planner-header"><Link className="brand" href="/">PortdayGuide<span>.</span></Link><nav><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/planner" aria-current="page">Free planner</Link></nav><Link className="header-cta" href="/ports">Find a port</Link></header>
     <section className="planner-page-intro"><p className="eyebrow"><span /> Free cruise planner</p><h1>Plan every port day.</h1><p>Add your ship times and preferences. PortdayGuide protects the return trip before suggesting what fits.</p></section>
-    <CruisePlanner />
+    <CruisePlanner /><div className="section pdg-ride-section"><RidePlanner port="all" /></div>
     <section className="section planner-explainer" aria-labelledby="planner-explainer-title">
       <div className="section-heading compact"><p className="eyebrow"><span /> How the planner works</p><h2 id="planner-explainer-title">The schedule begins with all-aboard.</h2><p>The planner is intentionally conservative. It separates the trip back from the ship-side margin, then uses the remaining time for activities.</p></div>
       <div className="planner-explainer-grid">
