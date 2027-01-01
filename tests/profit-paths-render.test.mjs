@@ -181,3 +181,36 @@ test("the ride planner coexists with both return and pickup checks", async () =>
     assert.ok(html.includes(`href="https://portdayguide.com${path}"`));
   }
 });
+
+test("a late ride form keeps the requested article section in view until reader input", async () => {
+  const src = await readFile(new URL("../components/RidePlanner.tsx", import.meta.url), "utf8");
+  const compiled = ts.transpileModule(src, { compilerOptions: {
+    module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX,
+  } }).outputText;
+  const components = {}, events = new EventTarget();
+  const shell = { compareDocumentPosition: () => 4 };
+  const aligned = [];
+  const target = { isConnected: true, scrollIntoView: opts => aligned.push(opts.behavior) };
+  let resized, cleanup;
+  const hooks = { useRef: () => ({current: shell}), useEffect: run => { cleanup = run(); } };
+  class Observer {
+    observe() {}
+    disconnect() {}
+  }
+  Object.assign(events, { setTimeout: () => 1, clearTimeout() {}, IntersectionObserver: Observer });
+  runInNewContext(compiled, {
+    exports: components, window: events, AbortController, location: {hash: "#beach-return"},
+    document: { querySelector: () => target, fonts: {ready: Promise.resolve()} },
+    Node: { DOCUMENT_POSITION_FOLLOWING: 4 }, IntersectionObserver: Observer,
+    ResizeObserver: class extends Observer { constructor(callback) { super(); resized = callback; } },
+    require: name => ({ react: hooks, "react/jsx-runtime": jsx })[name],
+  });
+  components.RidePlanner({port: "grand-cayman", topic: "seven-mile-beach-from-port"});
+  await Promise.resolve();
+  resized();
+  assert.deepEqual(aligned, ["instant", "instant"]);
+  events.dispatchEvent(new Event("wheel"));
+  resized();
+  assert.equal(aligned.length, 2);
+  cleanup();
+});
