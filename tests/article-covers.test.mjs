@@ -15,7 +15,11 @@ const imageHashes = new Map();
 async function request(path) {
   const url = new URL(path, productionOrigin);
   assert.equal(url.origin, productionOrigin, `Unexpected resource origin: ${url}`);
-  return fetch(new URL(`${url.pathname}${url.search}`, baseUrl), { signal: AbortSignal.timeout(15_000) });
+  return fetch(new URL(`${url.pathname}${url.search}`, baseUrl), {
+    headers: { "X-PDG-Test": "1", "User-Agent": "PDG-QA/1.0" },
+    redirect: "error",
+    signal: AbortSignal.timeout(15_000),
+  });
 }
 
 function documentAt(path) {
@@ -150,6 +154,38 @@ function contentInventory() {
   })();
   return inventory;
 }
+
+test("rendered guides keep their internal links, section targets and local photos intact", async (t) => {
+  const { pages } = await contentInventory();
+  const targets = new Map(pages.map(page => [page.path, page.document]));
+  for (const path of ["/photo-credits", "/privacy", "/terms"]) targets.set(path, await documentAt(path));
+  const ids = new Map();
+  for (const [path, doc] of targets) {
+    ids.set(path, new Set(doc.querySelectorAll("[id]").map(node => node.getAttribute("id"))));
+  }
+  const images = new Set();
+  let internal = 0, fragments = 0;
+  for (const { document, path, canonical } of pages) {
+    assert.equal(document.querySelectorAll("h1").length, 1, path);
+    assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute("href"), canonical, path);
+    for (const link of document.querySelectorAll("a[href]")) {
+      const url = new URL(link.getAttribute("href"), canonical);
+      if (url.origin !== productionOrigin) continue;
+      internal++;
+      const destination = ids.get(url.pathname);
+      assert.ok(destination, `${path} links to unknown page ${url.pathname}`);
+      if (!url.hash) continue;
+      fragments++;
+      assert.ok(destination.has(decodeURIComponent(url.hash.slice(1))), `${path} links to missing target ${url.href}`);
+    }
+    for (const image of document.querySelectorAll("img[src]")) {
+      const url = new URL(image.getAttribute("src"), canonical);
+      if (url.origin === productionOrigin && url.pathname.startsWith("/media/")) images.add(url.pathname);
+    }
+  }
+  await mapConcurrent([...images], imageHash);
+  t.diagnostic(`Checked ${pages.length} pages, ${internal} internal links, ${fragments} section targets and ${images.size} local photos.`);
+});
 
 test("photographs stay clear of credit badges and the sitewide directory retains attribution", async () => {
   const { pages } = await contentInventory();
