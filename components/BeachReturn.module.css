@@ -1,0 +1,44 @@
+.example {
+  margin: 1rem 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #bed5e4;
+  border-radius: 16px;
+  background: #f2f8fc;
+  color: #123653;
+}
+.example figcaption { font-size: .95rem; font-weight: 650; }
+.example ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  margin: 1.5rem 0 1rem;
+  list-style: none;
+}
+.example ol li {
+  position: relative;
+  margin: 0;
+  padding: 14px 8px 0 0;
+  border-top: 3px solid #246895;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.example ol li::before {
+  content: "";
+  position: absolute;
+  inset: -8px auto auto 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #246895;
+}
+.example ol li:last-child { border-color: transparent; }
+.example li strong { display: block; font-size: 1.25rem; }
+.example p:last-child { margin-bottom: 0; }
+.example p strong { color: #933c0b; }
+@media (max-width: 720px) {
+  .example ol { grid-template-columns: 1fr; margin-bottom: .5rem; }
+  .example ol li { border-top: 0; border-left: 3px solid #246895; padding: 0 0 18px 20px; }
+  .example ol li::before { inset: 0 auto auto -8px; }
+  .example ol li:last-child { padding-bottom: 0; }
+  .example li strong { line-height: 1; margin-bottom: 5px; }
+}
