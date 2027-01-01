@@ -1,0 +1,154 @@
+[
+  {
+    "port": "yokohama-tokyo",
+    "match": "Tokyo.*[Hh]otel|[Hh]otel.*Tokyo",
+    "to": "[OoŌō]sanbashi|[OoŌō]sambashi|International Passenger",
+    "code": "320728P219",
+    "note": "Hotel pickup only. Give your ship name, requested departure time, terminal and luggage count.",
+    "max": null
+  },
+  {
+    "port": "yokohama-tokyo",
+    "match": "Haneda|HND",
+    "to": "[OoŌō]sanbashi|[OoŌō]sambashi|International Passenger",
+    "code": "128285P3360",
+    "note": "Check the airport meeting point, luggage allowance and Osanbashi drop-off against your sailing.",
+    "max": null
+  },
+  {
+    "port": "yokohama-tokyo",
+    "match": "Tokyo|Shibuya",
+    "to": "[OoŌō]sanbashi|[OoŌō]sambashi|International Passenger|Daikoku|Shinko|Hammerhead",
+    "code": "224692P6",
+    "note": "Choose Yokohama. Ask the driver to confirm the station pickup point, exact cruise pier and luggage space before booking.",
+    "max": 4
+  },
+  {
+    "port": "yokohama-tokyo",
+    "match": "[OoŌō]sanbashi|[OoŌō]sambashi|Daikoku|Shinko|Hammerhead",
+    "to": "Tokyo|Narita|Haneda|HND|NRT",
+    "code": "5581339P15",
+    "note": "Confirm your pier and destination. The listing covers Tokyo hotels and airports. Ask about station drop-off separately.",
+    "max": 6
+  },
+  {
+    "port": "barcelona",
+    "match": "BCN|El Prat|[Aa]irport",
+    "to": "Moll|Adossat|Barcelona|Terminal",
+    "code": "101036P6",
+    "note": "Confirm your ship’s assigned terminal and luggage space. Airport waiting time is limited to 60 minutes.",
+    "max": null
+  },
+  {
+    "port": "barcelona",
+    "match": "Moll|Adossat|Terminal|Barcelona",
+    "to": "Sagrada",
+    "code": "11131P16",
+    "note": "Admission and a 90-minute guided visit. Arrive 15 minutes early at the meeting point. Arrange port transport separately.",
+    "max": 30
+  },
+  {
+    "port": "port-canaveral",
+    "match": "MCO|Orlando",
+    "to": "Canaveral|Terminal",
+    "code": "22107P4",
+    "note": "One way from MCO. Confirm the airport pickup point, luggage space and ship terminal. Gratuities are extra.",
+    "max": 6
+  },
+  {
+    "port": "port-canaveral",
+    "match": "MCO|Orlando",
+    "to": "Canaveral|Terminal",
+    "code": "22107P3",
+    "note": "One way from MCO. Verify luggage capacity for the full group and give the driver your ship and cruise terminal.",
+    "max": 15
+  },
+  {
+    "port": "galveston",
+    "match": "IAH|Bush",
+    "to": "Galveston|Terminal",
+    "code": "115753P16",
+    "note": "One way. The van takes up to six checked bags and four carry-ons. Confirm your ship’s terminal.",
+    "max": 10
+  },
+  {
+    "port": "galveston",
+    "match": "Hobby|\\bHOU\\b",
+    "to": "Galveston|Terminal",
+    "code": "256991P1",
+    "note": "Select Hobby Airport (HOU), then confirm the vehicle, luggage capacity and exact Galveston terminal.",
+    "max": 3
+  },
+  {
+    "port": "long-beach",
+    "match": "LGB|Long Beach",
+    "to": "Long Beach|Carnival|Windsor",
+    "code": "320728P1520",
+    "note": "Verify the arrival transfer ends at 231 Windsor Way in Long Beach. Skip it if San Pedro or another airport appears.",
+    "max": null
+  },
+  {
+    "port": "long-beach",
+    "match": "LGB|Long Beach",
+    "to": "World Cruise Center|San Pedro",
+    "code": "128285P2397",
+    "note": "Confirm pickup at LGB and drop-off at 100 Swinford Street, San Pedro. Carnival’s Long Beach terminal is elsewhere.",
+    "max": null
+  },
+  {
+    "port": "osaka",
+    "match": "Tempozan|Osaka",
+    "to": "Castle|Osaka-jo",
+    "code": "242747P119",
+    "note": "Admission only. Allow time to walk through the park and arrange your own ride back to the ship.",
+    "max": null
+  },
+  {
+    "port": "roatan",
+    "match": "Coxen Hole|Mahogany Bay|Isla Tropicale",
+    "to": "West Bay",
+    "code": "5525654P27",
+    "note": "Choose West Bay and your exact pier. Mahogany Bay pickup involves a hill. Check beach fees and your return time.",
+    "max": null
+  },
+  {
+    "port": "grand-cayman",
+    "match": "North|South|Royal Watler|George Town",
+    "to": "Seven Mile",
+    "code": "8717P8",
+    "note": "Four-hour outing from the North Terminal. Compare the drop-off at your landing with the last tender in ship time. Allow for the boarding queue. The operator does not specify Governor’s Beach.",
+    "max": 11
+  },
+  {
+    "port": "nassau",
+    "match": "Prince George|Nassau",
+    "to": "Staircase",
+    "code": "167045P3",
+    "note": "This three-hour walk includes Queen’s Staircase. It starts at East and Bay Streets and ends at the Straw Market.",
+    "max": 15
+  },
+  {
+    "port": "costa-maya",
+    "match": "Costa Maya|Cruise Port",
+    "to": "Mahahual|Malec",
+    "code": "169734P10",
+    "note": "Choose the option with port transport for a round trip. Allow five hours for the visit and time to reach the meeting point.",
+    "max": 80
+  },
+  {
+    "port": "juneau",
+    "match": "Downtown|Juneau|Tram",
+    "to": "Mendenhall",
+    "code": "5857SHUTTLE",
+    "note": "Three-hour round trip from the Goldbelt Tram. Check your dock-to-tram walk and the scheduled return.",
+    "max": 42
+  },
+  {
+    "port": "whittier",
+    "match": "Whittier",
+    "to": "Anchorage Airport",
+    "code": "207018P10",
+    "note": "One-way service to the South Terminal. Confirm the meeting time for your ship and allow time for check-in.",
+    "max": 50
+  }
+]

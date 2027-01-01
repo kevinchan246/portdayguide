@@ -1,3 +1,4 @@
+import { RidePlanner } from "@/components/RidePlanner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,11 +95,9 @@ export default async function PortIntentPage({ params }: { params: Promise<{ slu
     <header className="simple-header"><Link className="brand" href="/">PortdayGuide<span>.</span></Link><nav><Link href={hub}>{profile.name} guide</Link><Link href="/ports">All ports</Link><Link href="/blog">Blog</Link><Link href="/planner">Planner</Link></nav></header>
 
     <section className="intent-hero">
-      {guide.image ? <><div className="port-hero-photo" data-photo-source="Wikimedia Commons">
+      {guide.image ? <div className="port-hero-photo" data-photo-credit={guide.image.creditHref ?? guide.image.sourceUrl} data-photo-source="Wikimedia Commons">
         <LocalPhotoImage src={guide.image.src} sizes={`(max-width: 640px) ${Math.min(guide.image.width ?? 1600, Math.ceil(((guide.image.width ?? 1600) / (guide.image.height ?? 1200)) * 600))}px, 100vw`} alt={guide.image.alt} width={guide.image.width ?? 1600} height={guide.image.height ?? 1200} priority style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: guide.image.position }} />
-      </div>
-        <small className="port-photo-caption"><Link href={guide.image.creditHref ?? guide.image.sourceUrl}>{guide.image.author || "Wikimedia Commons"}</Link></small>
-      </> : <PortHeroImage slug={profile.slug} name={profile.name} />}
+      </div> : <PortHeroImage slug={profile.slug} name={profile.name} />}
       <div className="intent-hero-overlay" />
       <div className="intent-hero-copy">
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/ports">Port guides</Link><span>/</span><Link href={hub}>{profile.name}</Link><span>/</span><span aria-current="page">{guide.topic.replaceAll("-", " ")}</span></nav>
@@ -111,8 +110,18 @@ export default async function PortIntentPage({ params }: { params: Promise<{ slu
     <div className="intent-meta"><span>Reviewed {guide.reviewed}</span><span>By PortdayGuide editorial</span><Link href="/about">About PortdayGuide</Link></div>
 
     <article className={`intent-article${isYokohamaTerminalArticle ? " intent-editorial-article" : ""}`}>
+      <RidePlanner port={guide.urlPortSlug} topic={guide.topic} />
       {guide.template === "osaka-kaiyukan" ? <OsakaKaiyukanArticle guide={guide} /> : isYokohamaTerminalArticle ? <YokohamaTerminalArticle guide={guide} hub={hub} /> : guide.template === "yokohama-arrival" ? <YokohamaArrivalArticle guide={guide} hub={hub} /> : guide.template === "tokyo-yokohama-transfer" ? <TokyoYokohamaTransferArticle guide={guide} hub={hub} /> : <>
-        <section className="intent-answer" aria-labelledby="quick-answer-title"><span>Quick answer</span><h2 id="quick-answer-title">{guide.quickAnswerHeading || "The decision in one minute"}</h2><p>{guide.quickAnswer}</p>{guide.template === "cozumel-taxi" && <CozumelCostLinks />}<div>{guide.facts.map((fact) => <dl key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></dl>)}</div></section>
+        <section className="intent-answer" id="coz-guide" aria-labelledby="quick-answer-title">
+          <span>Quick answer</span>
+          <h2 id="quick-answer-title">{guide.quickAnswerHeading || "The decision in one minute"}</h2>
+          <p>{guide.quickAnswer}</p>
+          {guide.sourcePortSlug === "cozumel" && guide.topic === "which-cruise-terminal" && (
+            <p>If your cruise app doesn&apos;t show a pier, find your ship and arrival date on the <a href="https://servicios.apiqroo.com.mx/programacion/" target="_blank" rel="noopener noreferrer"><u>Quintana Roo port authority&apos;s cruise schedule</u></a>. <strong>Terminal SSA Mexico</strong> means International Pier. The departure time (ETD) can be later than your all-aboard time. Confirm your pier and all-aboard time with your cruise line before going ashore.</p>
+          )}
+          {guide.template === "cozumel-taxi" && <CozumelCostLinks />}
+          <div>{guide.facts.map((fact) => <dl key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></dl>)}</div>
+        </section>
 
         <PortDayFit fit={guide.fit} />
 

@@ -532,11 +532,12 @@ const guides: PortIntentGuide[] = [
       campaign: "pdg-cozumel-which-terminal",
     },
     sources: [
+      { label: "Quintana Roo port authority", url: "https://www.apiqroo.com.mx/cozumel/terminal-de-cruceros-de-cozumel-ssa-mexico/", note: "Cozumel’s SSA México terminal and passenger services. Terminal name and arrival calendar checked January 1, 2027." },
       { label: "Puerta Maya official port site", url: "https://www.puertamayaport.com/", note: "Current Puerta Maya location, port schedule, and transport information." },
       { label: "This Is Cozumel pier guide", url: "https://thisiscozumel.com/tourist-info/91-transport/419-piers-and-cruise-terminals", note: "Three-pier layout and downtown access comparison." },
       { label: "Cruise Critic Cozumel terminal guide", url: "https://www.cruisecritic.com/articles/cozumel-cruise-port-parking-address-amenity-info", note: "Independent cross-check for the three terminal names, locations, and passenger facilities." },
     ],
-    modified: "2026-10-07",
+    modified: "2027-01-01",
   },
   {
     sourcePortSlug: "cozumel",

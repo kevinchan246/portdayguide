@@ -1,3 +1,5 @@
+import { RidePlanner } from "@/components/RidePlanner";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import type { Metadata } from "next";
 import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
@@ -26,9 +28,10 @@ export default function GalvestonTransferPage() {
     <header className="simple-header"><Link className="brand" href="/">PortdayGuide<span>.</span></Link><nav><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/planner">Free planner</Link></nav></header>
     <header className="blog-article-hero">
       <div className="blog-article-heading"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blog">Blog</Link><span>/</span><span aria-current="page">Hobby to Galveston</span></nav><p className="eyebrow"><span />{post.category}</p><h1>{post.title}</h1><p className="blog-article-deck">{post.excerpt}</p><div className="blog-article-meta"><span>{post.publishedLabel}</span><span>{post.readTime}</span><span>By {post.author}</span></div></div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={post.imageCreditHref}>{post.imageAuthor}</Link></figcaption></figure>
+      <figure className="blog-article-cover" data-photo-credit={post.imageCreditHref}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /></figure>
     </header>
     <article className={`blog-article-body ${styles.body}`}>
+        <RidePlanner port="galveston" topic="hobby-airport-to-galveston-cruise" />
       <p><strong>If you fly into Houston Hobby (HOU) the day before a Galveston cruise, arrange three rides: airport to your overnight hotel, hotel to your assigned cruise terminal, then terminal back to HOU after the cruise.</strong> A shared airport shuttle can suit that plan if it serves your hotel and dates. A private car or rideshare can simplify luggage handling, but compare the complete party price. An airport–port “round trip” does not, by itself, include the separate hotel–port ride.</p>
       <p>This guide is for a party staying on Galveston Island before embarkation, with a separate note for travelers sleeping near Hobby. It does not cover IAH arrivals: check the airport code on both flights before reserving. <a href="https://www.visitgalveston.com/cruising/airport-transportation/" target="_blank" rel="noopener noreferrer">Visit Galveston</a> puts HOU about 40 miles from the terminals, with a typical 45-minute to one-hour drive. That is road time, not the time from landing to hotel check-in or from ship arrival to an airport gate.</p>
       <p className={styles.note}>Sources and product listing checked October 13, 2026. USD prices below are published planning references, not quotes for your dates. The cover shows Royal Caribbean Terminal 10 in August 2023; it is not a current pickup map.</p>
@@ -65,7 +68,7 @@ export default function GalvestonTransferPage() {
       <StoryPhoto id="hou-wait" />
       <p>For its own Galveston transfer, <a href={carnival} target="_blank" rel="noopener noreferrer">Carnival currently requires return flights no earlier than 1:30 p.m.</a> This is a condition of that service, not a universal guarantee that a 1:30 p.m. flight is suitable for every ship or independent transfer. Recheck your sailing before buying air tickets.</p>
       <div className={styles.returnTransfer}>
-        <div className="intent-viator-grid">
+        <AffiliateNotice /><div className="intent-viator-grid">
           <a className="intent-viator-card" href={transfer} data-affiliate-placement="galveston-return-hou" data-affiliate-product="320728P1546" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Private transfer from Galveston port to HOU, view details on Viator">
             <div className={styles.cardImage}>
               <LocalPhotoImage src={post.image} alt="Galveston Terminal 10 in August 2023, shown as departure-port context" width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 560px) calc(100vw - 40px), 220px" />

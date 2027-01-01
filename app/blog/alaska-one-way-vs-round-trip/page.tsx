@@ -1,3 +1,5 @@
+import { RidePlanner } from "@/components/RidePlanner";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import type { Metadata } from "next";
 import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
@@ -36,7 +38,7 @@ export default function AlaskaRouteDecisionPage() {
     <header className="simple-header"><Link className="brand" href="/">PortdayGuide<span>.</span></Link><nav><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/planner">Free planner</Link></nav></header>
     <header className="blog-article-hero">
       <div className="blog-article-heading"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blog">Blog</Link><span>/</span><span aria-current="page">Alaska route decision</span></nav><p className="eyebrow"><span />{post.category}</p><h1>{post.title}</h1><p className="blog-article-deck">{post.excerpt}</p><div className="blog-article-meta"><span>{post.publishedLabel}</span><span>{post.readTime}</span><span>By {post.author}</span></div></div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={post.imageCreditHref}>{post.imageAuthor}</Link></figcaption></figure>
+      <figure className="blog-article-cover" data-photo-credit={post.imageCreditHref}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /></figure>
     </header>
     <article className={`blog-article-body ${styles.body}`}>
       <p><strong>Choose a round-trip Alaska cruise when returning to the same airport makes the complete trip easier or cheaper. Choose a one-way sailing when its actual itinerary or a planned Alaska land stay is worth the separate airport journey.</strong> Before comparing cabin prices, check whether everyone can get between the named cruise terminal and the flights you can realistically book. Whittier and Seward are separate towns from Anchorage; “Anchorage” on an itinerary is not an airport-side berth.</p>
@@ -56,14 +58,14 @@ export default function AlaskaRouteDecisionPage() {
 
       <h2>Test the last day before buying the return flight</h2>
       <p><a href="https://www.anchorage.net/plan-your-trip/transportation/cruise-transfers/how-do-i-get-between-anchorage-and-my-cruise-ship/" target="_blank" rel="noopener noreferrer">Visit Anchorage</a> places Whittier roughly 60 miles and 1½ hours by road from Anchorage, versus about 120 miles and three hours for Seward. These are approximate road references. They exclude the time to leave the ship, collect bags, locate the vehicle and complete airport procedures.</p>
-      <StoryPhoto id="whittier-tunnel" />
+      <StoryPhoto id="whittier-tunnel" /><RidePlanner port="whittier" />
       <p>Ask your cruise line for its earliest recommended flight for that sailing, then ask the transfer operator whether its specific departure and airport drop-off support that flight. Use the more restrictive requirement and leave room for disruption. A morning ship arrival is not a promise that you will be in a vehicle at that time. If the only workable flight requires an overnight stay, include the room, meals, baggage storage and another transfer now.</p>
       <h3>The evening-train trap</h3>
       <p>The <a href={rail} target="_blank" rel="noopener noreferrer">Alaska Railroad&apos;s published schedule</a>, checked October 8, lists Glacier Discovery leaving Whittier at 6:45 p.m. and reaching Anchorage at 9 p.m.; Coastal Classic leaves Seward at 6 p.m. and reaches Anchorage at 10:15 p.m. These are Anchorage station arrivals, not airport drop-offs. Neither timetable supports an afternoon flight on the same day.</p>
       <p>The page labels the principal summer services 2027, but one early-season Glacier Discovery date line still says 2026. Confirm service for your exact day directly with the railroad, especially in May. Public scheduled trains and a cruise-line charter transfer can have different arrangements. Plan luggage handling, the station-to-airport leg and the airline&apos;s reporting time before relying on either.</p>
       <p>A morning coach may fit a different flight window. <a href="https://www.alaskacoach.com/schedules/" target="_blank" rel="noopener noreferrer">Park Connection&apos;s published 2027 timetable</a> lists Whittier–Anchorage at 9:45 a.m.–noon and Seward–Anchorage at 9:45 a.m.–12:30 p.m. on designated ship days. Verify the operating date, exact pickup and whether your booked stop is the airport or downtown; the city arrival time alone does not approve a flight.</p>
       <div className={styles.returnTransfer}>
-        <div className="intent-viator-grid">
+        <AffiliateNotice /><div className="intent-viator-grid">
           <a className="intent-viator-card" href={transfer} data-affiliate-placement="alaska-whittier-airport-transfer" data-affiliate-product="207018P10" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Whittier to Anchorage direct cruise transfer, view details on Viator">
             <div className={styles.cardImage}>
               <LocalPhotoImage src={post.image} alt="Whittier waterfront in June 2004, shown as cruise-port context" width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 560px) calc(100vw - 40px), 220px" />
@@ -114,7 +116,7 @@ export default function AlaskaRouteDecisionPage() {
         <h2 id="alaska-shore-day-guides">Check the shore days on your shortlist.</h2>
         <p>Use the actual hours ashore on each sailing to check the transport, activities and return plan at these ports.</p>
       </div>
-      <PlanningArticleCards articles={shoreDayGuides} linkedCredits />
+      <PlanningArticleCards articles={shoreDayGuides} />
     </section>
     <section className="blog-back-link"><Link href="/blog">← More cruise planning guides</Link></section>
     <footer><Link className="brand" href="/">PortdayGuide<span>.</span></Link><div><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><small>© 2026 PortdayGuide. Verify your sailing and booking conditions.</small></footer>

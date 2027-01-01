@@ -90,7 +90,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <p className="blog-article-deck">{blogPost.excerpt}</p>
         <div className="blog-article-meta"><span>{blogPost.publishedLabel}</span><span>{blogPost.readTime}</span><span>By {blogPost.author}</span></div>
       </div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={blogPost.image} alt={blogPost.imageAlt} width={blogPost.imageWidth} height={blogPost.imageHeight} sizes="(max-width: 800px) 100vw, 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={blogPost.imageCreditHref}>{blogPost.imageAuthor}</Link></figcaption></figure>
+      <figure className="blog-article-cover" data-photo-credit={blogPost.imageCreditHref}><LocalPhotoImage src={blogPost.image} alt={blogPost.imageAlt} width={blogPost.imageWidth} height={blogPost.imageHeight} sizes="(max-width: 800px) 100vw, 42vw" priority /></figure>
     </header>
 
     <div className="blog-article-layout">
@@ -121,7 +121,6 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                     height={guide.imageHeight}
                     sizes="(max-width: 700px) calc(100vw - 34px), 360px"
                   />
-                  <small className="port-card-photo-credit">{guide.imageAuthor}</small>
                 </figure>
                 <div className="blog-child-guide-content">
                   <span>{guide.category} · {guide.readTime}</span>

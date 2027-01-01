@@ -50,7 +50,6 @@
 }
 :is(.port-guide-page, .region-page) .section-heading > h2 + p { margin-top: 16px; }
 
-/* Keep the landscape and its linked credit in the same grid cell. */
 .port-guide-page .port-guide-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
@@ -93,18 +92,6 @@
   border-radius: 20px;
 }
 .port-guide-page .port-hero-photo picture { position: absolute; inset: 0; }
-.port-guide-page .port-photo-caption {
-  grid-area: photo;
-  max-width: calc(100% - 28px);
-  right: 14px;
-  bottom: 14px;
-  padding: 5px 9px;
-  background: #14294cbd;
-  color: white;
-  font-size: .69rem;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
 .port-guide-page .guide-facts {
   grid-area: facts;
   grid-template-columns: 1fr 1fr 1.6fr;
@@ -420,7 +407,6 @@
 :is(.port-guide-page, .region-page) .related-guide-grid { gap: 32px 22px; }
 :is(.port-guide-page, .region-page) .related-guide-card { background: none; border: 0; border-radius: 0; box-shadow: none; }
 :is(.port-guide-page, .region-page) .related-guide-card .guide-card-image { aspect-ratio: 1.55; border-radius: 17px; }
-:is(.port-guide-page, .region-page) .related-guide-card .port-card-photo-credit { font-size: .63rem; color: white; }
 :is(.port-guide-page, .region-page) .related-guide-card > div { padding: 15px 0 4px; }
 :is(.port-guide-page, .region-page) .related-guide-card > div small { display: none; /* Country already appears above the title. */ }
 :is(.port-guide-page, .region-page) :is(.related-guide-card, .port-topic-cluster a, .directory-intent-grid a, .region-playbook-grid) h3 {

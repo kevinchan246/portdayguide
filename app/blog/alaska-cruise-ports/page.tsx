@@ -143,7 +143,7 @@ export default function AlaskaCruisePortsPage() {
         <p className="blog-article-deck">{alaskaCruisePortsPost.excerpt}</p>
         <div className="blog-article-meta"><span>Updated {alaskaCruisePortsPost.modifiedLabel}</span><span>{alaskaCruisePortsPost.readTime}</span><span>By {alaskaCruisePortsPost.author}</span></div>
       </div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={alaskaCruisePortsPost.image} alt={alaskaCruisePortsPost.imageAlt} width={alaskaCruisePortsPost.imageWidth} height={alaskaCruisePortsPost.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={alaskaCruisePortsPost.imageCreditHref}>{alaskaCruisePortsPost.imageAuthor}</Link></figcaption></figure>
+      <figure className="blog-article-cover" data-photo-credit={alaskaCruisePortsPost.imageCreditHref}><LocalPhotoImage src={alaskaCruisePortsPost.image} alt={alaskaCruisePortsPost.imageAlt} width={alaskaCruisePortsPost.imageWidth} height={alaskaCruisePortsPost.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /></figure>
     </header>
 
     <div className="blog-article-layout">
@@ -151,7 +151,7 @@ export default function AlaskaCruisePortsPage() {
       <article className="blog-article-body">
         <div><IllustratedCopy html={articleBeforeRouteGuide} /></div>
         <aside id="alaska-route-comparison" className={styles.routeGuide} aria-label="Compare one-way and round-trip Alaska cruises">
-          <PlanningArticleCards articles={[routeDecisionArticle]} linkedCredits />
+          <PlanningArticleCards articles={[routeDecisionArticle]} />
         </aside>
         {articleAfterRouteGuide && <div><IllustratedCopy html={articleAfterRouteGuide} /></div>}
         <AlaskaViatorPicks />
@@ -179,7 +179,6 @@ export default function AlaskaCruisePortsPage() {
                     height={guide.slug === "skagway" ? 870 : guide.slug === "juneau" || guide.slug === "ketchikan" ? 1067 : 1071}
                     sizes="(max-width: 700px) calc(100vw - 34px), 360px"
                   />
-                  <figcaption className="port-card-photo-credit">{photoCredits[guide.slug].author}</figcaption>
                 </figure>
                 <div className="blog-child-guide-content">
                   <span>Alaska cruise port</span>
