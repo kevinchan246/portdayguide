@@ -112,7 +112,16 @@ export default async function PortIntentPage({ params }: { params: Promise<{ slu
     <article className={`intent-article${isYokohamaTerminalArticle ? " intent-editorial-article" : ""}`}>
       <RidePlanner port={guide.urlPortSlug} topic={guide.topic} />
       {guide.template === "osaka-kaiyukan" ? <OsakaKaiyukanArticle guide={guide} /> : isYokohamaTerminalArticle ? <YokohamaTerminalArticle guide={guide} hub={hub} /> : guide.template === "yokohama-arrival" ? <YokohamaArrivalArticle guide={guide} hub={hub} /> : guide.template === "tokyo-yokohama-transfer" ? <TokyoYokohamaTransferArticle guide={guide} hub={hub} /> : <>
-        <section className="intent-answer" id="coz-guide" aria-labelledby="quick-answer-title"><span>Quick answer</span><h2 id="quick-answer-title">{guide.quickAnswerHeading || "The decision in one minute"}</h2><p>{guide.quickAnswer}</p>{guide.template === "cozumel-taxi" && <CozumelCostLinks />}<div>{guide.facts.map((fact) => <dl key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></dl>)}</div></section>
+        <section className="intent-answer" id="coz-guide" aria-labelledby="quick-answer-title">
+          <span>Quick answer</span>
+          <h2 id="quick-answer-title">{guide.quickAnswerHeading || "The decision in one minute"}</h2>
+          <p>{guide.quickAnswer}</p>
+          {guide.sourcePortSlug === "cozumel" && guide.topic === "which-cruise-terminal" && (
+            <p>If your cruise app doesn&apos;t show a pier, find your ship and arrival date on the <a href="https://servicios.apiqroo.com.mx/programacion/" target="_blank" rel="noopener noreferrer"><u>Quintana Roo port authority&apos;s cruise schedule</u></a>. <strong>Terminal SSA Mexico</strong> means International Pier. The departure time (ETD) can be later than your all-aboard time. Confirm your pier and all-aboard time with your cruise line before going ashore.</p>
+          )}
+          {guide.template === "cozumel-taxi" && <CozumelCostLinks />}
+          <div>{guide.facts.map((fact) => <dl key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></dl>)}</div>
+        </section>
 
         <PortDayFit fit={guide.fit} />
 

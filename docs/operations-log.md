@@ -2,6 +2,11 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2027-01-01 — Cozumel terminal schedule in the combined preview
+
+- Rechecked the [official arrival calendar](https://servicios.apiqroo.com.mx/programacion/) and the [SSA México terminal](https://www.apiqroo.com.mx/cozumel/terminal-de-cruceros-de-cozumel-ssa-mexico/) for the [December 4 proposal](https://github.com/kevinchan246/portdayguide/pull/49). The terminal guide now explains the SSA label and asks passengers to confirm the boarding deadline with their cruise line.
+- Keep the current operating plan and release hold. The December 4 proposal used the post-trial limits in effect at that time. No change to publishing schedules, partner tracking or the Pinterest feed.
+
 ## 2027-01-01 — Draft only · Seven Mile Beach and overnight calls
 
 - Production fe803ba passed 12 read-only checks at 16:43 UTC. Checked the feed, West Bay Pin and destination, arrival guide and beach guide separately. [Second creative](editorial-drafts/grand-cayman-seven-mile-last-tender-v1.md) staged outside RSS. No feed change or repost.
