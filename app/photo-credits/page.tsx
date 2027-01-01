@@ -45,7 +45,7 @@ export default function PhotoCreditsPage() {
     <article>
       <p className="eyebrow"><span /> Photography</p>
       <h1>Photo credits</h1>
-      <p>Each guide keeps its photo credit short. This directory provides the original title, photographer, source, license and web adjustments. Destination photographs can be archival; they do not confirm current terminal arrangements or attraction conditions.</p>
+      <p>This directory lists the photographer, original title, source, license and web adjustments for photos used across PortdayGuide. Destination photographs can be archival; they do not confirm current terminal arrangements or attraction conditions.</p>
       <p>Photographs under a share-alike license, including our resized versions, remain available under that same license. A photographer&apos;s inclusion does not imply an endorsement of PortdayGuide.</p>
       <div className={styles.credits}>
         {credits.map(([id, photo]) => <section id={id} key={id} className={styles.credit}>

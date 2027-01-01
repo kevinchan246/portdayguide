@@ -144,7 +144,7 @@ export default async function McoToPortCanaveralPage({
         <p className="blog-article-deck">{mcoToPortCanaveralPost.excerpt}</p>
         <div className="blog-article-meta"><span>{mcoToPortCanaveralPost.publishedLabel}</span><span>{mcoToPortCanaveralPost.readTime}</span><span>By {mcoToPortCanaveralPost.author}</span></div>
       </div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={mcoToPortCanaveralPost.image} alt={mcoToPortCanaveralPost.imageAlt} width={mcoToPortCanaveralPost.imageWidth} height={mcoToPortCanaveralPost.imageHeight} sizes="(max-width: 800px) 100vw, 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={mcoToPortCanaveralPost.imageCreditHref}>{mcoToPortCanaveralPost.imageAuthor}</Link></figcaption></figure>
+      <figure className="blog-article-cover" data-photo-credit={mcoToPortCanaveralPost.imageCreditHref}><LocalPhotoImage src={mcoToPortCanaveralPost.image} alt={mcoToPortCanaveralPost.imageAlt} width={mcoToPortCanaveralPost.imageWidth} height={mcoToPortCanaveralPost.imageHeight} sizes="(max-width: 800px) 100vw, 42vw" priority /></figure>
     </header>
 
     <div className="blog-article-layout">
@@ -167,7 +167,6 @@ export default async function McoToPortCanaveralPage({
                 height={blogPost.imageHeight}
                 sizes="(max-width: 560px) calc(100vw - 34px), 260px"
               />
-              <small className="port-card-photo-credit">{blogPost.imageAuthor}</small>
             </figure>
             <div className="blog-related-guide-content">
               <p className="eyebrow"><span /> Related guide</p>

@@ -38,7 +38,7 @@ export default function AlaskaRouteDecisionPage() {
     <header className="simple-header"><Link className="brand" href="/">PortdayGuide<span>.</span></Link><nav><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/planner">Free planner</Link></nav></header>
     <header className="blog-article-hero">
       <div className="blog-article-heading"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blog">Blog</Link><span>/</span><span aria-current="page">Alaska route decision</span></nav><p className="eyebrow"><span />{post.category}</p><h1>{post.title}</h1><p className="blog-article-deck">{post.excerpt}</p><div className="blog-article-meta"><span>{post.publishedLabel}</span><span>{post.readTime}</span><span>By {post.author}</span></div></div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={post.imageCreditHref}>{post.imageAuthor}</Link></figcaption></figure>
+      <figure className="blog-article-cover" data-photo-credit={post.imageCreditHref}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width: 800px) calc(100vw - 48px), 42vw" priority /></figure>
     </header>
     <article className={`blog-article-body ${styles.body}`}>
       <p><strong>Choose a round-trip Alaska cruise when returning to the same airport makes the complete trip easier or cheaper. Choose a one-way sailing when its actual itinerary or a planned Alaska land stay is worth the separate airport journey.</strong> Before comparing cabin prices, check whether everyone can get between the named cruise terminal and the flights you can realistically book. Whittier and Seward are separate towns from Anchorage; “Anchorage” on an itinerary is not an airport-side berth.</p>
@@ -116,7 +116,7 @@ export default function AlaskaRouteDecisionPage() {
         <h2 id="alaska-shore-day-guides">Check the shore days on your shortlist.</h2>
         <p>Use the actual hours ashore on each sailing to check the transport, activities and return plan at these ports.</p>
       </div>
-      <PlanningArticleCards articles={shoreDayGuides} linkedCredits />
+      <PlanningArticleCards articles={shoreDayGuides} />
     </section>
     <section className="blog-back-link"><Link href="/blog">← More cruise planning guides</Link></section>
     <footer><Link className="brand" href="/">PortdayGuide<span>.</span></Link><div><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><small>© 2026 PortdayGuide. Verify your sailing and booking conditions.</small></footer>

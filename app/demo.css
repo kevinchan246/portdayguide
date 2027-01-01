@@ -55,12 +55,11 @@ main > header.simple-header { display: none; }
 .pg-search-dialog a:hover, .pg-row-actions a:hover { text-decoration: underline; text-underline-offset: 5px; }
 body:has(.pg-search-dialog[open]) { overflow: hidden; }
 
-/* The hero photo is also a destination, with a link and an independent credit. */
+/* The hero photo links to the featured destination. */
 .pg-hero { position: relative; z-index: 3; isolation: isolate; background: var(--pdg-ink); color: white; }
 .pg-art, .pg-art .port-hero-photo, .pg-art::after { position: absolute; inset: 0; }
 .pg-art .port-hero-photo { z-index: 0; }
 .pg-art::after { content:""; background: linear-gradient(90deg,rgba(9,25,56,.86),rgba(11,30,62,.6) 32%,rgba(11,30,62,.06) 71%), linear-gradient(0deg,rgba(8,20,44,.57),transparent 30%); }
-.pg-art .port-photo-caption { z-index: 4; right: max(var(--pg-gutter),calc((100% - 1200px) / 2)); bottom: 11px; color: #fff; background: #071f3152; font-size: .65rem; padding: 2px 5px; }
 .pg-cover { position: relative; display: flex; align-items: center; min-height: clamp(510px,40vw,600px); padding: clamp(54px,4.8vw,75px) 0; }
 .pg-copy { position: relative; z-index: 3; width: min(590px,100%); }
 .pg-kicker, .pg-home .section-heading p.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--pdg-blue); margin: 0 0 12px; text-transform: uppercase; font-size: .73rem; font-weight: 720; letter-spacing: .155em; line-height: 1.45; }
