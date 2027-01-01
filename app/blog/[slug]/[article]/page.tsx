@@ -1,3 +1,4 @@
+import { RidePlanner } from "@/components/RidePlanner";
 import type { Metadata } from "next";
 import { IllustratedCopy } from "@/components/StoryPhoto";
 import Link from "next/link";
@@ -149,6 +150,7 @@ export default async function McoToPortCanaveralPage({
     <div className="blog-article-layout">
       <aside className="blog-toc" aria-label="Article contents"><span>In this article</span><ol>{mcoToPortCanaveralPost.toc.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></aside>
       <article className="blog-article-body">
+        <RidePlanner port="port-canaveral" topic="[slug]/[article]" />
         <div><IllustratedCopy html={mcoToPortCanaveralHtml} /></div>
         <aside className="blog-editorial-note">
           <strong>Transportation planning note</strong>

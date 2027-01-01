@@ -1,5 +1,6 @@
 "use client";
 
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { useEffect, useState } from "react";
 import type { ExcursionIdea } from "@/lib/shorepath";
 import { ViatorPrice } from "./ViatorPrice";
@@ -20,7 +21,7 @@ export function ViatorProductCards({ portSlug, portName, fallback }: { portSlug:
 
   if (failed || !data?.products.length) return <div className="viator-fallback"><p>Live Viator listings are temporarily unavailable. These are planning categories, not live products or prices.</p><div className="guide-excursion-grid">{fallback.map((idea) => <article key={idea.title}><span>{idea.category.toUpperCase()}</span><h3>{idea.title}</h3><p>{idea.description}</p><div><small>◷ {idea.duration}</small><small>{idea.bestFor}</small></div></article>)}</div></div>;
 
-  return <>
+  return <><AffiliateNotice />
     <div className="viator-product-grid">
       {data.products.map((product) => {
         return <article className="viator-product-card tour-listing" key={product.productCode}>

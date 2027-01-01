@@ -149,7 +149,6 @@ h1 { margin: 0; color: #09274b; font-size: clamp(2.35rem,3.2vw,3.35rem); line-he
 .home-viator-deals .section-heading { margin-bottom: 34px; }
 .home-viator-deals .section-heading h2 { color: white; }
 .home-viator-deals .section-heading > p:last-child { color: #b8ccd4; }
-.featured-value-badge { position: absolute; top: 10px; left: 10px; padding: 7px 9px; border-radius: 7px; background: #fff0d9; color: #703914; font-size: .62rem; font-weight: 880; }
 .featured-port-link { display: block; margin-bottom: 8px; color: var(--teal); font-size: .62rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
 .featured-deals-fallback { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; background: rgba(255,255,255,.06); }
 .featured-deals-fallback p { margin: 0; color: #b8ccd4; }

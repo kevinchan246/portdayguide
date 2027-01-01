@@ -1,5 +1,6 @@
 "use client";
 
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ViatorPrice } from "./ViatorPrice";
@@ -30,12 +31,12 @@ export function AlaskaViatorPicks() {
         <img src={product.imageUrl} alt={product.imageAlt} loading="lazy" />
         <div>
           <span>{product.portName} · {product.highlight} · {product.duration}{product.freeCancellation ? " · Free cancellation" : ""}</span>
-          <h3>{product.title}</h3>
+          <h3><a className="tour-link" data-affiliate-placement="alaska-products" data-affiliate-product={product.productCode}
+            href={product.productUrl} target="_blank" rel="sponsored nofollow noopener"
+            aria-label={`${product.title} in ${product.portName}, opens on Viator`}>{product.title}</a></h3>
           <p>{product.rating !== null ? `${product.rating.toFixed(1)} ★ · ${product.reviewCount.toLocaleString()} reviews` : "New on Viator"}</p>
           <ViatorPrice key={product.productCode} product={product} />
-          <a className="tour-link" data-affiliate-placement="alaska-products" data-affiliate-product={product.productCode}
-            href={product.productUrl} target="_blank" rel="sponsored nofollow noopener"
-            aria-label={`${product.title} in ${product.portName}, opens on Viator`}><b>View excursion <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a>
+          
         </div>
       </article>;
     })}
@@ -48,6 +49,7 @@ export function AlaskaViatorPicks() {
       <p className="eyebrow"><span /> {unavailable ? "Excursion planning" : "Live booking options"}</p>
       <h2 id="alaska-viator-title">Compare excursions at Alaska&apos;s featured cruise ports.</h2>
     </div>
+    {!unavailable && !!data?.products?.length && <AffiliateNotice />}
     {cards}
     <p className="booking-check">Before booking, confirm the exact cruise berth or meeting point, pickup instructions, duration, accessibility, cancellation terms, and enough return time for your ship.</p>
   </section>;

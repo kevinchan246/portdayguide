@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { RidePlanner } from "./RidePlanner";
 import { usePathname, useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 
@@ -77,15 +78,32 @@ export function PortSearch({ports, modal, onOpen}: {ports: Destination[]; modal?
 const navigation = [["/ports","Port guides"],["/#deals","Shore excursions"],["/blog","Blog"],["/about","About"]];
 export function SiteMasthead({ports}: {ports: Destination[]}) {
   const path = usePathname();
+  return <Navigation key={path} path={path} ports={ports} />;
+}
+
+function Navigation({path, ports}: {path: string; ports: Destination[]}) {
+  const [showRide, setShowRide] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [menu,setMenu] = useState(false);
   function close(){setMenu(false);dialog.current?.close()}
-  return <header className="pg-mast" onKeyDown={e=>{if(menu && e.key==="Escape"){setMenu(false);toggle.current?.focus()}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) setMenu(false)}}>
+  return <><header className="pg-mast" onKeyDown={e=>{if(menu && e.key==="Escape"){setMenu(false);toggle.current?.focus()}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) setMenu(false)}}>
     <div className="pg-width">
       <div onClick={close}><Logo /></div>
       <nav id="pg-links" aria-label="Main navigation" data-open={menu} onClick={close}>
         {navigation.map(([href,label])=><Link key={href} aria-current={path===href?"page":path.startsWith(href+"/")?"location":undefined} href={href}>{label}</Link>)}
+        <a href="/planner#ride-planner" onClick={event => {
+          if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+          const target = document.getElementById("ride-planner");
+          if (target) {
+            event.preventDefault();
+            target.scrollIntoView({block:"start"});
+            target.querySelector("textarea")?.focus({preventScroll:true});
+          } else if (path === "/" || /^\/(ports|blog)(\/|$)/.test(path)) {
+            event.preventDefault();
+            setShowRide(true);
+          }
+        }}>Ride planner</a>
       </nav>
       <div className="pg-actions">
         <button type="button" aria-label="Search ports" className="pg-icon-button" onClick={()=>{setMenu(false);dialog.current?.showModal();dialog.current?.querySelector("input")?.focus()}}><SymbolIcon name="search"/></button>
@@ -100,5 +118,7 @@ export function SiteMasthead({ports}: {ports: Destination[]}) {
         <Link href="/ports" onClick={close}>Browse all ports <SymbolIcon name="arrow"/></Link>
       </div>
     </dialog>
-  </header>;
+  </header>
+    {showRide && <div className="gp-inline"><RidePlanner port="all" focusOnMount /></div>}
+  </>;
 }
