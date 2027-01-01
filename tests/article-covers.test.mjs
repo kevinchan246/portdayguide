@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import test from "node:test";
 
@@ -72,12 +73,9 @@ function coverFrom(document, path) {
   const images = region.querySelectorAll("img");
   assert.equal(images.length, 1, `${path} needs one primary cover image`);
   const src = mediaPath(images[0].getAttribute("src"), `${path} hero`);
-  // PortScenicPhoto puts the short credit beside its background div; article
-  // credits live inside the hero or cover figure.
-  const creditRegion = intent || blog ? region : region.parentNode;
-  const credit = creditRegion.querySelector(".port-photo-caption a, figcaption a");
-  assert.ok(credit?.getAttribute("href"), `${path} cover needs a linked photo credit`);
-  return { src, creditHref: credit.getAttribute("href"), kind: intent || blog ? "article" : "port" };
+  const creditHref = (blog ?? document.querySelector(".port-hero-photo"))?.getAttribute("data-photo-credit");
+  assert.ok(creditHref?.startsWith("/photo-credits#"), path + " cover must identify its directory entry");
+  return { src, creditHref, kind: intent || blog ? "article" : "port" };
 }
 
 function sourceIdentity(source) {
@@ -152,6 +150,37 @@ function contentInventory() {
   })();
   return inventory;
 }
+
+test("photographs stay clear of credit badges and the sitewide directory retains attribution", async () => {
+  const { pages } = await contentInventory();
+  const credits = await documentAt("/photo-credits");
+  const articles = JSON.parse(await readFile(new URL("../lib/article-covers.json", import.meta.url), "utf8"));
+  const scenic = JSON.parse(await readFile(new URL("../lib/scenic-photo-credits.json", import.meta.url), "utf8"));
+  const tips = JSON.parse(await readFile(new URL("../lib/guide-photo-credits.json", import.meta.url), "utf8"));
+  const entries = credits.querySelectorAll("section[id]");
+  assert.ok(entries.length > 0);
+  assert.equal(new Set(entries.map(entry => entry.getAttribute("id"))).size, entries.length);
+  for (const entry of entries) {
+    const id = entry.getAttribute("id");
+    assert.ok(entry.querySelector("h2")?.text.trim(), id + " needs a photographer");
+    assert.ok(entry.querySelectorAll("a[href]").length >= 2, id + " needs source and license links");
+  }
+  const photographers = new Map(entries.map(entry => [entry.getAttribute("id"), entry.querySelector("h2").text.trim()]));
+  for (const [id, photo] of Object.entries(scenic)) assert.equal(photographers.get(id), photo.author, id);
+  for (const [id, photo] of Object.entries(tips)) assert.equal(photographers.get("tip-" + id), photo.author, id);
+  for (const { document, path, cover } of pages) {
+    if (articles[path]) {
+      assert.equal(cover.creditHref, articles[path].creditHref, path);
+      assert.equal(photographers.get(cover.creditHref.split("#")[1]), articles[path].author, path);
+    }
+    if (!document.querySelector("img")) continue;
+    assert.ok(document.querySelector('.site-affiliate-disclosure a[href="/photo-credits"]'), path + " needs the photo credits footer link");
+    assert.equal(document.querySelectorAll('.port-photo-caption, .port-card-photo-credit, [data-guide-photo] a[href^="/photo-credits#"]').length, 0, path);
+    for (const cover of document.querySelectorAll("[data-photo-credit]")) {
+      creditSource(cover.getAttribute("data-photo-credit"), credits, path);
+    }
+  }
+});
 
 test("all sitemap content pages use distinct credited covers with matching search and share images", async (t) => {
   const { content } = await contentInventory();
@@ -230,10 +259,9 @@ test("every article has distinct, credited, lazy-loaded photography beyond its c
       assert.ok(image.getAttribute("alt")?.trim(), src);
       assert.equal(image.getAttribute("loading"), "lazy", src);
       assert.ok(+image.getAttribute("width") > 0 && +image.getAttribute("height") > 0, src);
-      const href = figure.querySelector(tip ? "a[href]" : "figcaption a[href]")?.getAttribute("href");
-      assert.ok(href, path + " needs a visible credit link");
-      if (tip) assert.equal(href, "/photo-credits#tip-" + tip, path);
-      else if (figure.getAttribute("data-photo-source") === "Unsplash") assert.ok(href.startsWith("https://unsplash.com/photos/"), path);
+      const href = tip ? "/photo-credits#tip-" + tip : figure.querySelector("figcaption a[href]")?.getAttribute("href");
+      assert.ok(href, path + " needs an identifiable photo source");
+      if (figure.getAttribute("data-photo-source") === "Unsplash") assert.ok(href.startsWith("https://unsplash.com/photos/"), path);
       else if (folder === "stories") assert.equal(href, "/photo-credits#story-" + story, path);
       const original = creditSource(href, credits, path);
       assert.ok(!seen.has(original), "Photo already used as a cover or in another article: " + original);

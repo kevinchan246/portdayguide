@@ -1,3 +1,5 @@
+import { RidePlanner } from "@/components/RidePlanner";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import type { Metadata } from "next";
 import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
@@ -23,7 +25,7 @@ function TransferCard({ index }: { index: number }) {
   const product = products[index];
   const href = `${product.url}?mcid=42383&pid=P00311056&campaign=pdg-lgb-correct-cruise-port&medium=api&api_version=2.0`;
   return <div className={styles.recommendation}>
-    <div className="intent-viator-grid"><a className="intent-viator-card" href={href} data-affiliate-placement={index === 0 ? "lgb-carnival-arrival" : "lgb-san-pedro-arrival"} data-affiliate-product={product.code} target="_blank" rel="sponsored nofollow noopener noreferrer">
+    <AffiliateNotice /><div className="intent-viator-grid"><a className="intent-viator-card" href={href} data-affiliate-placement={index === 0 ? "lgb-carnival-arrival" : "lgb-san-pedro-arrival"} data-affiliate-product={product.code} target="_blank" rel="sponsored nofollow noopener noreferrer">
       <div className={styles.cardImage}><LocalPhotoImage src={post.image} alt="Long Beach Airport in 2009, shown as airport context rather than a transfer vehicle" width={post.imageWidth} height={post.imageHeight} sizes="(max-width:600px) calc(100vw - 40px), 210px" /><small>LGB airport context · 2009</small></div>
       <div><span>Private arrival transfer · {product.duration}</span><h3>{product.title}</h3><p>{product.supplier} lists an airport arrival transfer to <strong>{product.destination}</strong>. Match this address to your sailing.</p><b>Check date, vehicle &amp; party total on Viator ↗</b></div>
     </a></div>
@@ -38,8 +40,9 @@ export default function LongBeachTransferPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
     <header className="simple-header"><Link className="brand" href="/">PortdayGuide<span>.</span></Link><nav><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/planner">Free planner</Link></nav></header>
     <header className="blog-article-hero"><div className="blog-article-heading"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blog">Blog</Link><span>/</span><span aria-current="page">LGB cruise transfers</span></nav><p className="eyebrow"><span />{post.category}</p><h1>{post.title}</h1><p className="blog-article-deck">{post.excerpt}</p><div className="blog-article-meta"><span>{post.publishedLabel}</span><span>{post.readTime}</span><span>By {post.author}</span></div></div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width:800px) calc(100vw - 48px), 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={post.imageCreditHref}>{post.imageAuthor}</Link></figcaption></figure></header>
+      <figure className="blog-article-cover" data-photo-credit={post.imageCreditHref}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width:800px) calc(100vw - 48px), 42vw" priority /></figure></header>
     <article className={`blog-article-body ${styles.body}`}>
+        <RidePlanner port="long-beach" topic="long-beach-airport-to-cruise-port" />
       <p><strong>From Long Beach Airport (LGB), take a taxi, rideshare or reserved transfer to the exact terminal on your cruise documents. Long Beach Cruise Terminal beside the Queen Mary and the Los Angeles World Cruise Center in San Pedro are different destinations.</strong> Flying into LGB does not mean your ship leaves from Long Beach. Set the port first; then compare the ride for your people, bags and boarding window.</p>
       <p className={styles.note}>Official pages and both product listings checked October 15, 2026. This guide covers direct road transfers from LGB, not LAX. The photograph shows the airport in 2009; it is not a current curb or terminal map. Prices and service rules can change.</p>
 

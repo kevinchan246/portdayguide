@@ -6,6 +6,5 @@ export function PlanningArticlePhoto({ path, sizes = "(max-width: 700px) calc(10
   if (!image) return null;
   return <figure className="guide-card-image port-scenic-photo" data-photo-source="Wikimedia Commons">
     <LocalPhotoImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} />
-    {image.author && <small className="port-card-photo-credit">{image.author}</small>}
   </figure>;
 }

@@ -20,21 +20,6 @@
   background: #e8edf6;
 }
 .frame picture { position: absolute; inset: 0; }
-.frame .credit {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  max-width: calc(100% - 20px);
-  padding: 5px 8px;
-  border-radius: 6px;
-  color: #fff;
-  background-color: rgb(13 32 63 / 82%);
-  font: 500 .71rem/1.25 var(--pdg-sans, sans-serif);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  overflow-wrap: anywhere;
-}
-.frame .credit:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 .feature figcaption { min-width: 0; text-align: left; }
 .feature figcaption h3 {
   margin: 0 0 10px;
@@ -102,7 +87,6 @@
   .pair { grid-template-columns: 1fr; }
   .pair .feature { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 16px; }
   .pair .frame { aspect-ratio: 3 / 4; margin: 0; }
-  .pair .frame .credit { right: 6px; bottom: 6px; }
   .pair .feature figcaption h3 { font-size: 1.12rem; margin-bottom: 6px; }
   .pair .feature figcaption p { font-size: .95rem; line-height: 1.5; }
 }

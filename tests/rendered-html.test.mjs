@@ -346,7 +346,7 @@ test("all 64 port articles include a detailed editorial guide, map, and credited
     assert.match(html, /Related [\s\S]{0,80} cruise port guides/i, `${slug}: missing contextual internal links`);
     assert.match(html, /Plan with current sailing details/i, `${slug}: missing current-detail reminder`);
     assert.match(renderedText(html), /Content revised Dec 30, 2026/, `${slug}: missing actual content revision date`);
-    assert.match(html, /href="\/photo-credits#/i, `${slug}: missing photographer attribution link`);
+    assert.match(html, /href="\/photo-credits"/i, `${slug}: missing photographer attribution link`);
     const article = schemasFrom(html).find((schema) => schema["@type"] === "Article");
     assert.ok(article, `${slug}: missing article schema`);
     assert.equal(new URL(article.citation).protocol, "https:", slug);
@@ -514,7 +514,7 @@ test("publishes a crawlable blog hub and SEO article with same-origin images", a
   assert.match(child, /class="blog-related-guide-image"/i);
   assert.match(child, /<table>/i);
   assert.match(child, /port-canaveral-sunset\.(?:jpg|webp)/i);
-  assert.match(child, /TerryDOtt/i);
+  assert.match(child, /data-photo-credit="\/photo-credits#port-canaveral-sunset"/);
   assert.doesNotMatch(child, /\/_vinext\/image/i);
 
   for (const image of ["cruise-terminal-aerial.jpg", "cruise-terminal-interior.jpg", "cruise-port-technology.jpg", "passenger-terminal-technology.jpg", "victoria-cruise-terminal.jpg", "port-canaveral-sunset.webp"]) {
@@ -836,7 +836,7 @@ test("gives the beach transfer guides distinct bodies and one contextual booking
   assert.match(beach, /<caption>Turn the beach plan into a specific destination<\/caption>/);
   assert.doesNotMatch(beach, /data-editorial-photo="seven-mile-beach-north"/);
   assert.equal((beach.match(/data-article-photo="seven-mile-beach-resorts"/g) || []).length, 1);
-  assert.match(beach, /Coolcaesar/);
+  assert.match(beach, /data-photo-credit="\/photo-credits#seven-mile-beach-north"/);
   const standard = await render("/ports/costa-maya/to-mahahual");
   assert.match(standard, /A beach package is not a taxi fare/);
   assert.match(standard, /foldable wheelchairs/);
@@ -1063,7 +1063,7 @@ test("Kaiyukan article keeps official admission separate from verified nearby bo
   assert.match(body, /src="\/media\/editorial\/kaiyukan-whale-shark\.webp"/);
   assert.match(body, /An archival view inside Kaiyukan, photographed in 2010/);
   assert.match(body, /href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Osaka_Aquarium_Kaiyukan_\(5262933558\)\.jpg"[^>]*>Kimon Berlin<\/a>/);
-  assert.match(body, /href="\/photo-credits#kaiyukan-exterior"[^>]*>Sakai Yayoi<\/a>/);
+  assert.match(body, /data-photo-credit="\/photo-credits#kaiyukan-exterior"/);
   assert.match(body, /href="\/ports\/osaka"/);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const article = schemas.find(s => s["@type"] === "Article");

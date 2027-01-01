@@ -1,3 +1,4 @@
+import { RidePlanner } from "@/components/RidePlanner";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -177,7 +178,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
       </div>
     </section>
 
-    <nav className="guide-contents" aria-label="Guide sections"><a href="#overview">Overview</a>{isCozumel && <a href="#terminals">Cruise terminals</a>}{isCayman && <a href="#itineraries">Return timeline</a>}<a href="#transport">Transport</a><a href="#top-things">Things to do & excursions</a>{!isCayman && <a href="#itineraries">{edition ? "Choose your day" : "Port day timeline"}</a>}<a href="#local-tips">Local tips</a><a href="#faq">FAQ</a></nav>
+    <nav className="guide-contents" aria-label="Guide sections"><a href="#overview">Overview</a><a href="#ride-planner">Plan transport</a>{isCozumel && <a href="#terminals">Cruise terminals</a>}{isCayman && <a href="#itineraries">Return timeline</a>}<a href="#transport">Transport</a><a href="#top-things">Things to do & excursions</a>{!isCayman && <a href="#itineraries">{edition ? "Choose your day" : "Port day timeline"}</a>}<a href="#local-tips">Local tips</a><a href="#faq">FAQ</a></nav>
 
     <section className={`section port-overview${edition ? " local-overview" : ""}`} id="overview">
       {edition ? <LocalOverview slug={profile.slug} answer={reference.answer} /> :
@@ -233,6 +234,7 @@ export default async function PortGuidePage({ params }: { params: Promise<{ slug
 
     {profile.slug === "osaka" && <section className="section port-topic-cluster" aria-labelledby="osaka-castle-link"><div className="section-heading compact"><h2 id="osaka-castle-link">Choosing the castle from Tempozan?</h2></div><div><Link href={osakaCastlePath} className="port-topic-card-featured"><PlanningArticlePhoto path={osakaCastlePath} /><div><span>{osakaCastlePost.category}</span><h3>{osakaCastlePost.title}</h3><p>{osakaCastlePost.excerpt}</p><b>Plan the approach and museum decision →</b></div></Link></div></section>}
     {isCayman && <LocalItineraries slug={profile.slug} />}
+    <div className="section pdg-ride-section"><RidePlanner port={canonicalPortSlug(profile.slug)} /></div>
     {edition ? <LocalTransport slug={profile.slug} /> : <section className="section port-reality" id="transport">
       <div className="section-heading compact"><h2>Getting around {profile.name}</h2></div>
       <div className="transport-choice-grid" role="group" aria-label={`Three realistic ways to move through ${profile.name}`}>

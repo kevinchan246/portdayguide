@@ -1,5 +1,6 @@
 "use client";
 
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { readAffiliateHref } from "@/lib/pdg/exclude.mjs";
@@ -17,6 +18,7 @@ const listings = [
 // Reuse the page's own inventory, ranking and campaign. No additional product
 // search, generic destination substitution, or reuse of unavailable listings.
 function readSuggestion(main: HTMLElement): Suggestion | null {
+  if (document.querySelector('.pdg-ride-shell[data-foreign="true"] #cz-result:not([hidden]), .gp-inline .pdg-ride-shell')) return null;
   for (const card of main.querySelectorAll<HTMLElement>(listings)) {
     const link = card.querySelector<HTMLAnchorElement>('a[rel~="sponsored"][href]');
     const code = card.dataset.affiliateProduct || link?.dataset.affiliateProduct;
@@ -69,7 +71,7 @@ function PageDock({ path }: { path: string }) {
       if (dirty) {
         dirty = false;
         suggestion = readSuggestion(main);
-        sections = Array.from(main.querySelectorAll(".intent-booking,.activity-excursion-grid,.viator-product-grid,.native-placement,[data-itinerary-offer],footer"));
+        sections = Array.from(main.querySelectorAll(".pdg-ride-shell,.intent-booking,.activity-excursion-grid,.viator-product-grid,.native-placement,[data-itinerary-offer],footer"));
         controls = Array.from(main.querySelectorAll("input,select,textarea,button,summary,[role=button],a[href],table,[role=table]"));
       }
       const focus = document.activeElement;
@@ -96,7 +98,8 @@ function PageDock({ path }: { path: string }) {
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const observer = new MutationObserver(() => { dirty = true; schedule(); });
-    observer.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-inventory", "href", "open", "aria-modal"] });
+    observer.observe(document.body, {childList:true});
+    observer.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-inventory", "href", "open", "aria-modal", "hidden", "data-foreign"] });
     const visibility = new MutationObserver(schedule);
     document.querySelectorAll("dialog").forEach(dialog => visibility.observe(dialog, { attributes: true, attributeFilter: ["open"] }));
     window.addEventListener("scroll", schedule, { passive: true });
@@ -144,7 +147,7 @@ function PageDock({ path }: { path: string }) {
   </aside>;
 
   return <aside className={styles.dock} data-panel={open || !!margin} data-open={open}
-    style={!open && margin ? { width: margin } : undefined} aria-label="Viator advertisement"
+    style={!open && margin ? { width: margin } : undefined} aria-label="Viator recommendation"
     onKeyDown={event => {
       if (open && event.key === "Escape") {
         setOpen(false);
@@ -155,18 +158,18 @@ function PageDock({ path }: { path: string }) {
       aria-label={open ? "Collapse Viator offer" : "Show Viator offer details"} onClick={() => setOpen(!open)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={item.image} alt="" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }} />
-      <span className={styles.ad}>Viator <span>Ad</span></span>
+      <span className={styles.ad}>Viator</span>
       <span className={styles.subject}>{item.code === "60559P97" ? "Tokyo hotel transfer" : item.title}</span>
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4" /></svg>
     </button>
     {close}
     <div className={styles.body} id="viator-details">
-      <strong>{!open && item.code === "60559P97" ? "Yokohama port → Tokyo hotel" : item.title}</strong>
+      <AffiliateNotice />
       {open && <p>{item.note}</p>}
-      <a href={item.href} target="_blank" rel="sponsored nofollow noopener"
+      <a className="pdg-dock-title" href={item.href} target="_blank" rel="sponsored nofollow noopener"
         data-affiliate-placement="floating-viator" data-affiliate-product={item.code}
-        aria-label={item.title + ", opens on Viator in a new tab"}>View on Viator <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-      <small>We may earn a commission.</small>
+        aria-label={item.title + ", opens on Viator in a new tab"}>{item.title} <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      
     </div>
   </aside>;
 }

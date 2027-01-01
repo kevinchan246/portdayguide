@@ -1,3 +1,4 @@
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import Link from "next/link";
 import { ItineraryOffer } from "@/components/ItineraryOffer";
 import { PortEditorialPhotos } from "./PortEditorialPhotos";
@@ -59,7 +60,7 @@ export function DestinationTransport({ slug }: Destination) {
 }
 
 export function ItineraryDisclosure() {
-  return <p className={styles.offerNotice}>We may earn a commission if you book through Viator, at no extra cost to you.</p>;
+  return <AffiliateNotice />;
 }
 
 export function DestinationItineraries({ slug }: Destination) {

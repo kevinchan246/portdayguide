@@ -74,7 +74,6 @@ export default function Home() {
       <div className="section home-viator-deals-inner">
         <div className="section-heading discovery-heading"><p className="eyebrow"><span /> Live Viator picks</p><h2>4 best-value cruise excursions right now</h2><p>Ranked by price, reviews and cancellation terms. Check your date on Viator.</p></div>
         <FeaturedViatorDeals />
-        <p className="pg-disclosure">We may earn a commission if you book on Viator, at no extra cost to you. <Link href="/disclosure">How this works</Link></p>
       </div>
     </section>
 
@@ -86,7 +85,7 @@ export default function Home() {
 
     <section className="section home-blog-feature" aria-labelledby="home-blog-title">
       <article className="blog-feature-card">
-        <Link className="blog-feature-image" href={alaskaCruisePortsPath} aria-label={`Read ${alaskaCruisePortsPost.title}`}><LocalPhotoImage src={alaskaCruisePortsPost.image} alt={alaskaCruisePortsPost.imageAlt} width={alaskaCruisePortsPost.imageWidth} height={alaskaCruisePortsPost.imageHeight} sizes="(max-width: 800px) calc(100vw - 40px), 55vw" /><small className="port-card-photo-credit">{alaskaCruisePortsPost.imageAuthor}</small></Link>
+        <Link className="blog-feature-image" href={alaskaCruisePortsPath} aria-label={`Read ${alaskaCruisePortsPost.title}`}><LocalPhotoImage src={alaskaCruisePortsPost.image} alt={alaskaCruisePortsPost.imageAlt} width={alaskaCruisePortsPost.imageWidth} height={alaskaCruisePortsPost.imageHeight} sizes="(max-width: 800px) calc(100vw - 40px), 55vw" /></Link>
         <div><p className="blog-card-meta"><span>{alaskaCruisePortsPost.category}</span><span>{alaskaCruisePortsPost.publishedLabel}</span><span>{alaskaCruisePortsPost.readTime}</span></p><h2 id="home-blog-title"><Link href={alaskaCruisePortsPath}>{alaskaCruisePortsPost.title}</Link></h2><p>{alaskaCruisePortsPost.excerpt}</p><Link className="blog-read-link" href={alaskaCruisePortsPath}>Read the article <ArrowIcon /></Link></div>
       </article>
 

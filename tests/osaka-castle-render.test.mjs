@@ -31,7 +31,8 @@ test("castle article preserves the berth, walking decision and conditional guide
   assert.match(body, /Base tour details exclude museum admission/);
   assert.match(body, /No current party quote|no current party quote/);
   const credits = doc.querySelectorAll('a[href="/photo-credits#osaka-castle-keep"]');
-  assert.equal(credits.length, 2);
+  assert.equal(doc.querySelector(".blog-article-cover").getAttribute("data-photo-credit"), "/photo-credits#osaka-castle-keep");
+  assert.equal(credits.length, 1);
   for (const a of credits) assert.equal(a.text.trim(), "Takipoint123");
   const schema = doc.querySelectorAll('script[type="application/ld+json"]').map(n=>JSON.parse(n.rawText)).find(s=>s["@type"] === "BlogPosting");
   assert.equal(schema.datePublished, "2026-10-20");

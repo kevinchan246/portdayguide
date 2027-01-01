@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { LocalPhotoImage } from "@/components/LocalPhotoImage";
 import photos from "@/lib/guide-photo-tips.json";
-import credits from "@/lib/guide-photo-credits.json";
 import type { PortProfile } from "@/lib/shorepath";
 import styles from "./GuidePhotoTips.module.css";
 
@@ -20,8 +18,6 @@ function Photo({ id }: { id: PhotoKey }) {
     <LocalPhotoImage src={`/media/tips/${id}.webp`} alt={alt} width={width} height={height}
       sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 1000px) 43vw, 460px"
       style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
-    <Link className={styles.credit} href={`/photo-credits#tip-${id}`} prefetch={false}
-      aria-label={`Photo credit and license for ${credits[id].author}`}>{credits[id].author}</Link>
   </div>;
 }
 

@@ -1,3 +1,5 @@
+import { RidePlanner } from "@/components/RidePlanner";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import type { Metadata } from "next";
 import { StoryPhoto } from "@/components/StoryPhoto";
 import Link from "next/link";
@@ -27,8 +29,9 @@ export default function OsakaCastlePage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
     <header className="simple-header"><Link className="brand" href="/">PortdayGuide<span>.</span></Link><nav><Link href="/ports">Port guides</Link><Link href="/blog">Blog</Link><Link href="/planner">Free planner</Link></nav></header>
     <header className="blog-article-hero"><div className="blog-article-heading"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blog">Blog</Link><span>/</span><span aria-current="page">Osaka Castle from port</span></nav><p className="eyebrow"><span />{post.category}</p><h1>{post.title}</h1><p className="blog-article-deck">{post.excerpt}</p><div className="blog-article-meta"><span>{post.publishedLabel}</span><span>{post.readTime}</span><span>By {post.author}</span></div></div>
-      <figure className="blog-article-cover" style={{ position: "relative" }}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width:800px) calc(100vw - 48px), 42vw" priority /><figcaption className="port-card-photo-credit"><Link href={post.imageCreditHref}>{post.imageAuthor}</Link></figcaption></figure></header>
+      <figure className="blog-article-cover" data-photo-credit={post.imageCreditHref}><LocalPhotoImage src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} sizes="(max-width:800px) calc(100vw - 48px), 42vw" priority /></figure></header>
     <article className={`blog-article-body ${styles.body}`}>
+        <RidePlanner port="osaka" topic="osaka-cruise-port-to-castle" />
       <p><strong>From a confirmed Tempozan berth, walk to Osakako station (C11), take the Chuo Line directly to Tanimachi 4-chome (C18), then walk through the park toward Osaka Castle Museum.</strong> The train needs no interchange, but the castle is not beside the station: Japan&apos;s port guide allows about 20 minutes for that final walk. Decide whether the approach and a museum visit fit before buying admission. A shorter exterior visit may be the better use of a limited call.</p>
       <p className={styles.note}>Official sources and the optional guided product checked October 20, 2026. This plan is for Tempozan, not Kobe or another Osaka berth. The photograph shows the keep in August 2024, not a current queue or accessibility route. All yen amounts are JPY; no live taxi quote or train departure is claimed.</p>
 
@@ -56,7 +59,7 @@ export default function OsakaCastlePage() {
 
       <h2>A three-hour guide is a different booking, not a shortcut from the port</h2>
       <p>If interpretation matters more than moving at your own pace, this longer guided alternative may suit a sufficiently long call. Its meeting point is <strong>JR Osakajokoen station</strong>, not the C18 stop in the DIY route above. You must separately arrange travel there and arrive before its confirmed start. Do not arrive at the castle ticket desk expecting a guide or assume cruise-port collection.</p>
-      <div className={styles.recommendation}><div className="intent-viator-grid"><a className="intent-viator-card" href={walk} data-affiliate-placement="osaka-castle-guided-alternative" data-affiliate-product="92163P251" target="_blank" rel="sponsored nofollow noopener noreferrer">
+      <div className={styles.recommendation}><AffiliateNotice /><div className="intent-viator-grid"><a className="intent-viator-card" href={walk} data-affiliate-placement="osaka-castle-guided-alternative" data-affiliate-product="92163P251" target="_blank" rel="sponsored nofollow noopener noreferrer">
         <div className={styles.cardImage}><LocalPhotoImage src={post.image} alt="Osaka Castle keep in August 2024, shown as location context rather than a tour group" width={post.imageWidth} height={post.imageHeight} sizes="(max-width:600px) calc(100vw - 40px), 210px" /><small>Castle context · August 2024</small></div>
         <div><span>Optional guided walk · About 3 hours</span><h3>Osaka Castle &amp; Samurai Tour: entry-included option</h3><p>TripGuru&apos;s English-language walk starts at JR Osakajokoen&apos;s bridge-facing exit and ends at Tanimachi 4-chome. Choose the museum-entry option explicitly.</p><b>Check start time, entry option &amp; party total on Viator ↗</b></div>
       </a></div><p className={styles.credit}><Link href={post.imageCreditHref}>{post.imageAuthor}</Link></p>
