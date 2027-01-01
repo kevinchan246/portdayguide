@@ -4,6 +4,7 @@ import { IntentViatorCards } from "./IntentViatorCards";
 import { StoryPhoto } from "@/components/StoryPhoto";
 import { WestBayBookingLink } from "./IntentBookingLinks";
 import styles from "./PortLocalEditorial.module.css";
+import returnStyles from "./BeachReturn.module.css";
 import jumpStyles from "./IntentBookingLinks.module.css";
 
 function Copy({ section }: { section: PortIntentGuide["sections"][number] }) {
@@ -66,16 +67,28 @@ export function BeachTransferArticle({ guide }: { guide: PortIntentGuide }) {
       <p>At the <a href="https://www.caymantransport.ky/transportation-services/bus-depot" target="_blank" rel="noopener noreferrer">Edward Street depot</a>, confirm the fare to your stop. The <a href="https://www.visitcaymanislands.com/planning/getting-around" target="_blank" rel="noopener noreferrer">tourism department</a> lists public bus fares starting at CI$2.50. You can pay in Cayman Islands or US dollars. Ask which currency the driver is quoting.</p>
       <p>With a taxi, agree on the fare and the pickup method before the outbound trip ends. With a bundled beach transfer, check the facility package and fixed return. Keep funds for an alternative ride whichever option you choose; a budget plan still needs a workable way back to George Town.</p>
     </section>
+    <section className="intent-copy-section" aria-labelledby="beach-return">
+      <h2 id="beach-return">Will the beach transfer get you back in time?</h2>
+      <p>Compare the tour’s <strong>drop-off at your tender landing</strong> with your ship’s last tender. A beach pickup time or a total tour duration alone can’t tell you whether the ride fits.</p>
+      <figure className={returnStyles.example}>
+        <figcaption>Example only · All times on the ship’s clock</figcaption>
+        <ol>
+          <li><strong>2:00 pm</strong>Beach pickup</li>
+          <li><strong>2:45 pm</strong>Landing drop-off</li>
+          <li><strong>3:00 pm</strong>Last tender</li>
+        </ol>
+        <p>Only <strong>15 minutes</strong> remain for the walk, security and queue. A 15-minute delay would use them all. Choose an earlier return.</p>
+      </figure>
+      <p>Ask the operator, “Which landing will you drop us at, by what time, and is that local time or ship time?” For a multi-stop tour, include every stop after the beach. If the timing is unclear, choose a shorter outing or arrange your own ride back.</p>
+    </section>
     {booking}
     <Copy section={guide.sections[2]} />
     <section className="intent-copy-section" data-return-check="seven-mile">
       <h2>Use two return checkpoints</h2>
-      <dl className={styles.decisions}>
-        <div><dt>Leaving the beach</dt><dd>Be dressed, packed and at the road pickup in time for the journey to George Town. Include waiting for transport; the light-traffic drive estimate starts only when the vehicle moves.</dd></div>
-        <div><dt>Reaching the tender landing</dt><dd>Return to the correct landing early enough for security, the queue and boarding before your ship’s last tender. Arrival at the waterfront is not the same as being back aboard.</dd></div>
-      </dl>
+      <p><strong>At the beach</strong> · Set an alarm to pack up and reach the road before pickup. Allow for waiting as well as driving.</p>
+      <p><strong>At the landing</strong> · Find your ship’s queue and check for updated boarding instructions before stopping for lunch.</p>
       <p>Record the ship’s last-tender time before leaving George Town and follow any updates. If landing took longer than expected, reduce the beach block rather than compressing these checkpoints. Read the <Link href="/ports/grand-cayman/tender-guide">tender guide</Link> for the arrival and boarding process.</p>
-      <p>Have lunch near the landing only if the return allowance remains intact. Never replace a last-tender instruction with the later time printed for the ship’s departure. Current sea conditions and the cruise line’s directions take priority over a sample shore-day plan.</p>
+      <p>Never replace a last-tender instruction with the later time printed for the ship’s departure. Current sea conditions and the cruise line’s directions take priority over a sample shore-day plan.</p>
     </section>
     <section className="intent-verdict"><h2>Which transport fits your beach day?</h2><p>{guide.decision}</p></section>
   </div>;

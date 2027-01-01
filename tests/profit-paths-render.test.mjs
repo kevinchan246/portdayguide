@@ -126,3 +126,37 @@ test("decision links resolve to visible sections and preserve the two Yokohama t
   assert.match(html[2], /Already arriving by ship for a shore visit/);
   assert.ok(html[2].includes(`href="${paths[1]}"`));
 });
+
+test("Seven Mile Beach shows the return margin before the offer", async () => {
+  const response = await fetch(new URL("/ports/grand-cayman/seven-mile-beach-from-port", origin));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /id="beach-return".*Example only.*2:00 pm.*2:45 pm.*3:00 pm.*15 minutes.*id="intent-booking-title"/s);
+  assert.match(html, /data-article-photo="seven-mile-beach-resorts"/);
+});
+
+test("Yokohama states each rollover in the live caption", async () => {
+  const source = await readFile(new URL("../components/PickupWindow.tsx", import.meta.url), "utf8");
+  let arrival = "07:00";
+  const components = {};
+  runInNewContext(ts.transpileModule(source, { compilerOptions: {
+    module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX,
+  } }).outputText, {
+    exports: components,
+    require: name => ({
+      react: { useState: () => [arrival, () => {}] },
+      "react/jsx-runtime": jsx,
+      "./YokohamaRouteMap": { TravelIcon: () => null },
+      "./YokohamaArrivalArticle.module.css": { default: {} },
+    })[name],
+  });
+  const render = () => renderToStaticMarkup(React.createElement(components.PickupWindow));
+  assert.match(render(), /Overnight call.*Pickup 09:00–10:00.*11:00/s);
+  assert.doesNotMatch(render(), /next day/);
+  arrival = "14:30";
+  assert.match(render(), /Pickup 16:30–17:30/);
+  arrival = "21:30";
+  assert.match(render(), /aria-live="polite".*Pickup 23:30–00:30 \(next day\).*01:30 \(next day\).*<\/figcaption>/s);
+  arrival = "22:00";
+  assert.match(render(), /Pickup 00:00 \(next day\)–01:00 \(next day\)/);
+});

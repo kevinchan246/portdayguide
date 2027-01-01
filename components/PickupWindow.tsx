@@ -9,6 +9,10 @@ function clock(minutes: number) {
   return [Math.floor(time / 60), time % 60].map(n => String(n).padStart(2, "0")).join(":");
 }
 
+function captionTime(minutes: number) {
+  return clock(minutes) + (minutes >= 1440 ? " (next day)" : "");
+}
+
 export function PickupWindow() {
   const [arrival, setArrival] = useState("07:00");
   const [hours, minutes] = (arrival || "07:00").split(":").map(Number);
@@ -24,7 +28,8 @@ export function PickupWindow() {
           onBlur={() => { if (!arrival) setArrival("07:00"); }} />
       </label>
     </div>
-    <p className={styles.when}>Enter your scheduled arrival in Yokohama local time. Cherry Tomato offers pickup 2–3 hours later. Princess advises allowing up to four hours for disembarkation and customs.</p>
+    <p className={styles.when}>Same-day disembarkation example only. Enter your scheduled arrival in Yokohama local time. Cherry Tomato offers pickup 2–3 hours later. Princess advises allowing up to four hours for disembarkation and customs.</p>
+    <p><b>Overnight call?</b> Use the date and exit time your cruise line gives you, not the ship’s first docking time. Confirm pickup with your driver.</p>
     <figure className={styles.timeline} aria-label="Example pickup and clearance times in Yokohama local time">
       <div className={styles.scale} aria-hidden="true">
         <div className={styles.dock}>
@@ -39,12 +44,12 @@ export function PickupWindow() {
       </div>
       <figcaption aria-live="polite" aria-atomic="true">
         <span className="sr-only">Dock at {clock(start)}. </span>
-        <strong>Pickup {clock(start + 120)}–{clock(start + 180)}</strong>
-        <span>Customs could keep you until <b>{clock(start + 240)}</b>.</span>
+        <strong>Pickup {captionTime(start + 120)}–{captionTime(start + 180)}</strong>
+        <span>Customs could keep you until <b>{captionTime(start + 240)}</b>.</span>
         {start + 240 >= 1440 && <small>+1 means the next day.</small>}
       </figcaption>
     </figure>
-    <p><b>Even a {clock(start + 180)} pickup could be an hour too early.</b> Check your departure group before booking. Save the driver’s number and meeting point.</p>
+    <p><b>Even a {captionTime(start + 180)} pickup could be an hour too early.</b> Check your departure group before booking. Save the driver’s number and meeting point.</p>
     <p><b>Still in customs?</b> Call before pickup. Ask how long the driver can wait, what it costs and how to rebook.</p>
     <a href="#driver-message">See what to ask the driver ↓</a>
   </section>;

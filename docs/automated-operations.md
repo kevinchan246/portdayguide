@@ -5,9 +5,17 @@
 Use an isolated browser in review mode before visiting production. Start at `/.netlify/functions/pdg-control`, enable review and verify the badge. For an automated first entry attach `#pdg-qa` before navigation, or bootstrap the browser with the first-party review flag. Send `X-PDG-Test: 1` and `User-Agent: PDG-QA/1.0` on programmatic site checks. Do not follow, fetch, or click through to paid or sponsored destinations. Use the local link inspector. If the guard is missing, stop browser checks and use offline fixtures. Only real audience links should be shared. Never share marked test URLs. Do not classify users by a ChatGPT referrer or UTM tag.
 
 
+## Release hold and illustrated guides · January 1, 2027
+
+The December 31 owner hold overrides release instructions below. Keep website work local or in an unmerged draft branch until separately cleared. No automatic merges, production releases or rollbacks. Keep analytics and data private. Pinterest may point only to verified live pages with audience links. Stage feed changes outside the live feed during the hold.
+
+Keep the independent weekly goals below. Each Friday also improve one older article. Combine that work with conversion work only when a documented booking obstacle, metric and review date support both. Rotate through the sitemap and log the next candidate. A new article or an image swap cannot fill this slot.
+
+Lead with a decision and its basis. Use nearby accessible HTML, CSS or SVG to explain difficult choices, with equivalent searchable text. Show what to do, trade-offs, exceptions and a fallback. Check primary sources, effective dates, units, baggage, accessibility and return risks as applicable. Label examples. Check official maps for directions. Keep useful detail, links, attribution and disclosures. Verify small screens, desktop, anchors and interactions before release and repeat on the live page after approval. Keep the in-body photo rules below.
+
 ## Current operating plan — December 30, 2026
 
-The owner authorized ongoing site improvements, verified production releases and recurring Pinterest publication without item-by-item approval. This section supersedes the earlier trial dates, cadence, publication limits, screenshot holds and read-only reporting instructions. Retain the source, privacy, testing and account safeguards below.
+Continue preparation and checks under the release hold above. This section supersedes the earlier trial dates, cadence, publication limits, screenshot holds and read-only reporting instructions. Retain the source, privacy, testing and account safeguards below.
 
 - Use a Monday–Sunday week in America/Chicago, including weeks that span two calendar years. Tuesday targets one original, booking-focused article with verified search demand. Friday targets one separate conversion improvement to an existing page, with a baseline and a review date. Both runs supply one distinct Pin each through the native feed. Check production, open work and the log before resuming anything. Each goal is independent. Report any evidence or quality gap that prevents publication. Prioritize a real booking decision, avoid duplicate creatives and leave at least 14 days between Pins for the same landing page. Do not fill empty slots with recycled content. See [the acquisition guide](growth-acquisition.md) and [the original six-item ledger](pinterest-batches/2026-10-31/release-ledger.json).
 - At each run, compare the health report’s actual checkedAt in Chicago and the checked commit with production. If the report is late, unavailable, failing or outdated, run the read-only site check or inspect the affected public pages, feed and endpoints directly. Document what was checked. Do not infer downtime from a delayed report.

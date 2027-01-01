@@ -2,6 +2,13 @@
 
 This is a public technical log. Business metrics and private reports belong in private storage and owner-only communication.
 
+## 2027-01-01 — Draft only · Seven Mile Beach and overnight calls
+
+- Production fe803ba passed 12 read-only checks at 16:43 UTC. Checked the feed, West Bay Pin and destination, arrival guide and beach guide separately. [Second creative](editorial-drafts/grand-cayman-seven-mile-last-tender-v1.md) staged outside RSS. No feed change or repost.
+- [Seven Mile Beach](https://portdayguide.com/ports/grand-cayman/seven-mile-beach-from-port) placed the return checkpoints below the booking cards. Show an illustrative pickup, landing and last tender before the cards. The example is arithmetic, not a timetable or a minimum safe margin. Keep the existing RoadTripWarrior resort photo and credit in lib/story-photos.json. Next candidate is the Grand Cayman tender guide, subject to a separate needs check.
+- Review January 15 for release status. After approval compare matched complete 28-day UTC windows of attributed beach clicks per page view, checking volume and product mix separately. Defer conclusions until comparable coverage exists.
+- Clarify same-day use in the Yokohama pickup example. Announce each next-day time. No operator inventory promise, new indexing request or second conversion credit.
+
 ## 2026-12-30 — Photography in the redesigned guides
 
 - Pair practical advice in all 64 port guides, 12 planning articles and seven blog posts with credited location photos. The Tokyo Station comparison follows the exit diagram. The terminal design article shows an actual waiting hall at Kai Tak.
